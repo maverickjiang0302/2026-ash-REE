@@ -1,0 +1,222 @@
+"""Fig. 3 - Recovery, cost and emissions of the seven cases, US rare-earth demand, and annual supply.
+
+a  element-specific recovery (%) of NaOH roasting for the four ash tiers
+b  seven cases: cumulative 2025-2050 net CO2e (x) and net cost after product revenue (y); circle area = rare earths
+   recovered, split into the magnet elements (Nd, Pr, Dy, Tb; clean-energy-transition rare earths) and the other items
+c  total US rare-earth demand (13 items), flat at the 2021-2024 mean until 2025 and then under DOE trajectories A-D;
+   pies = magnet elements against the other items in 2025 and, for each trajectory, in 2050
+d  demand of the magnet elements and of the other items in 2030, 2040 and 2050, one bar per trajectory
+e  annual recovered supply by element if all fresh and legacy ash is roasted under ramp 2 (case C7, central estimates)
+Reads ./data written by 02_scenarios.py and the v10 inputs.
+"""
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+
+HERE = Path(__file__).resolve().parent
+D = HERE / "data"
+FIG = HERE / "figures"
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
+                     "font.size": 9, "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+                     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "axes.spines.top": False,
+                     "axes.spines.right": False, "legend.frameon": False, "pdf.fonttype": 42})
+EL = ["La", "Ce", "Pr", "Nd", "Sm", "Eu", "Gd", "Tb", "Dy", "Er", "HoLu", "Y", "Sc"]
+LAB = {e: e for e in EL} | {"HoLu": "Ho–Lu"}
+MAGNET = ["Nd", "Pr", "Dy", "Tb"]
+YEARS = list(range(2025, 2051))
+INK, MUTED = "#14213D", "#5A6372"
+C_MAG, C_OTH = "#1D3E6E", "#C9CED6"
+TRAJ = {"A": "#7FB3D5", "B": "#2E86C1", "C": "#E59866", "D": "#BA4A00"}
+
+rec = pd.read_csv(D / "v10_recovery.csv").set_index(["route", "element"])
+summ = pd.read_csv(D / "v11_cases_summary.csv")
+summ = summ[summ.grade_case == "central"].set_index("case")
+ann = pd.read_csv(D / "v11_cases_annual.csv")
+dem = pd.read_csv(D / "v10_demand_t.csv")
+DEM = {s: dem[dem.scenario == s].pivot_table(index="year", columns="element", values="demand_t") for s in dem.scenario.unique()}
+
+fig = plt.figure(figsize=(7.09, 8.6))
+outer = fig.add_gridspec(3, 1, height_ratios=[1.25, 0.95, 0.9], hspace=0.36, left=0.085, right=0.985, top=0.975, bottom=0.05)
+top = outer[0].subgridspec(1, 2, width_ratios=[0.55, 1.6], wspace=0.3)
+mid = outer[1].subgridspec(1, 2, width_ratios=[1.25, 1.0], wspace=0.3)
+
+# ------------------------------------------------------------------ a  recovery by tier
+TIERS = ["F_grade", "C_grade", "nonspec", "legacy"]
+TCOL = {"F_grade": "#2C5F8A", "C_grade": "#E08A1E", "nonspec": "#9AA5B1", "legacy": "#8C5A2B"}
+TNAME = {"F_grade": "Class F", "C_grade": "Class C", "nonspec": "Non-spec.", "legacy": "Legacy"}
+OFF = {"F_grade": 0.24, "C_grade": 0.08, "nonspec": -0.08, "legacy": -0.24}
+ax = fig.add_subplot(top[0])
+yy = np.arange(len(EL))[::-1]
+for yi, e in zip(yy, EL):
+    v = [100 * rec.loc[("alkali_roast", e), t] for t in TIERS]
+    ax.plot([min(v), max(v)], [yi, yi], color="#C9CED6", lw=1.6, solid_capstyle="round", zorder=1)
+    for t, x in zip(TIERS, v):
+        ax.scatter(x, yi + OFF[t], s=14, zorder=3, lw=0, color=TCOL[t])
+ax.set_xlim(0, 100)
+ax.set_xticks([0, 25, 50, 75, 100])
+ax.set_ylim(-0.6, len(EL) - 0.4)
+ax.set_yticks(yy)
+ax.set_yticklabels([LAB[e] for e in EL], fontsize=8)
+ax.tick_params(axis="y", length=0)
+ax.tick_params(axis="x", labelsize=7)
+ax.grid(axis="x", color="#E3E6EA", lw=0.5)
+for sp in ["top", "right"]:
+    ax.spines[sp].set_visible(True)
+ax.set_axisbelow(True)
+ax.set_xlabel("Recovery, %", fontsize=8)
+hs = [plt.scatter([], [], s=16, color=TCOL[t]) for t in TIERS]
+ax.legend(hs, [TNAME[t] for t in TIERS], loc="upper center", ncol=2, fontsize=6.5, handletextpad=0.2, columnspacing=0.8,
+          bbox_to_anchor=(0.42, -0.13), borderaxespad=0)
+ax.text(-0.36, 1.03, "a", transform=ax.transAxes, fontsize=12, fontweight="bold")
+
+# ------------------------------------------------------------------ b  seven cases
+ax = fig.add_subplot(top[1])
+K = 4.2                                                       # points^2 per kt of rare earths recovered
+
+
+def pie(ax_, x, y, frac, size):
+    """Circle of area `size` at (x, y) split into a wedge `frac` (magnet elements) and the rest."""
+    for a0, a1, col in [(0.0, frac, C_MAG), (frac, 1.0, C_OTH)]:
+        th = 2 * np.pi * np.linspace(a0, a1, 60) + np.pi / 2
+        xy = np.vstack([[0, 0], np.column_stack([np.cos(th), np.sin(th)])])
+        ax_.scatter([x], [y], marker=xy, s=np.abs(xy).max() ** 2 * size, facecolor=col, edgecolor="white", lw=0.3, zorder=3)
+
+
+DX = {"C1": (0.10, -70), "C2": (-0.02, 95), "C3": (0.17, -55), "C4": (0.26, -75), "C5": (-0.50, 95), "C6": (0.42, -125), "C7": (-0.52, 85)}
+for c, r in summ.iterrows():
+    if r.REE_kt > 0:
+        pie(ax, r.co2_Gt, r.net_cost_bn, r.magnet_kt / r.REE_kt, K * r.REE_kt)
+    else:
+        ax.scatter([r.co2_Gt], [r.net_cost_bn], marker="D", s=16, facecolor="white", edgecolor=INK, lw=0.8, zorder=4)
+    ax.annotate(c, (r.co2_Gt, r.net_cost_bn), xytext=(r.co2_Gt + DX[c][0], r.net_cost_bn + DX[c][1]), fontsize=7.5, fontweight="bold",
+                color=INK, ha="center", va="center")
+ax.axhline(0, color="#B8BEC7", lw=0.5, zorder=0)
+ax.axvline(0, color="#B8BEC7", lw=0.5, zorder=0)
+ax.set_xlim(-0.6, 5.0)
+ax.set_ylim(-220, 1800)
+ax.set_yticks([0, 500, 1000, 1500])
+ax.tick_params(labelsize=7)
+ax.set_xlabel("Net CO$_2$e, 2025–2050, Gt", fontsize=8)
+ax.set_ylabel("Net cost, 2025–2050, US$ bn", fontsize=8)
+NAMES = {"C1": "Cement: fresh ash", "C2": "Cement: fresh and legacy ash", "C3": "Cement + rest of fresh ash roasted",
+         "C4": "C3 + legacy ash roasted, ramp 1", "C5": "C3 + legacy ash roasted, ramp 2",
+         "C6": "Cement first, all other ash roasted, ramp 2", "C7": "All ash roasted, ramp 2"}
+for i, (c, n) in enumerate(NAMES.items()):
+    ax.text(0.025, 0.965 - 0.062 * i, c, transform=ax.transAxes, fontsize=6.5, fontweight="bold", color=INK, va="top")
+    ax.text(0.085, 0.965 - 0.062 * i, n, transform=ax.transAxes, fontsize=6.5, color=INK, va="top")
+hk = [Line2D([], [], marker="o", ls="", markerfacecolor="none", markeredgecolor=MUTED, markeredgewidth=0.6, markersize=np.sqrt(K * v), label=f"{v} kt")
+      for v in (50, 150, 300)]
+ax.text(0.985, 0.305, "Circle area: rare earths recovered", transform=ax.transAxes, fontsize=6.5, ha="right", color=INK)
+l1 = ax.legend(handles=hk, loc="lower right", fontsize=6.5, ncol=3, columnspacing=3.0,
+               handletextpad=1.9, borderpad=1.4, bbox_to_anchor=(1.0, 0.085))
+ax.add_artist(l1)
+ax.legend(handles=[Patch(color=C_MAG, label="Nd, Pr, Dy, Tb"), Patch(color=C_OTH, label="Other rare earths, Y, Sc"),
+                   Line2D([], [], marker="D", ls="", markerfacecolor="white", markeredgecolor=INK, markersize=4, label="None recovered")],
+          loc="lower right", fontsize=6.5, ncol=3, handlelength=0.9, handletextpad=0.4, columnspacing=1.0, bbox_to_anchor=(1.0, -0.005))
+ax.text(-0.13, 1.03, "b", transform=ax.transAxes, fontsize=12, fontweight="bold")
+
+# ------------------------------------------------------------------ c  total demand with pies
+ax = fig.add_subplot(mid[0])
+tot25 = DEM["A"].loc[2025, EL].sum() / 1e3
+ax.plot([2021, 2025], [tot25, tot25], color=INK, lw=1.4, solid_capstyle="butt")
+for s_, col in TRAJ.items():
+    ax.plot(YEARS, DEM[s_].loc[YEARS, EL].sum(axis=1) / 1e3, color=col, lw=1.3, label=f"Trajectory {s_}")
+ax.set_xlim(2021, 2058.5)
+ax.set_xticks([2025, 2030, 2035, 2040, 2045, 2050])
+ax.set_ylim(0, 22)
+ax.set_yticks([0, 5, 10, 15, 20])
+ax.tick_params(labelsize=7)
+ax.set_ylabel("US rare-earth demand, kt yr$^{-1}$", fontsize=8)
+ax.legend(loc="upper left", fontsize=6.5, handlelength=1.2, ncol=2, columnspacing=1.0, bbox_to_anchor=(0.0, 1.02))
+
+
+def demand_pie(xc, yc, s_, year, r=0.085, label=None):
+    d = DEM[s_].loc[year]
+    f = d[MAGNET].sum() / d[EL].sum()
+    ia = ax.inset_axes([xc - r, yc - r * 1.42, 2 * r, 2 * r * 1.42])
+    ia.pie([f, 1 - f], colors=[C_MAG, C_OTH], startangle=90, counterclock=False, wedgeprops=dict(lw=0.4, edgecolor="white"))
+    ia.set_aspect("equal")
+    if label:
+        ax.text(xc, yc - r * 1.42 - 0.012, label, transform=ax.transAxes, fontsize=6.5, ha="center", va="top", color=INK)
+    return 100 * f
+
+
+f25 = demand_pie(0.11, 0.62, "A", 2025)
+ax.text(0.11, 0.62 + 0.14, f"2025\n{f25:.0f} %", transform=ax.transAxes, fontsize=6.5, ha="center", va="bottom", color=INK)
+ax.annotate("", xy=(2025, tot25 + 0.4), xytext=(2025, tot25 + 3.6), arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.5))
+share50 = {}
+for i, s_ in enumerate(TRAJ):
+    xc = 0.865 + (0.075 if i % 2 else -0.045) + 0.0
+    yc = 0.83 - 0.205 * i
+    share50[s_] = demand_pie(0.905, yc, s_, 2050, r=0.07)
+    ax.text(0.83, yc, f"{s_}", transform=ax.transAxes, fontsize=7, fontweight="bold", color=TRAJ[s_], ha="right", va="center")
+    ax.text(0.985, yc, f"{share50[s_]:.0f} %", transform=ax.transAxes, fontsize=6.5, color=INK, ha="left", va="center", clip_on=False)
+ax.text(0.905, 0.985, "2050", transform=ax.transAxes, fontsize=6.5, ha="center", va="top", color=INK)
+ax.text(0.30, 0.10, "Pies: share of Nd, Pr, Dy, Tb", transform=ax.transAxes, fontsize=6.5, color=MUTED)
+ax.text(-0.14, 1.04, "c", transform=ax.transAxes, fontsize=12, fontweight="bold")
+
+# ------------------------------------------------------------------ d  magnet and other demand by trajectory
+ax = fig.add_subplot(mid[1])
+YS = [2030, 2040, 2050]
+w = 0.19
+for j, yr in enumerate(YS):
+    for i, s_ in enumerate(TRAJ):
+        d = DEM[s_].loc[yr]
+        m, o = d[MAGNET].sum() / 1e3, (d[EL].sum() - d[MAGNET].sum()) / 1e3
+        x = j + (i - 1.5) * w
+        ax.bar(x, m, width=w * 0.9, color=C_MAG, lw=0)
+        ax.bar(x, o, width=w * 0.9, bottom=m, color=C_OTH, lw=0)
+        ax.text(x, m + o + 0.25, s_, ha="center", va="bottom", fontsize=6.5, fontweight="bold", color=TRAJ[s_])
+ax.set_xticks(range(3))
+ax.set_xticklabels([str(y) for y in YS])
+ax.set_ylim(0, 22)
+ax.set_yticks([0, 5, 10, 15, 20])
+ax.tick_params(labelsize=7)
+ax.tick_params(axis="x", length=0)
+ax.set_ylabel("US demand, kt yr$^{-1}$", fontsize=8)
+ax.legend(handles=[Patch(color=C_MAG, label="Nd, Pr, Dy, Tb"), Patch(color=C_OTH, label="Other rare earths, Y, Sc")], loc="upper left",
+          fontsize=6.5, handlelength=0.9, bbox_to_anchor=(0.0, 1.02))
+ax.text(-0.2, 1.04, "d", transform=ax.transAxes, fontsize=12, fontweight="bold")
+
+# ------------------------------------------------------------------ e  annual supply, case C7
+CASE = "C7"
+a7 = ann[ann.case == CASE].set_index("year")
+GRP = [("Nd", "#1D3E6E"), ("Pr", "#6A8FC7"), ("Dy", "#2A9D8F"), ("Tb", "#8FD3C7"), ("other", "#C9CED6"), ("Y", "#A6761D"), ("Sc", "#E9C46A")]
+OTHER = ["La", "Ce", "Sm", "Eu", "Gd", "Er", "HoLu"]
+ax = fig.add_subplot(outer[2])
+base = np.zeros(len(YEARS))
+for src in ["fresh", "legacy"]:
+    for g, col in GRP:
+        els = OTHER if g == "other" else [g]
+        vf = sum(a7.loc[YEARS, f"supf_{e}"].values for e in els) / 1e3
+        v = vf if src == "fresh" else sum(a7.loc[YEARS, f"sup_{e}"].values for e in els) / 1e3 - vf
+        ax.fill_between(YEARS, base, base + v, color=col, lw=0, alpha=1.0 if src == "fresh" else 0.4,
+                        label=(("Other La–Lu" if g == "other" else g) if src == "fresh" else None))
+        base += v
+    if src == "fresh":
+        fresh_top = base.copy()
+        ax.plot(YEARS, base, color="white", lw=0.9)
+ax.plot(YEARS, base, color=INK, lw=0.8)
+ax.set_xlim(2025, 2050)
+ax.set_xticks([2025, 2030, 2035, 2040, 2045, 2050])
+ax.set_ylim(0, 20)
+ax.set_yticks([0, 5, 10, 15, 20])
+ax.tick_params(labelsize=7)
+ax.set_ylabel("Recovered, kt yr$^{-1}$", fontsize=8)
+ax.text(2043, fresh_top[18] + (base[18] - fresh_top[18]) * 0.5, "from legacy ash (ramp 2)", fontsize=7, color=INK, va="center", ha="center")
+ax.text(2028.2, fresh_top[3] * 0.5, "from fresh ash", fontsize=7, color=INK, va="center", ha="center")
+h, l = ax.get_legend_handles_labels()
+ax.legend(h, l, loc="lower left", ncol=7, fontsize=7, handlelength=0.9, handletextpad=0.3, columnspacing=1.0, bbox_to_anchor=(0.0, 1.02), borderaxespad=0)
+ax.text(-0.075, 1.08, "e", transform=ax.transAxes, fontsize=12, fontweight="bold")
+
+fig.savefig(FIG / "Fig3_CasesDemandSupply.png", dpi=300)
+fig.savefig(FIG / "Fig3_CasesDemandSupply.pdf")
+print("magnet share of demand, %: 2025", round(f25, 1), "| 2050", {k: round(v, 1) for k, v in share50.items()})
+for yr in YS:
+    print(yr, {s_: (round(DEM[s_].loc[yr, MAGNET].sum() / 1e3, 2), round(DEM[s_].loc[yr, EL].sum() / 1e3, 2)) for s_ in TRAJ})
+print(CASE, "annual supply, kt: 2025", round(base[0], 2), "| max", round(base.max(), 2), "in", YEARS[int(base.argmax())], "| 2050", round(base[-1], 2))
+print(CASE, "Nd t/yr 2030, 2040, 2050:", [round(a7.loc[y, 'sup_Nd']) for y in YS], "| central Nd demand:", [round(DEM['central'].loc[y, 'Nd']) for y in YS])

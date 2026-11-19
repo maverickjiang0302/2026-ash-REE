@@ -1,0 +1,34 @@
+study,route,group,trl_range,trl_plot_x,efficiency_pct,citations_2026_11_11,note,label,label_pos,doi
+King 2018,Direct HCl leach,Mineral acid,5–6,5.7,100,148,Near 100% for high-calcium Powder River Basin ash,King 2018,l,10.1016/j.coal.2018.05.009
+Widowati 2024,Direct HCl leach,Mineral acid,5–6,5.3,90.5,8,High calcium and iron ash,,,10.1007/s42461-024-01124-w
+Pan 2020,"Beneficiation, then acid leach",Mineral acid,5–6,5.6,79.9,172,After physical pre-concentration,,,10.1016/j.chemosphere.2020.126112
+Fu 2024,Mild HCl leach,Mineral acid,5–6,5.38,71.1,14,"Fluidized-bed ash, 1 M HCl at 60 °C",,,10.1016/j.cej.2024.153056
+Taggart 2016,Heated HNO3 digestion,Mineral acid,5–6,5.78,70,311,Powder River Basin ashes,Taggart 2016,b,10.1021/acs.est.6b00085
+Pan 2021 (baseline),"Direct acid leach, no pre-treatment",Mineral acid,5–6,5.25,20,186,Glassy ash before roasting,Untreated glassy ash,r,10.1016/j.jclepro.2020.124725
+Taggart 2018,NaOH roasting,"Matrix opening, then acid",3–4,3.6,90,166,More than 90% reported,,,10.1016/j.coal.2018.06.021
+Pan 2021,Na2CO3 roasting,"Matrix opening, then acid",3–4,3.42,89,186,79% with NaOH roasting,,,10.1016/j.jclepro.2020.124725
+Tang 2019,Na2CO3 fusion at 860 °C,"Matrix opening, then acid",3–4,3.72,72.8,140,Then 3 M HCl,,,10.1016/j.mineng.2019.01.027
+Mokoena 2022,"NaOH fusion, then HCl","Matrix opening, then acid",3–4,3.5,33,67,"South African ash, 2 M HCl",,,10.1016/j.coal.2022.104037
+Wen 2020,NaOH solution pre-treatment,"Matrix opening, then acid",3–4,3.3,95.5,56,79% with grinding alone,Wen 2020,t,10.1080/19392699.2020.1790537
+Trinh 2022,"NaOH leach, then HCl","Matrix opening, then acid",3–4,3.86,90,28,More than 90% reported,,,10.1080/12269328.2022.2120092
+Rosita 2023,"NaOH, then organic acid","Matrix opening, then acid",3–4,3.22,77.6,33,Up from 32% without NaOH,,,10.1016/j.jre.2023.09.001
+Shoppert 2022,"Desilication, then (NH4)2SO4 and H2SO4","Matrix opening, then acid",3–4,3.56,75,28,70–80% reported; midpoint plotted,,,10.3390/ma16010006
+Gerardo 2025,Acid baking,"Matrix opening, then acid",3,3.02,74,6,Avoids silica gel,,,10.1021/acs.est.5c08817
+Fan 2022,ZnO sintering,"Matrix opening, then acid",2–3,2.52,87.1,27,Also 93% Al and Si,,,10.1016/j.jhazmat.2022.129308
+Thomas 2026,Citric acid,Green solvents,3–4,3.44,77,1,54–100% across three ashes; midpoint plotted,,,10.1016/j.susmat.2026.e02083
+Banerjee 2021,Tartaric acid,Green solvents,3–4,3.66,62,76,Leaves ash mineralogy intact,,,10.1016/j.hydromet.2021.105575
+Karan 2023,Lactic acid,Green solvents,3–4,3.14,89,13,Lignite ash,,,10.1080/01496395.2023.2227758
+Liu 2023 (ES&T),"Citrate at pH 4, Class C ash",Green solvents,3–4,3.78,60,95,Calcium-rich ash,,,10.1021/acs.est.2c09273
+Liu 2023 (ES&T),"Citrate at pH 4, Class F ash",Green solvents,3–4,3.6,10,95,Glassy ash,"Class F ash, citrate",r,10.1021/acs.est.2c09273
+Liu 2023 (Minerals),Ionic liquid,Green solvents,3–4,3.5,55,21,44–66% across six ashes; midpoint plotted,,,10.3390/min13070952
+Liu 2026,Ionic liquid on leachate,Green solvents,3–4,3.3,51,5,Five reuse cycles,,,10.1038/s44296-025-00088-2
+Men 2026,"Deep eutectic solvent, microwave",Green solvents,2–3,2.64,89.2,0,Choline chloride with p-toluenesulfonic acid,,,10.1080/09593330.2026.2668855
+Lomanjaya 2023,Subcritical water,Intensified or activated,2–3,2.3,80.3,7,"Yttrium only, 5 minutes",,,10.1002/jctb.7451
+Chen 2023,Microwave HCl,Intensified or activated,2–3,2.7,74.9,16,"87% light, 35% heavy rare earths",,,10.1080/19392699.2022.2163390
+Stojkovic 2024,"Ultrasonic roast, microwave leach",Intensified or activated,2–3,2.8,80,27,About 80%,,,10.3390/met14040371
+Ketegenov 2024,"High-voltage pulses, citric acid",Intensified or activated,2–3,2.42,77,10,"74–79% for Ce, Y, La; 28% untreated",,,10.3390/min14070693
+Xing 2023,Mechanochemical milling with EDTA,Intensified or activated,2–3,2.2,85,38,"82–89%, light rare earths",,,10.1016/j.psep.2023.05.022
+Shi 2026,"Bioleaching, fluidized-bed ash",Biological and electrochemical,2–3,2.3,40.4,0,Acidithiobacillus ferrooxidans,,,10.3390/ma19132861
+Shi 2026,"Bioleaching, pulverized-coal ash",Biological and electrochemical,2–3,2.5,12.9,0,Acidithiobacillus ferrooxidans,Bioleaching,r,10.3390/ma19132861
+Park and Liang 2019,Yeast bioleaching,Biological and electrochemical,2–3,2.72,67.7,110,Ytterbium; 64.6% for erbium,,,10.1007/s40789-019-0238-5
+Lima 2022,"Electrodialytic, citric acid",Biological and electrochemical,2–3,2.6,40,17,70 Wh per 100 g ash,,,10.1149/1945-7111/ac56a6
