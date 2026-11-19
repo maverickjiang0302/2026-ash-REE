@@ -5,8 +5,9 @@ b  seven cases: cumulative 2025-2050 net CO2e (x) and net cost after product rev
    recovered, split into the magnet elements (Nd, Pr, Dy, Tb; clean-energy-transition rare earths) and the other items
 c  total US rare-earth demand (13 items), flat at the 2021-2024 mean until 2025 and then under DOE trajectories A-D;
    pies = magnet elements against the other items in 2025 and, for each trajectory, in 2050
-d  demand of the magnet elements and of the other items in 2030, 2040 and 2050, one bar per trajectory
-e  annual recovered supply by element if all fresh and legacy ash is roasted under ramp 2 (case C7, central estimates)
+d  recovered supply as a share of demand in 2030, 2040 and 2050 for cases C4 and C5 under trajectories A and D:
+   bars = the magnet elements together, circles = all 13 items
+e  annual recovered supply by element in case C4 (legacy ash roasted under ramp 1, central estimates)
 Reads ./data written by 02_scenarios.py and the v10 inputs.
 """
 from pathlib import Path
@@ -159,31 +160,41 @@ ax.text(0.905, 0.985, "2050", transform=ax.transAxes, fontsize=6.5, ha="center",
 ax.text(0.30, 0.10, "Pies: share of Nd, Pr, Dy, Tb", transform=ax.transAxes, fontsize=6.5, color=MUTED)
 ax.text(-0.14, 1.04, "c", transform=ax.transAxes, fontsize=12, fontweight="bold")
 
-# ------------------------------------------------------------------ d  magnet and other demand by trajectory
+# ------------------------------------------------------------------ d  supply as a share of demand, C4 and C5 under A and D
 ax = fig.add_subplot(mid[1])
 YS = [2030, 2040, 2050]
+COMBO = [("C4", "A"), ("C4", "D"), ("C5", "A"), ("C5", "D")]
 w = 0.19
-for j, yr in enumerate(YS):
-    for i, s_ in enumerate(TRAJ):
+share_d = {}
+for i, (c, s_) in enumerate(COMBO):
+    a_ = ann[ann.case == c].set_index("year")
+    for j, yr in enumerate(YS):
         d = DEM[s_].loc[yr]
-        m, o = d[MAGNET].sum() / 1e3, (d[EL].sum() - d[MAGNET].sum()) / 1e3
+        m = 100 * sum(a_.loc[yr, f"sup_{e}"] for e in MAGNET) / d[MAGNET].sum()
+        t = 100 * sum(a_.loc[yr, f"sup_{e}"] for e in EL) / d[EL].sum()
+        share_d[(c, s_, yr)] = (m, t)
         x = j + (i - 1.5) * w
-        ax.bar(x, m, width=w * 0.9, color=C_MAG, lw=0)
-        ax.bar(x, o, width=w * 0.9, bottom=m, color=C_OTH, lw=0)
-        ax.text(x, m + o + 0.25, s_, ha="center", va="bottom", fontsize=6.5, fontweight="bold", color=TRAJ[s_])
+        ax.bar(x, m, width=w * 0.9, color=TRAJ[s_], lw=0, alpha=0.55 if c == "C4" else 1.0, hatch="////" if c == "C4" else None,
+               edgecolor="white")
+        ax.scatter([x], [t], s=11, facecolor="white", edgecolor=INK, lw=0.7, zorder=4)
+        ax.text(x, m + 4, f"{m:.0f}", ha="center", va="bottom", fontsize=5.5, color=INK)
+ax.axhline(100, color=INK, lw=0.6, ls=(0, (3, 2)))
 ax.set_xticks(range(3))
 ax.set_xticklabels([str(y) for y in YS])
-ax.set_ylim(0, 22)
-ax.set_yticks([0, 5, 10, 15, 20])
+ax.set_ylim(0, 215)
+ax.set_yticks([0, 50, 100, 150, 200])
 ax.tick_params(labelsize=7)
 ax.tick_params(axis="x", length=0)
-ax.set_ylabel("US demand, kt yr$^{-1}$", fontsize=8)
-ax.legend(handles=[Patch(color=C_MAG, label="Nd, Pr, Dy, Tb"), Patch(color=C_OTH, label="Other rare earths, Y, Sc")], loc="upper left",
-          fontsize=6.5, handlelength=0.9, bbox_to_anchor=(0.0, 1.02))
+ax.set_ylabel("Supply ÷ demand, %", fontsize=8)
+hd = [Patch(facecolor=TRAJ[s_], alpha=0.55 if c == "C4" else 1.0, hatch="////" if c == "C4" else None, edgecolor="white", label=f"{c} + {s_}")
+      for c, s_ in COMBO]
+hd.append(Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=INK, markeredgewidth=0.7, markersize=3.5, label="All 13 items"))
+ax.legend(handles=hd, loc="upper left", fontsize=6.5, handlelength=1.1, ncol=3, columnspacing=0.9, handletextpad=0.4, bbox_to_anchor=(-0.02, 1.03))
+ax.text(0.02, 0.795, "Bars: Nd, Pr, Dy, Tb together", transform=ax.transAxes, fontsize=6.5, ha="left", color=MUTED)
 ax.text(-0.2, 1.04, "d", transform=ax.transAxes, fontsize=12, fontweight="bold")
 
-# ------------------------------------------------------------------ e  annual supply, case C7
-CASE = "C7"
+# ------------------------------------------------------------------ e  annual supply, case C4
+CASE = "C4"
 a7 = ann[ann.case == CASE].set_index("year")
 GRP = [("Nd", "#1D3E6E"), ("Pr", "#6A8FC7"), ("Dy", "#2A9D8F"), ("Tb", "#8FD3C7"), ("other", "#C9CED6"), ("Y", "#A6761D"), ("Sc", "#E9C46A")]
 OTHER = ["La", "Ce", "Sm", "Eu", "Gd", "Er", "HoLu"]
@@ -203,12 +214,13 @@ for src in ["fresh", "legacy"]:
 ax.plot(YEARS, base, color=INK, lw=0.8)
 ax.set_xlim(2025, 2050)
 ax.set_xticks([2025, 2030, 2035, 2040, 2045, 2050])
-ax.set_ylim(0, 20)
-ax.set_yticks([0, 5, 10, 15, 20])
+ax.set_ylim(0, 8)
+ax.set_yticks([0, 2, 4, 6, 8])
 ax.tick_params(labelsize=7)
 ax.set_ylabel("Recovered, kt yr$^{-1}$", fontsize=8)
-ax.text(2043, fresh_top[18] + (base[18] - fresh_top[18]) * 0.5, "from legacy ash (ramp 2)", fontsize=7, color=INK, va="center", ha="center")
-ax.text(2028.2, fresh_top[3] * 0.5, "from fresh ash", fontsize=7, color=INK, va="center", ha="center")
+ax.text(2038, fresh_top[13] + (base[13] - fresh_top[13]) * 0.5, "from legacy ash (ramp 1)", fontsize=7, color=INK, va="center", ha="center")
+ax.text(2029, fresh_top[4] * 0.5, "from fresh ash", fontsize=7, color=INK, va="center", ha="center")
+ax.text(2046.3, 7.7, "open disposal units\nhave closed", fontsize=6.5, color=MUTED, va="top", ha="left")
 h, l = ax.get_legend_handles_labels()
 ax.legend(h, l, loc="lower left", ncol=7, fontsize=7, handlelength=0.9, handletextpad=0.3, columnspacing=1.0, bbox_to_anchor=(0.0, 1.02), borderaxespad=0)
 ax.text(-0.075, 1.08, "e", transform=ax.transAxes, fontsize=12, fontweight="bold")
@@ -216,7 +228,7 @@ ax.text(-0.075, 1.08, "e", transform=ax.transAxes, fontsize=12, fontweight="bold
 fig.savefig(FIG / "Fig3_CasesDemandSupply.png", dpi=300)
 fig.savefig(FIG / "Fig3_CasesDemandSupply.pdf")
 print("magnet share of demand, %: 2025", round(f25, 1), "| 2050", {k: round(v, 1) for k, v in share50.items()})
-for yr in YS:
-    print(yr, {s_: (round(DEM[s_].loc[yr, MAGNET].sum() / 1e3, 2), round(DEM[s_].loc[yr, EL].sum() / 1e3, 2)) for s_ in TRAJ})
+for (c, s_, yr), (m, t) in share_d.items():
+    print(c, s_, yr, "magnet", round(m), "% | all 13 items", round(t), "%")
 print(CASE, "annual supply, kt: 2025", round(base[0], 2), "| max", round(base.max(), 2), "in", YEARS[int(base.argmax())], "| 2050", round(base[-1], 2))
 print(CASE, "Nd t/yr 2030, 2040, 2050:", [round(a7.loc[y, 'sup_Nd']) for y in YS], "| central Nd demand:", [round(DEM['central'].loc[y, 'Nd']) for y in YS])
