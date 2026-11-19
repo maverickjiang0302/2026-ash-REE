@@ -4,7 +4,7 @@ a  map of fresh fly ash (2025, by plant) and legacy fly ash (all ash in the disp
 b  fresh fly ash per year by class and grade, 2025-2050 (announced retirements)
 c  content of each rare-earth item: fresh ash summed over 2025-2050 by tier, and all legacy fly ash (1,288 Mt) split
    into Class F and Class C, cement grade and other (central estimate); the bracket is the p10-p90 range of the
-   legacy content
+   legacy content; the number left of each item is the total content divided by US demand in 2025
 d  fresh-ash content / US demand per item and year (central demand); black tick and right label = first year below 1
 Reads ./data written by 01_legacy_class_grade.py and the v10 inputs. Needs matplotlib, pandas, pyshp.
 """
@@ -45,7 +45,7 @@ sites = pd.read_csv(D / "v11_sites.csv")
 fr = pd.DataFrame({y: (fresh.loc[y] * FAC.loc[y, fresh.columns] * content[fresh.columns]).sum(axis=1) for y in YEARS}).T
 
 fig = plt.figure(figsize=(7.09, 9.9))
-gs = fig.add_gridspec(3, 2, height_ratios=[1.08, 0.95, 1.05], hspace=0.36, wspace=0.42, left=0.1, right=0.93, top=0.995, bottom=0.05)
+gs = fig.add_gridspec(3, 2, height_ratios=[1.08, 0.95, 1.05], hspace=0.36, wspace=0.6, left=0.1, right=0.93, top=0.995, bottom=0.05)
 AX = {"a": fig.add_subplot(gs[0, :]), "b": fig.add_subplot(gs[1, 0]), "c": fig.add_subplot(gs[1, 1]), "d": fig.add_subplot(gs[2, :])}
 
 
@@ -149,8 +149,14 @@ ax.set_xlim(0, 360)
 ax.set_xticks([0, 100, 200, 300])
 ax.set_xlabel("Content, kt")
 ax.legend(loc="center right", fontsize=6, handlelength=1.0, bbox_to_anchor=(1.04, 0.36), labelspacing=0.3)
+mult = left * 1e3 / DEM.loc[2025, EL].values                                  # total content over 2025 demand
+for yi, m in zip(yv, mult):
+    ax.text(-0.185, yi, f"{m:,.0f}×", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=6.5, color=MUTED)
+ax.text(-0.185, len(EL) - 0.3, "× 2025\ndemand", transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=6, color=MUTED,
+        linespacing=0.95)
 ax.set_box_aspect(1)
-letter(ax, "c", -0.25)
+letter(ax, "c", -0.5)
+print("content over 2025 demand:", dict(zip(EL, np.round(mult).astype(int))))
 
 # ---------------------------------------------------------------- d  fresh-ash content / demand heatmap
 ax = AX["d"]

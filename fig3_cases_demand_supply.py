@@ -8,6 +8,7 @@ c  total US rare-earth demand (13 items), flat at the 2021-2024 mean until 2025 
 d  recovered supply as a share of demand in 2030, 2040 and 2050 for cases C4 and C5 under trajectories A and D:
    bars = the magnet elements together, circles = all 13 items
 e  annual recovered supply by element in case C4 (legacy ash roasted under ramp 1, central estimates)
+f  NaOH and nitric acid needed in the peak year of each case, as multiples of US output and US consumption
 Reads ./data written by 02_scenarios.py and the v10 inputs.
 """
 from pathlib import Path
@@ -40,10 +41,11 @@ ann = pd.read_csv(D / "v11_cases_annual.csv")
 dem = pd.read_csv(D / "v10_demand_t.csv")
 DEM = {s: dem[dem.scenario == s].pivot_table(index="year", columns="element", values="demand_t") for s in dem.scenario.unique()}
 
-fig = plt.figure(figsize=(7.09, 8.6))
+fig = plt.figure(figsize=(7.09, 8.8))
 outer = fig.add_gridspec(3, 1, height_ratios=[1.25, 0.95, 0.9], hspace=0.36, left=0.085, right=0.985, top=0.975, bottom=0.05)
 top = outer[0].subgridspec(1, 2, width_ratios=[0.55, 1.6], wspace=0.3)
 mid = outer[1].subgridspec(1, 2, width_ratios=[1.25, 1.0], wspace=0.3)
+bot = outer[2].subgridspec(1, 2, width_ratios=[1.55, 1.0], wspace=0.27)
 
 # ------------------------------------------------------------------ a  recovery by tier
 TIERS = ["F_grade", "C_grade", "nonspec", "legacy"]
@@ -190,7 +192,7 @@ hd = [Patch(facecolor=TRAJ[s_], alpha=0.55 if c == "C4" else 1.0, hatch="////" i
       for c, s_ in COMBO]
 hd.append(Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=INK, markeredgewidth=0.7, markersize=3.5, label="All 13 items"))
 ax.legend(handles=hd, loc="upper left", fontsize=6.5, handlelength=1.1, ncol=3, columnspacing=0.9, handletextpad=0.4, bbox_to_anchor=(-0.02, 1.03))
-ax.text(0.02, 0.795, "Bars: Nd, Pr, Dy, Tb together", transform=ax.transAxes, fontsize=6.5, ha="left", color=MUTED)
+ax.text(0.02, 0.73, "Bars: Nd, Pr,\nDy, Tb together", transform=ax.transAxes, fontsize=6.5, ha="left", color=MUTED, linespacing=0.95)
 ax.text(-0.2, 1.04, "d", transform=ax.transAxes, fontsize=12, fontweight="bold")
 
 # ------------------------------------------------------------------ e  annual supply, case C4
@@ -198,7 +200,7 @@ CASE = "C4"
 a7 = ann[ann.case == CASE].set_index("year")
 GRP = [("Nd", "#1D3E6E"), ("Pr", "#6A8FC7"), ("Dy", "#2A9D8F"), ("Tb", "#8FD3C7"), ("other", "#C9CED6"), ("Y", "#A6761D"), ("Sc", "#E9C46A")]
 OTHER = ["La", "Ce", "Sm", "Eu", "Gd", "Er", "HoLu"]
-ax = fig.add_subplot(outer[2])
+ax = fig.add_subplot(bot[0])
 base = np.zeros(len(YEARS))
 for src in ["fresh", "legacy"]:
     for g, col in GRP:
@@ -220,10 +222,30 @@ ax.tick_params(labelsize=7)
 ax.set_ylabel("Recovered, kt yr$^{-1}$", fontsize=8)
 ax.text(2038, fresh_top[13] + (base[13] - fresh_top[13]) * 0.5, "from legacy ash (ramp 1)", fontsize=7, color=INK, va="center", ha="center")
 ax.text(2029, fresh_top[4] * 0.5, "from fresh ash", fontsize=7, color=INK, va="center", ha="center")
-ax.text(2046.3, 7.7, "open disposal units\nhave closed", fontsize=6.5, color=MUTED, va="top", ha="left")
+ax.text(2046.2, 7.7, "open units\nclosed", fontsize=6.5, color=MUTED, va="top", ha="left")
 h, l = ax.get_legend_handles_labels()
-ax.legend(h, l, loc="lower left", ncol=7, fontsize=7, handlelength=0.9, handletextpad=0.3, columnspacing=1.0, bbox_to_anchor=(0.0, 1.02), borderaxespad=0)
-ax.text(-0.075, 1.08, "e", transform=ax.transAxes, fontsize=12, fontweight="bold")
+ax.legend(h, l, loc="lower left", ncol=7, fontsize=6.5, handlelength=0.8, handletextpad=0.25, columnspacing=0.6, bbox_to_anchor=(-0.02, 1.02), borderaxespad=0)
+ax.text(-0.125, 1.1, "e", transform=ax.transAxes, fontsize=12, fontweight="bold")
+
+# ------------------------------------------------------------------ f  reagent need of the cases against US output and consumption
+ax = fig.add_subplot(bot[1])
+SER = [("NaOH_x_output", "NaOH ÷ US output", "#B5651D", None), ("NaOH_x_consumption", "NaOH ÷ US consumption", "#B5651D", "////"),
+       ("HNO3_x_output", "Nitric acid ÷ US output\nand consumption", "#3A6EA5", None)]
+RC = ["C3", "C4", "C5", "C6", "C7"]
+for j, c in enumerate(RC):
+    for i, (col, lab, colr, hatch) in enumerate(SER):
+        ax.bar(j + (i - 1) * 0.27, summ.loc[c, col], width=0.25, color=colr, alpha=0.55 if hatch else 1.0, hatch=hatch, edgecolor="white", lw=0)
+ax.axhline(1, color=INK, lw=0.6, ls=(0, (3, 2)))
+ax.set_xticks(range(len(RC)))
+ax.set_xticklabels(RC)
+ax.set_ylim(0, 14.5)
+ax.set_yticks([0, 2, 4, 6, 8, 10, 12])
+ax.tick_params(labelsize=7)
+ax.tick_params(axis="x", length=0)
+ax.set_ylabel("Reagent need in peak year,\nmultiple of US total", fontsize=8)
+ax.legend(handles=[Patch(facecolor=colr, alpha=0.55 if h else 1.0, hatch=h, edgecolor="white", label=lab) for _, lab, colr, h in SER], loc="upper left",
+          fontsize=6.3, handlelength=1.1, labelspacing=0.3, bbox_to_anchor=(-0.02, 1.04))
+ax.text(-0.27, 1.1, "f", transform=ax.transAxes, fontsize=12, fontweight="bold")
 
 fig.savefig(FIG / "Fig3_CasesDemandSupply.png", dpi=300)
 fig.savefig(FIG / "Fig3_CasesDemandSupply.pdf")

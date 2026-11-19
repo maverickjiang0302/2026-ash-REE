@@ -19,7 +19,16 @@ Cases:
   C6  cement first, ramp 2              cement-grade fresh and legacy ash to cement; all other fresh and legacy ash roasted
   C7  all ash roasted, ramp 2           every tonne of fresh and legacy ash roasted
 
-Outputs (./data): v11_cases_summary.csv, v11_cases_annual.csv, v11_ramps.csv.
+Reagents: roasting uses 1.0 t of NaOH and 1.26 t of nitric acid (100 %) per tonne of ash. The need of each case is compared
+with US output and consumption (data/us_reagent_supply.csv).
+
+Development goals: the ash that must be roasted each year from 2027 so that the supply of each magnet element (Nd, Pr,
+Dy, Tb) reaches 50 % or 100 % of that year's central US demand. Non-specification fresh ash is roasted first, then
+legacy ash (one pool, no closure limit, as in ramp 2), then concrete-grade fresh ash. Three reagent levels: as studied,
+90 % less and 99 % less; the cut lowers the reagent cost, the reagent emissions and the reagent need, nothing else.
+
+Outputs (./data): v11_cases_summary.csv, v11_cases_annual.csv, v11_ramps.csv, v11_goals_summary.csv,
+v11_goals_annual.csv, v11_process_lca_tea.csv.
 Run: python 02_scenarios.py
 """
 from pathlib import Path
@@ -50,6 +59,11 @@ dem = pd.read_csv(D / "v10_demand_t.csv")
 DEM = {s: dem[dem.scenario == s].pivot_table(index="year", columns="element", values="demand_t") for s in dem.scenario.unique()}
 rev = pd.read_csv(D / "v10_revenue_breakdown.csv").set_index("product").loc["All products"]
 lcont = pd.read_csv(D / "v11_legacy_content.csv", index_col=0)
+NAOH_T, HNO3_T = 1.0, 1.26                          # t of reagent per t of ash roasted (100 % basis)
+US = pd.read_csv(D / "us_reagent_supply.csv").set_index("reagent")
+TERMS = pd.read_csv(D / "v11_roast_terms.csv", index_col=0)
+CHEM_COST = TERMS.loc["cost_naoh", "fresh_fly_F"] + TERMS.loc["cost_hno3", "fresh_fly_F"]          # US$ per t of ash
+CHEM_CO2 = (TERMS.loc["em_naoh", "fresh_fly_F"] + TERMS.loc["em_hno3", "fresh_fly_F"]) / 1e3       # t CO2e per t of ash
 REV = {"F_grade": rev.rev_usd_per_t_F, "C_grade": rev.rev_usd_per_t_C, "nonspec": rev.rev_usd_per_t_NS,
        "LF_g": rev.rev_usd_per_t_L, "LF_o": rev.rev_usd_per_t_L, "LC_g": rev.rev_usd_per_t_C, "LC_o": rev.rev_usd_per_t_C}
 
@@ -179,7 +193,113 @@ def summarise(ann, case, grade_case):
             "roast_fresh_Mt": ann.roast_fresh_Mt.sum(), "roast_legacy_Mt": ann.roast_legacy_Mt.sum(),
             "cement_fresh_Mt": ann.cement_fresh_Mt.sum(), "cement_legacy_Mt": ann.cement_legacy_Mt.sum(),
             "legacy_left_Mt": ann.legacy_left_Mt.iloc[-1], "cov_NdPr": cumcov(ann, ["Nd", "Pr"]), "cov_DyTb": cumcov(ann, ["Dy", "Tb"]),
-            "cov_mean13": float(np.mean([cumcov(ann, [e]) for e in EL]))}
+            "cov_mean13": float(np.mean([cumcov(ann, [e]) for e in EL])), **reagents(ann.roast_fresh_Mt + ann.roast_legacy_Mt)}
+
+
+def reagents(roast, cut=0.0):
+    """Peak-year reagent need (Mt) and its multiples of US output and consumption."""
+    pk = float(roast.max())
+    out = {"roast_peak_Mt": pk, "roast_peak_year": int(YEARS[int(np.argmax(roast.values))]), "roast_mean_Mt": float(roast[roast > 0].mean()) if pk > 0 else 0.0}
+    for name, dose in (("NaOH", NAOH_T), ("HNO3", HNO3_T)):
+        need = pk * dose * (1 - cut)
+        out[f"{name}_peak_Mt"] = need
+        out[f"{name}_x_output"] = need / US.loc[name, "us_output_Mt"]
+        out[f"{name}_x_consumption"] = need / US.loc[name, "us_consumption_Mt"]
+        out[f"{name}_cum_Mt"] = float(roast.sum()) * dose * (1 - cut)
+    return out
+
+
+def goal_run(target, cut=0.0, demand="central", grade_case="central"):
+    """Ash roasted each year from Y_EXT so that every magnet element reaches `target` x that year's demand."""
+    Dm = DEM[demand]
+    pool = cohorts(grade_case).sum()                                   # legacy, four tiers, no closure limit
+    rows = []
+    for y in YEARS:
+        f = fresh.loc[y]
+        use = {(t, R): 0.0 for t in FRESH + LEG}
+        short = 0.0
+        if y >= Y_EXT:
+            need = pd.Series({e: target * Dm.loc[y, e] for e in MAGNET})
+            g = lambda t: pd.Series({e: grams(e, t, y) for e in MAGNET})
+            # 1. non-specification fresh ash
+            q = min(f.nonspec, float((need / g("nonspec")).max()))
+            use[("nonspec", R)] = q
+            need = (need - q * g("nonspec")).clip(lower=0)
+            # 2. legacy ash, pro rata over the four tiers
+            if need.max() > 1e-9 and pool.sum() > 1e-9:
+                gl = sum(pool[t] * g(t) for t in LEG) / pool.sum()
+                q = min(pool.sum(), float((need / gl).max()))
+                fr = q / pool.sum()
+                for t in LEG:
+                    use[(t, R)] = fr * pool[t]
+                pool = pool * (1 - fr)
+                need = (need - q * gl).clip(lower=0)
+            # 3. concrete-grade fresh ash
+            if need.max() > 1e-9:
+                tot = f.F_grade + f.C_grade
+                gg = (f.F_grade * g("F_grade") + f.C_grade * g("C_grade")) / tot
+                q = min(tot, float((need / gg).max()))
+                use[("F_grade", R)], use[("C_grade", R)] = q * f.F_grade / tot, q * f.C_grade / tot
+                need = (need - q * gg).clip(lower=0)
+            short = float((need / pd.Series({e: Dm.loc[y, e] for e in MAGNET})).max())
+        scm = {t: f[t] - use[(t, R)] for t in ("F_grade", "C_grade")}       # the rest of the concrete-grade ash goes to cement
+        row = {"target": target, "cut": cut, "year": y, "cost_bn": 0.0, "co2_Mt": 0.0, "revenue_bn": 0.0, "shortfall": short}
+        for (t, u), v in use.items():
+            o = opt.loc[(y, t if t in FRESH else "legacy", R)]
+            row["cost_bn"] += v * (o.cost_usd_per_t - cut * CHEM_COST) / 1e3
+            row["co2_Mt"] += v * (o.co2e_t_per_t - cut * CHEM_CO2)
+            row["revenue_bn"] += v * REV[t] / 1e3
+        for t, v in scm.items():
+            o = opt.loc[(y, t, "scm")]
+            row["cost_bn"] += v * o.cost_usd_per_t / 1e3
+            row["co2_Mt"] += v * o.co2e_t_per_t
+        row["roast_fresh_Mt"] = sum(use[(t, R)] for t in FRESH)
+        row["roast_legacy_Mt"] = sum(use[(t, R)] for t in LEG)
+        for e in EL:
+            row[f"sup_{e}"] = sum(v * grams(e, t, y) for (t, u), v in use.items())
+        rows.append(row)
+    a = pd.DataFrame(rows)
+    a["legacy_left_Mt"] = np.nan
+    a.loc[a.index[-1], "legacy_left_Mt"] = pool.sum()
+    return a
+
+
+def goal_summary(a, target, cut):
+    roast = a.roast_fresh_Mt + a.roast_legacy_Mt
+    mag = sum(a[f"sup_{e}"].sum() for e in MAGNET) / 1e3
+    return {"target_pct": 100 * target, "reagent_cut_pct": 100 * cut, "cost_bn": a.cost_bn.sum(), "revenue_bn": a.revenue_bn.sum(),
+            "net_cost_bn": a.cost_bn.sum() - a.revenue_bn.sum(), "co2_Gt": a.co2_Mt.sum() / 1e3, "roast_cum_Mt": roast.sum(),
+            "roast_fresh_Mt": a.roast_fresh_Mt.sum(), "roast_legacy_Mt": a.roast_legacy_Mt.sum(), "legacy_left_Mt": a.legacy_left_Mt.iloc[-1],
+            "magnet_kt": mag, "REE_kt": sum(a[f"sup_{e}"].sum() for e in EL) / 1e3, "years_short": int((a.shortfall > 1e-6).sum()),
+            "net_cost_usd_per_kg_magnet": (a.cost_bn.sum() - a.revenue_bn.sum()) * 1e9 / (mag * 1e6) if mag > 0 else np.nan,
+            **reagents(roast, cut)}
+
+
+def process_table():
+    """Cost and emissions of NaOH roasting per tonne of ash and per kg of product (Class F fresh ash; legacy in brackets)."""
+    f, l = TERMS["fresh_fly_F"], TERMS["legacy_all"]
+    rows = []
+    for grp, items in [("cost", [("NaOH", "cost_naoh"), ("Nitric acid", "cost_hno3"), ("Electricity", "cost_electricity"), ("Heat", "cost_heat"),
+                                 ("Water and wastewater", "cost_water"), ("Labour", "cost_labor"), ("Maintenance", "cost_maintenance"),
+                                 ("Overhead", "cost_overhead"), ("Taxes and insurance", "cost_taxes_insurance"),
+                                 ("Capital, annualized", "cost_capital_annualized"), ("Total processing", "cost_processing")]),
+                       ("co2e", [("NaOH", "em_naoh"), ("Nitric acid", "em_hno3"), ("Electricity", "em_electricity"), ("Heat", "em_heat"),
+                                 ("Water", "em_water"), ("Plant steel", "em_capital_steel"), ("Excavation", "em_excavation"), ("Gross", "em_gross"),
+                                 ("Credits for displaced products", "em_credits"), ("Net", "em_net")])]:
+        for name, k in items:
+            rows.append({"group": grp, "item": name, "fresh_F": f[k], "legacy": l[k]})
+    t_ = pd.DataFrame(rows)
+    rey = {c: TERMS.loc[["recovered_REE_kg", "recovered_Y_kg", "recovered_Sc_kg"], c].sum() for c in ("fresh_fly_F", "legacy_all")}
+    ree = {c: TERMS.loc["recovered_REE_kg", c] for c in ("fresh_fly_F", "legacy_all")}
+    extra = [{"group": "per_kg", "item": "Recovered La-Lu, kg per t of ash", "fresh_F": ree["fresh_fly_F"], "legacy": ree["legacy_all"]},
+             {"group": "per_kg", "item": "Recovered La-Lu, Y and Sc, kg per t of ash", "fresh_F": rey["fresh_fly_F"], "legacy": rey["legacy_all"]},
+             {"group": "per_kg", "item": "Processing cost, US$ per kg of La-Lu, Y and Sc", "fresh_F": f.cost_processing / rey["fresh_fly_F"],
+              "legacy": l.cost_processing / rey["legacy_all"]},
+             {"group": "per_kg", "item": "Processing cost, US$ per kg of La-Lu", "fresh_F": f.cost_processing / ree["fresh_fly_F"],
+              "legacy": l.cost_processing / ree["legacy_all"]},
+             {"group": "per_kg", "item": "Net CO2e, kg per kg of La-Lu, Y and Sc", "fresh_F": f.em_net / rey["fresh_fly_F"], "legacy": l.em_net / rey["legacy_all"]},
+             {"group": "per_kg", "item": "Net CO2e, kg per kg of La-Lu", "fresh_F": f.em_net / ree["fresh_fly_F"], "legacy": l.em_net / ree["legacy_all"]}]
+    return pd.concat([t_, pd.DataFrame(extra)], ignore_index=True)
 
 
 if __name__ == "__main__":
@@ -202,3 +322,28 @@ if __name__ == "__main__":
             "cement_fresh_Mt", "cement_legacy_Mt", "legacy_left_Mt", "cov_NdPr", "cov_DyTb", "cov_mean13"]
     print(summ[summ.grade_case == "central"][cols].round(2).to_string(index=False))
     print(summ[summ.case.isin(["C2", "C6"])][["case", "grade_case"] + cols[1:6] + ["cement_legacy_Mt"]].round(2).to_string(index=False))
+    rc = ["case", "roast_peak_Mt", "roast_peak_year", "NaOH_peak_Mt", "NaOH_x_output", "NaOH_x_consumption", "HNO3_peak_Mt", "HNO3_x_output",
+          "NaOH_cum_Mt", "HNO3_cum_Mt"]
+    print(summ[summ.grade_case == "central"][rc].round(2).to_string(index=False))
+    # development goals
+    gs, ga = [], []
+    for target in (0.5, 1.0):
+        for cut in (0.0, 0.9, 0.99):
+            a = goal_run(target, cut)
+            gs.append(goal_summary(a, target, cut))
+            if cut == 0.0:
+                ga.append(a)
+    for tr in ("A", "D"):                                             # range over the demand trajectories, reagents as studied
+        for target in (0.5, 1.0):
+            gs.append({**goal_summary(goal_run(target, 0.0, demand=tr), target, 0.0), "demand": tr})
+    gs = pd.DataFrame(gs)
+    gs["demand"] = gs["demand"].fillna("central") if "demand" in gs else "central"
+    gs.round(4).to_csv(D / "v11_goals_summary.csv", index=False)
+    pd.concat(ga).round(5).to_csv(D / "v11_goals_annual.csv", index=False)
+    gc = ["target_pct", "reagent_cut_pct", "demand", "net_cost_bn", "co2_Gt", "roast_cum_Mt", "roast_peak_Mt", "roast_peak_year", "roast_mean_Mt",
+          "legacy_left_Mt", "magnet_kt", "years_short", "NaOH_x_output", "NaOH_x_consumption", "HNO3_x_output", "net_cost_usd_per_kg_magnet"]
+    print(gs[gc].round(2).to_string(index=False))
+    pt = process_table()
+    pt.round(3).to_csv(D / "v11_process_lca_tea.csv", index=False)
+    print(pt.round(2).to_string(index=False))
+    print(f"reagent terms per t of ash: US$ {CHEM_COST:.0f}, {CHEM_CO2:.3f} t CO2e")

@@ -1,0 +1,28 @@
+group,item,fresh_F,legacy
+cost,NaOH,639.34,639.34
+cost,Nitric acid,415.8,415.8
+cost,Electricity,127.191,127.191
+cost,Heat,2.607,2.607
+cost,Water and wastewater,132.0,132.0
+cost,Labour,6.589,6.589
+cost,Maintenance,17.956,17.956
+cost,Overhead,5.596,5.596
+cost,Taxes and insurance,4.988,4.988
+cost,"Capital, annualized",30.917,30.917
+cost,Total processing,1382.984,1382.984
+co2e,NaOH,1290.0,1290.0
+co2e,Nitric acid,1990.8,1990.8
+co2e,Electricity,626.488,626.488
+co2e,Heat,49.07,49.07
+co2e,Water,27.294,27.294
+co2e,Plant steel,16.984,16.984
+co2e,Excavation,0.0,5.95
+co2e,Gross,4000.636,4006.586
+co2e,Credits for displaced products,12.695,13.028
+co2e,Net,3987.941,3993.558
+per_kg,"Recovered La-Lu, kg per t of ash",0.273,0.284
+per_kg,"Recovered La-Lu, Y and Sc, kg per t of ash",0.351,0.364
+per_kg,"Processing cost, US$ per kg of La-Lu, Y and Sc",3944.62,3802.54
+per_kg,"Processing cost, US$ per kg of La-Lu",5060.314,4866.234
+per_kg,"Net CO2e, kg per kg of La-Lu, Y and Sc",11374.617,10980.362
+per_kg,"Net CO2e, kg per kg of La-Lu",14591.806,14051.928
