@@ -1,13 +1,15 @@
-"""Fig. 4 - What it takes to meet 50 % or 100 % of US demand for the magnet rare earths from coal ash, 2027-2050.
+"""Fig. 4 - Six supply scenarios for the magnet rare earths (Nd, Pr, Dy, Tb) from coal ash, 2027-2050, as hexagon radars.
 
-Each year from 2027 enough ash is roasted for the supply of Nd, Pr, Dy and Tb each to reach the target share of that
-year's central demand (non-specification fresh ash first, then legacy ash without closure limit, then concrete-grade
-fresh ash). Three reagent levels: as studied (1.0 t NaOH and 1.26 t nitric acid per t of ash), 90 % less and 99 % less.
-a  cumulative 2025-2050 net cost after product revenue; whisker = DOE trajectories A and D, reagents as studied
-b  cumulative net CO2e
-c  ash roasted each year (the roasting capacity needed), central demand; dotted = fresh fly ash generated
-d  reagent need in the peak year as a multiple of US output and of US consumption (log scale)
-Reads ./data/v11_goals_*.csv written by 02_scenarios.py.
+One hexagon per scenario: goals of 50 % and 100 % of demand; reagent need limited to 100 % and to 50 % of US output (the
+scarcer of NaOH and nitric acid sets the limit); roasting capacity limited to 1 and to 3 Mt of ash a year.
+Six axes, the same scales in every hexagon:
+  net cost and net CO2e, 2025-2050, relative to using concrete-grade ash in cement only (case C1)   log scale
+  demand met: share of the 2027-2050 demand for the four elements that is supplied                  linear, 0-100 %
+  ash roasted in the peak year (the roasting capacity needed)                                       log scale
+  NaOH and nitric acid needed in the peak year as multiples of US output                            log scale
+Three polygons per hexagon: reagent use as studied, 90 % less and 99 % less. The bars on the cost and CO2e axes are the
+low-to-high cost cases with reagents as studied. Values below the innermost ring are drawn at the centre.
+Reads ./data/v11_goals_summary.csv written by 02_scenarios.py.
 """
 from pathlib import Path
 
@@ -21,102 +23,74 @@ HERE = Path(__file__).resolve().parent
 D = HERE / "data"
 FIG = HERE / "figures"
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
-                     "font.size": 9, "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
-                     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "axes.spines.top": False,
-                     "axes.spines.right": False, "legend.frameon": False, "pdf.fonttype": 42, "hatch.linewidth": 0.5})
-INK, MUTED = "#14213D", "#5A6372"
-CUT = {0: ("As studied", "#5E1F66"), 90: ("90 % less reagent", "#A566AE"), 99: ("99 % less reagent", "#DCC3E0")}
-TGT = {50: "#2A9D8F", 100: "#1D3E6E"}
-YEARS = list(range(2025, 2051))
+                     "font.size": 8, "legend.frameon": False, "pdf.fonttype": 42})
+INK, MUTED, GRID = "#14213D", "#5A6372", "#C9CED6"
+CUT = {0: ("Reagents as studied", "#5E1F66"), 90: ("90 % less reagent", "#C0559B"), 99: ("99 % less reagent", "#E9A23B")}
+# axis: column, label, scale, (min, max), ring tick labels (centre to rim)
+AXES = [("net_cost_bn", "Net cost,\nUS$ bn", "log", (2, 2000), ["2", "20", "200", "2,000"]),
+        ("co2_Gt", "Net CO$_2$e,\nGt", "log", (0.005, 5), ["0.005", "0.05", "0.5", "5"]),
+        ("demand_met_pct", "Demand met,\n%", "lin", (0, 100), ["0", "33", "67", "100"]),
+        ("roast_peak_Mt", "Ash roasted,\nMt yr$^{-1}$", "log", (0.05, 50), ["0.05", "0.5", "5", "50"]),
+        ("NaOH_x_output", "NaOH,\n× US output", "log", (0.01, 10), ["0.01", "0.1", "1", "10"]),
+        ("HNO3_x_output", "Nitric acid,\n× US output", "log", (0.01, 10), ["0.01", "0.1", "1", "10"])]
+ORDER = ["goal50", "goal100", "chem100", "chem50", "cap1", "cap3"]
+TITLE = {"goal50": "Goal: 50 % of demand", "goal100": "Goal: 100 % of demand", "chem100": "Reagents ≤ US output",
+         "chem50": "Reagents ≤ 50 % of US output", "cap1": "Roasting capacity 1 Mt yr$^{-1}$", "cap3": "Roasting capacity 3 Mt yr$^{-1}$"}
+TH = np.pi / 2 - np.arange(6) * np.pi / 3                     # first axis at the top, clockwise
 
 g = pd.read_csv(D / "v11_goals_summary.csv")
-c = g[g.demand == "central"].set_index(["target_pct", "reagent_cut_pct"])
-rng = g[g.demand != "central"].groupby("target_pct")
-ann = pd.read_csv(D / "v11_goals_annual.csv")
-fresh = pd.read_csv(D / "v10_ash_fresh_Mt.csv", index_col=0).sum(axis=1)
-
-fig, axes = plt.subplots(2, 2, figsize=(7.09, 5.9))
-fig.subplots_adjust(left=0.09, right=0.985, top=0.94, bottom=0.085, hspace=0.42, wspace=0.3)
-w = 0.25
+g = g[g.demand == "central"]
 
 
-def bars(ax, col, ylab, fmt, letter):
-    for j, t in enumerate((50, 100)):
-        for i, k in enumerate(CUT):
-            v = c.loc[(t, k), col]
-            x = j + (i - 1) * w
-            ax.bar(x, v, width=w * 0.9, color=CUT[k][1], lw=0)
-            ax.text(x + (0.03 if i == 0 else 0), v + ax.get_ylim()[1] * 0.012, fmt(v), ha="center", va="bottom", fontsize=6.5, color=INK)
-        lo, hi = rng.get_group(t)[col].min(), rng.get_group(t)[col].max()
-        ax.plot([j - w - 0.09] * 2, [lo, hi], color=INK, lw=0.8)
-        for yy in (lo, hi):
-            ax.plot([j - w - 0.115, j - w - 0.065], [yy, yy], color=INK, lw=0.8)
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(["50 % of demand", "100 % of demand"])
-    ax.tick_params(axis="x", length=0)
-    ax.tick_params(labelsize=7.5)
-    ax.set_ylabel(ylab, fontsize=8)
-    ax.text(-0.17, 1.05, letter, transform=ax.transAxes, fontsize=12, fontweight="bold")
+def norm(v, scale, lim):
+    lo, hi = lim
+    r = (np.log10(max(v, 1e-12)) - np.log10(lo)) / (np.log10(hi) - np.log10(lo)) if scale == "log" else (v - lo) / (hi - lo)
+    return float(np.clip(r, 0, 1))
 
 
-ax = axes[0, 0]
-ax.set_ylim(0, 1450)
-bars(ax, "net_cost_bn", "Net cost, 2025–2050, US$ bn", lambda v: f"{v:,.0f}", "a")
-ax.legend(handles=[Patch(color=col, label=lab) for lab, col in CUT.values()] + [Line2D([], [], color=INK, lw=0.8, label="Trajectories A–D, as studied")],
-          loc="upper left", fontsize=6.5, handlelength=1.0)
-ax = axes[0, 1]
-ax.set_ylim(0, 4.2)
-bars(ax, "co2_Gt", "Net CO$_2$e, 2025–2050, Gt", lambda v: f"{v:.2f}", "b")
-
-# c  roasting capacity needed
-ax = axes[1, 0]
-ax.plot(YEARS, fresh.loc[YEARS], color=MUTED, lw=0.9, ls=(0, (1, 1.5)), label="Fresh fly ash generated")
-for t in (50, 100):
-    a = ann[np.isclose(ann.target, t / 100)].set_index("year")
-    r = (a.roast_fresh_Mt + a.roast_legacy_Mt).loc[YEARS]
-    ax.plot(YEARS, r, color=TGT[t], lw=1.6, label=f"{t} % of demand")
-    ax.text(2050.4, r.iloc[-1], f"{r.iloc[-1]:.0f}", fontsize=7, color=TGT[t], va="center")
-ax.set_xlim(2025, 2050)
-ax.set_xticks([2025, 2030, 2035, 2040, 2045, 2050])
-ax.set_ylim(0, 45)
-ax.tick_params(labelsize=7.5)
-ax.set_ylabel("Ash roasted, Mt yr$^{-1}$", fontsize=8)
-ax.legend(loc="upper left", fontsize=6.5, handlelength=1.4)
-ax.text(-0.17, 1.05, "c", transform=ax.transAxes, fontsize=12, fontweight="bold")
-
-# d  reagent need against US output and consumption
-ax = axes[1, 1]
-SER = [("NaOH_x_output", "NaOH ÷ US output", "#B5651D", None), ("NaOH_x_consumption", "NaOH ÷ US consumption", "#B5651D", "////"),
-       ("HNO3_x_output", "Nitric acid ÷ US output\nand consumption", "#3A6EA5", None)]
-xt, xl = [], []
-k_ = 0
-for t in (50, 100):
-    for cut in CUT:
-        for i, (col, lab, colr, hatch) in enumerate(SER):
-            v = c.loc[(t, cut), col]
-            ax.bar(k_ + (i - 1) * 0.27, v, width=0.25, color=colr, alpha=0.55 if hatch else 1.0, hatch=hatch, edgecolor="white", lw=0)
-        xt.append(k_)
-        xl.append({0: "as\nstudied", 90: "−90 %", 99: "−99 %"}[cut])
-        k_ += 1
-    k_ += 0.5
-ax.axhline(1, color=INK, lw=0.6, ls=(0, (3, 2)))
-ax.set_yscale("log")
-ax.set_ylim(0.01, 30)
-ax.set_yticks([0.01, 0.1, 1, 10])
-ax.set_yticklabels(["0.01", "0.1", "1", "10"])
-ax.set_xticks(xt)
-ax.set_xticklabels(xl, fontsize=7)
-ax.tick_params(axis="x", length=0)
-ax.tick_params(axis="y", labelsize=7.5)
-ax.set_ylabel("Reagent need in peak year,\nmultiple of US total", fontsize=8)
-ax.text(1.0, -0.19, "50 % of demand", transform=ax.get_xaxis_transform(), ha="center", fontsize=7.5)
-ax.text(4.5, -0.19, "100 % of demand", transform=ax.get_xaxis_transform(), ha="center", fontsize=7.5)
-ax.legend(handles=[Patch(facecolor=colr, alpha=0.55 if h else 1.0, hatch=h, edgecolor="white", label=lab) for _, lab, colr, h in SER],
-          loc="upper right", fontsize=6.3, handlelength=1.1, bbox_to_anchor=(1.02, 1.08), labelspacing=0.3)
-ax.text(-0.2, 1.05, "d", transform=ax.transAxes, fontsize=12, fontweight="bold")
-
+fig, axes = plt.subplots(2, 3, figsize=(7.09, 5.75))
+fig.subplots_adjust(left=0.02, right=0.98, top=0.9, bottom=0.03, hspace=0.3, wspace=0.12)
+for k, (ax, key) in enumerate(zip(axes.ravel(), ORDER)):
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_xlim(-1.62, 1.62)
+    ax.set_ylim(-1.42, 1.5)
+    for r in (1 / 3, 2 / 3, 1):                                # hexagonal rings and spokes
+        ax.plot(np.append(r * np.cos(TH), r * np.cos(TH[0])), np.append(r * np.sin(TH), r * np.sin(TH[0])), color=GRID, lw=0.5 if r < 1 else 0.8, zorder=1)
+    for th in TH:
+        ax.plot([0, np.cos(th)], [0, np.sin(th)], color=GRID, lw=0.5, zorder=1)
+    for cut in (0, 90, 99):
+        d = g[(g.scenario == key) & (g.reagent_cut_pct == cut)].set_index("cost_case")
+        rr = [norm(d.loc["central", col], sc, lim) for col, _, sc, lim, _ in AXES]
+        x, y = np.array(rr) * np.cos(TH), np.array(rr) * np.sin(TH)
+        ax.fill(x, y, color=CUT[cut][1], alpha=0.16, zorder=2 + cut / 100, lw=0)
+        ax.plot(np.append(x, x[0]), np.append(y, y[0]), color=CUT[cut][1], lw=1.3, zorder=3 + cut / 100)
+        ax.scatter(x, y, s=7, color=CUT[cut][1], zorder=4, lw=0)
+        if cut == 0:                                           # low-to-high cost cases on the cost and CO2e axes
+            for i in (0, 1):
+                col, _, sc, lim, _ = AXES[i]
+                lo, hi = norm(d.loc["low", col], sc, lim), norm(d.loc["high", col], sc, lim)
+                ax.plot([lo * np.cos(TH[i]), hi * np.cos(TH[i])], [lo * np.sin(TH[i]), hi * np.sin(TH[i])], color=INK, lw=2.2, alpha=0.55,
+                        solid_capstyle="butt", zorder=5)
+    for i, (_, lab, _, _, ticks) in enumerate(AXES):
+        ha = "center" if abs(np.cos(TH[i])) < 0.1 else ("left" if np.cos(TH[i]) > 0 else "right")
+        va = "bottom" if np.sin(TH[i]) > 0.5 else ("top" if np.sin(TH[i]) < -0.5 else "center")
+        ax.text(1.1 * np.cos(TH[i]), 1.1 * np.sin(TH[i]), lab, ha=ha, va=va, fontsize=6.3, color=INK, linespacing=0.95)
+        if k == 0:                                             # ring values, first hexagon only
+            for r, tl in zip((0, 1 / 3, 2 / 3, 1), ticks):
+                if r > 0:
+                    ax.text(r * np.cos(TH[i]) + 0.05 * np.cos(TH[i] - np.pi / 2), r * np.sin(TH[i]) + 0.05 * np.sin(TH[i] - np.pi / 2), tl, fontsize=4.6,
+                            color=MUTED, ha="center", va="center", zorder=6)
+    lim_ = g[(g.scenario == key) & (g.reagent_cut_pct == 0) & (g.cost_case == "central")].ash_limit_Mt.iloc[0]
+    ax.set_title(TITLE[key], fontsize=8, fontweight="bold", pad=17, color=INK)
+    ax.text(0.5, 1.045, {"goal50": "no limit on ash or reagents", "goal100": "no limit on ash or reagents"}.get(
+        key, f"at most {lim_:.1f} Mt of ash a year, as studied" if key.startswith("chem") else "at any reagent level"),
+        transform=ax.transAxes, ha="center", va="bottom", fontsize=6.2, color=MUTED)
+    ax.text(-0.02, 1.1, "abcdef"[k], transform=ax.transAxes, fontsize=11, fontweight="bold")
+fig.legend(handles=[Line2D([], [], color=c, lw=1.6, marker="o", markersize=3, label=l) for l, c in CUT.values()] +
+           [Line2D([], [], color=INK, lw=2.2, alpha=0.55, label="Low to high cost case, as studied")],
+           loc="upper center", ncol=4, fontsize=6.8, bbox_to_anchor=(0.5, 1.0), columnspacing=1.6, handlelength=1.8)
 fig.savefig(FIG / "Fig4_DevelopmentGoals.png", dpi=300)
 fig.savefig(FIG / "Fig4_DevelopmentGoals.pdf")
-cols = ["net_cost_bn", "co2_Gt", "roast_peak_Mt", "roast_mean_Mt", "roast_cum_Mt", "NaOH_x_output", "NaOH_x_consumption", "HNO3_x_output"]
-print(c[cols].round(2).to_string())
-print(g[g.demand != "central"][["target_pct", "demand", "net_cost_bn", "co2_Gt", "roast_peak_Mt", "years_short"]].round(2).to_string(index=False))
+cols = ["scenario", "reagent_cut_pct", "ash_limit_Mt"] + [a[0] for a in AXES]
+print(g[g.cost_case == "central"][cols].round(2).to_string(index=False))

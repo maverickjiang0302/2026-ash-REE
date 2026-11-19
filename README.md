@@ -22,11 +22,11 @@ Each script reads `data/` and writes to `data/` or `figures/`. `01_legacy_class_
 | Script | What it does |
 |---|---|
 | `01_legacy_class_grade.py` | Class (F or C) and cement-grade share of the fly ash in 803 US disposal units, from a mass balance of the ash each plant disposed of in 1973–2022; low, central and high cases |
-| `02_scenarios.py` | Seven cases of cement use and NaOH roasting of fresh and legacy ash under two harvest ramps: cost, revenue, net CO2e, supply by element and reagent need; the development goals (50 % and 100 % of magnet rare-earth demand at three reagent levels); process cost and emissions per tonne and per kg |
+| `02_scenarios.py` | Seven cases of cement use and NaOH roasting of fresh and legacy ash under two harvest ramps: cost, revenue, net CO2e, supply by element and reagent need, with low and high cost cases and a repeat with strong HCl leaching; the net-zero case; the supply goals and limits of Fig. 4; process cost and emissions per tonne and per kg |
 | `fig1_resource.py` | Fig. 1: map of fresh and legacy ash, fresh ash by class and grade, rare-earth content, content against demand |
 | `fig2_technology_readiness.py` | Fig. 2: reported leaching efficiency against estimated technology readiness of 33 results |
 | `fig3_cases_demand_supply.py` | Fig. 3: recovery by tier, the seven cases, US demand under DOE trajectories A–D, supply as a share of demand, annual supply, reagent need against US output and consumption |
-| `fig4_development_goals.py` | Fig. 4: cost, emissions, roasting capacity and reagent need of meeting 50 % or 100 % of magnet rare-earth demand |
+| `fig4_development_goals.py` | Fig. 4: six hexagon radars for the supply of the magnet rare earths (goals of 50 % and 100 % of demand; reagent need within 100 % and 50 % of US output; roasting capacity of 1 and 3 Mt a year), each at three reagent levels |
 | `figS3_supply_demand_by_element.py` | Supplementary Fig. 3: demand and supply of each of the 13 rare-earth items |
 | `allocation_scenarios/` | Earlier step of the same model: inputs by tier (`01_prepare_inputs.py`), the share-based and optimized allocation scenarios including the net-zero case (`02_scenarios_and_optimization.py`), Supplementary Figs. 1 and 2 and Supplementary Table 7. `01_prepare_inputs.py` reads outputs of the upstream supply model that are not included; its results are in `allocation_scenarios/data/` |
 
