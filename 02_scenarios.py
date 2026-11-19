@@ -34,9 +34,10 @@ Supply scenarios (Fig. 3), from 2027, magnet elements Nd, Pr, Dy and Tb, central
   capacity 1 Mt, 3 Mt        as the 100 % goal, but at most that much ash is roasted a year
 Non-specification fresh ash is roasted first, then legacy ash (one pool, no closure limit), then concrete-grade fresh
 ash. Three reagent levels: as studied, 90 % less and 99 % less. Cost and emissions are reported relative to case C1.
+The capacity scenario is repeated for capacities from 0 to 40 Mt a year (the trade-off line of Fig. 3a).
 
 Outputs (./data): v11_cases_summary.csv, v11_cases_annual.csv, v11_ramps.csv, v11_netzero.csv, v11_goals_summary.csv,
-v11_goals_annual.csv, v11_process_lca_tea.csv.
+v11_goals_annual.csv, v11_goals_frontier.csv, v11_process_lca_tea.csv.
 Run: python 02_scenarios.py
 """
 from pathlib import Path
@@ -267,6 +268,7 @@ def net_zero(grade_case="central", route=R, cost_case="central"):
 SCEN = {"goal50": ("Goal: 50 % of demand", dict(target=0.5)), "goal100": ("Goal: 100 % of demand", dict(target=1.0)),
         "chem100": ("Reagents within US output", dict(target=1.0, chem=1.0)), "chem50": ("Reagents within 50 % of US output", dict(target=1.0, chem=0.5)),
         "cap1": ("Roasting capacity 1 Mt a year", dict(target=1.0, cap=1.0)), "cap3": ("Roasting capacity 3 Mt a year", dict(target=1.0, cap=3.0))}
+FRONTIER_CAPS = [0, 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 21, 24, 27, 30, 33, 36, 40]      # Mt of ash a year; 40 is above the largest need
 
 
 def ash_limit(cut, chem=None, cap=None):
@@ -428,6 +430,14 @@ if __name__ == "__main__":
     gs = pd.DataFrame(gs)
     gs.round(4).to_csv(D / "v11_goals_summary.csv", index=False)
     pd.concat(ga).round(5).to_csv(D / "v11_goals_annual.csv", index=False)
+    fr = []                                                            # trade-off line of Fig. 3a: every roasting capacity from 0 to no limit
+    for cut in (0.0, 0.9, 0.99):
+        for cap in FRONTIER_CAPS:
+            a = supply_run(target=1.0, cut=cut, cap=cap)
+            fr.append({"reagent_cut_pct": 100 * cut, "cap_Mt": cap, **supply_summary(a, base["central"], cut)})
+    fr = pd.DataFrame(fr)
+    fr.round(4).to_csv(D / "v11_goals_frontier.csv", index=False)
+    print(fr[fr.reagent_cut_pct == 0][["cap_Mt", "demand_met_pct", "co2_Gt", "net_cost_bn", "roast_peak_Mt"]].round(2).to_string(index=False))
     gc = ["scenario", "reagent_cut_pct", "ash_limit_Mt", "net_cost_bn", "co2_Gt", "demand_met_pct", "roast_peak_Mt", "roast_mean_Mt", "roast_cum_Mt",
           "NaOH_x_output", "HNO3_x_output", "NaOH_x_consumption", "years_below_100"]
     print(gs[(gs.cost_case == "central") & (gs.demand == "central")][gc].round(2).to_string(index=False))
