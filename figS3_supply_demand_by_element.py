@@ -1,7 +1,7 @@
 """Supplementary Fig. 3 - Annual US demand and coal-ash supply of each rare-earth item, 2025-2050.
 
 One panel per item. Thin lines: US demand under DOE trajectories A-D. Thick lines: recovered supply in the cases of
-Fig. 3b that roast ash (C3-C7); cases C1 and C2 recover none. Log scale, because supply and demand differ by orders of
+Fig. 2b that roast ash (C3-C7); cases C1 and C2 recover none. Log scale, because supply and demand differ by orders of
 magnitude for some items. Reads ./data written by 02_scenarios.py and the v10 inputs.
 """
 from pathlib import Path

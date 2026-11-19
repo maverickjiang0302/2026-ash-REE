@@ -1,4 +1,4 @@
-"""Fig. 2 - Technology readiness map of rare-earth extraction from coal fly ash.
+"""Supplementary Fig. 4 - Technology readiness map of rare-earth extraction from coal fly ash.
 
 33 reported results from the literature review of 11 November 2026 (data/lit/technology_map_33results.csv, copied from
 the review session's technology map). x = technology readiness level ESTIMATED from the scale of the published
@@ -74,8 +74,8 @@ if SIZE_BY_CITATIONS:                                                   # size k
               bbox_to_anchor=(1.0, 1.075), ncol=3, fontsize=7.5, handletextpad=0.4, columnspacing=1.0,
               borderaxespad=0)
 
-fig.savefig(FIG / "Fig2_TechnologyReadiness.png", dpi=300)
-fig.savefig(FIG / "Fig2_TechnologyReadiness.pdf")
+fig.savefig(FIG / "FigS4_TechnologyReadiness.png", dpi=300)
+fig.savefig(FIG / "FigS4_TechnologyReadiness.pdf")
 print(d.groupby("group").efficiency_pct.agg(["count", "min", "median", "max"]).round(1))
 print("results at pilot level:", int((d.trl_plot_x >= 5).sum()), "| bench:", int(((d.trl_plot_x >= 3) & (d.trl_plot_x < 5)).sum()),
       "| laboratory batch:", int((d.trl_plot_x < 3).sum()))

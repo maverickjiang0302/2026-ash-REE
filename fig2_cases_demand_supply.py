@@ -1,4 +1,4 @@
-"""Fig. 3 - Recovery, cost and emissions of the seven cases, US rare-earth demand, and annual supply.
+"""Fig. 2 - Recovery, cost and emissions of the seven cases, US rare-earth demand, and annual supply.
 
 a  element-specific recovery (%) of NaOH roasting for the four ash tiers
 b  seven cases: cumulative 2025-2050 net CO2e (x) and net cost after product revenue (y); circle area = rare earths
@@ -38,7 +38,6 @@ rec = pd.read_csv(D / "v10_recovery.csv").set_index(["route", "element"])
 sall = pd.read_csv(D / "v11_cases_summary.csv")
 sall = sall[(sall.route == "alkali_roast") & (sall.grade_case == "central")]
 summ = sall[sall.cost_case == "central"].set_index("case")
-RNG = {cc: sall[sall.cost_case == cc].set_index("case") for cc in ("low", "high")}        # favourable and unfavourable cost cases
 ann = pd.read_csv(D / "v11_cases_annual.csv")
 dem = pd.read_csv(D / "v10_demand_t.csv")
 DEM = {s: dem[dem.scenario == s].pivot_table(index="year", columns="element", values="demand_t") for s in dem.scenario.unique()}
@@ -91,13 +90,8 @@ def pie(ax_, x, y, frac, size):
         ax_.scatter([x], [y], marker=xy, s=np.abs(xy).max() ** 2 * size, facecolor=col, edgecolor="white", lw=0.3, zorder=3)
 
 
-DX = {"C1": (0.13, -85), "C2": (-0.02, 120), "C3": (0.22, -70), "C4": (0.34, -95), "C5": (-0.6, 70), "C6": (0.52, -150), "C7": (-0.66, 105)}
+DX = {"C1": (0.10, -70), "C2": (-0.02, 95), "C3": (0.17, -55), "C4": (0.26, -75), "C5": (-0.50, 95), "C6": (0.42, -125), "C7": (-0.52, 85)}
 for c, r in summ.iterrows():
-    if r.REE_kt > 0:                                              # range of the low and high cost cases
-        ax.plot([RNG["low"].loc[c, "co2_Gt"], RNG["high"].loc[c, "co2_Gt"]], [RNG["low"].loc[c, "net_cost_bn"], RNG["high"].loc[c, "net_cost_bn"]],
-                color=INK, lw=0.7, zorder=2, alpha=0.75)
-        for cc in ("low", "high"):
-            ax.scatter([RNG[cc].loc[c, "co2_Gt"]], [RNG[cc].loc[c, "net_cost_bn"]], marker="_", s=14, color=INK, lw=0.7, zorder=2)
     if r.REE_kt > 0:
         pie(ax, r.co2_Gt, r.net_cost_bn, r.magnet_kt / r.REE_kt, K * r.REE_kt)
     else:
@@ -106,21 +100,21 @@ for c, r in summ.iterrows():
                 color=INK, ha="center", va="center")
 ax.axhline(0, color="#B8BEC7", lw=0.5, zorder=0)
 ax.axvline(0, color="#B8BEC7", lw=0.5, zorder=0)
-ax.set_xlim(-0.6, 6.6)
-ax.set_ylim(-260, 2400)
-ax.set_yticks([0, 500, 1000, 1500, 2000])
+ax.set_xlim(-0.6, 5.0)
+ax.set_ylim(-220, 1800)
+ax.set_yticks([0, 500, 1000, 1500])
 ax.tick_params(labelsize=7)
 ax.set_xlabel("Net CO$_2$e, 2025–2050, Gt", fontsize=8)
 ax.set_ylabel("Net cost, 2025–2050, US$ bn", fontsize=8)
 NAMES = {"C1": "Cement: fresh ash", "C2": "Cement: fresh and legacy ash", "C3": "Cement + rest of fresh ash roasted",
          "C4": "C3 + legacy ash roasted, ramp 1", "C5": "C3 + legacy ash roasted, ramp 2",
-         "C6": "Cement first, rest roasted, ramp 2", "C7": "All ash roasted, ramp 2"}
+         "C6": "Cement first, all other ash roasted, ramp 2", "C7": "All ash roasted, ramp 2"}
 for i, (c, n) in enumerate(NAMES.items()):
     ax.text(0.025, 0.965 - 0.062 * i, c, transform=ax.transAxes, fontsize=6.5, fontweight="bold", color=INK, va="top")
     ax.text(0.085, 0.965 - 0.062 * i, n, transform=ax.transAxes, fontsize=6.5, color=INK, va="top")
 hk = [Line2D([], [], marker="o", ls="", markerfacecolor="none", markeredgecolor=MUTED, markeredgewidth=0.6, markersize=np.sqrt(K * v), label=f"{v} kt")
       for v in (50, 150, 300)]
-ax.text(0.985, 0.305, "Circle area: rare earths recovered; lines: low to high cost case", transform=ax.transAxes, fontsize=6.5, ha="right", color=INK)
+ax.text(0.985, 0.305, "Circle area: rare earths recovered", transform=ax.transAxes, fontsize=6.5, ha="right", color=INK)
 l1 = ax.legend(handles=hk, loc="lower right", fontsize=6.5, ncol=3, columnspacing=3.0,
                handletextpad=1.9, borderpad=1.4, bbox_to_anchor=(1.0, 0.085))
 ax.add_artist(l1)
@@ -254,8 +248,8 @@ ax.legend(handles=[Patch(facecolor=colr, alpha=0.55 if h else 1.0, hatch=h, edge
           fontsize=6.3, handlelength=1.1, labelspacing=0.3, bbox_to_anchor=(-0.02, 1.04))
 ax.text(-0.27, 1.1, "f", transform=ax.transAxes, fontsize=12, fontweight="bold")
 
-fig.savefig(FIG / "Fig3_CasesDemandSupply.png", dpi=300)
-fig.savefig(FIG / "Fig3_CasesDemandSupply.pdf")
+fig.savefig(FIG / "Fig2_CasesDemandSupply.png", dpi=300)
+fig.savefig(FIG / "Fig2_CasesDemandSupply.pdf")
 print("magnet share of demand, %: 2025", round(f25, 1), "| 2050", {k: round(v, 1) for k, v in share50.items()})
 for (c, s_, yr), (m, t) in share_d.items():
     print(c, s_, yr, "magnet", round(m), "% | all 13 items", round(t), "%")

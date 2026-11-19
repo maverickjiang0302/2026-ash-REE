@@ -10,7 +10,7 @@ Legacy harvest capacity (Mt a year; zero before 2027 for extraction):
            removal, so closure dates do not limit extraction
 Cement takes at most 14.5 Mt of fly ash a year. Harvest of legacy ash for cement continues at 4 Mt a year in 2025-2026.
 
-Cases (Fig. 3b):
+Cases (Fig. 2b):
   C1  cement, fresh ash only            concrete-grade fresh ash to cement; everything else disposed of or left in place
   C2  cement, fresh + legacy            C1 plus cement-grade legacy ash to cement (ramp 1)
   C3  C1 + rest of fresh ash extracted  non-specification fresh ash extracted
@@ -27,7 +27,7 @@ low and high grade cases use the low and high cement-grade estimates of legacy a
 Reagents: roasting uses 1.0 t of NaOH and 1.26 t of nitric acid (100 %) per tonne of ash. The need is compared with US
 output and consumption (data/us_reagent_supply.csv).
 
-Supply scenarios (Fig. 4), from 2027, magnet elements Nd, Pr, Dy and Tb, central demand:
+Supply scenarios (Fig. 3), from 2027, magnet elements Nd, Pr, Dy and Tb, central demand:
   goal 50 %, goal 100 %      enough ash is roasted for each magnet element to reach that share of the year's demand
   chemicals 100 %, 50 %      as the 100 % goal, but the reagent need may not exceed that share of US output (the scarcer
                              of NaOH and nitric acid sets the limit)
@@ -263,7 +263,7 @@ def net_zero(grade_case="central", route=R, cost_case="central"):
             "co2_Mt_yr_min": a.co2_Mt.min(), "co2_Mt_yr_max": a.co2_Mt.max()}, a
 
 
-# ---------------------------------------------------------------- supply scenarios of Fig. 4
+# ---------------------------------------------------------------- supply scenarios of Fig. 3
 SCEN = {"goal50": ("Goal: 50 % of demand", dict(target=0.5)), "goal100": ("Goal: 100 % of demand", dict(target=1.0)),
         "chem100": ("Reagents within US output", dict(target=1.0, chem=1.0)), "chem50": ("Reagents within 50 % of US output", dict(target=1.0, chem=0.5)),
         "cap1": ("Roasting capacity 1 Mt a year", dict(target=1.0, cap=1.0)), "cap3": ("Roasting capacity 3 Mt a year", dict(target=1.0, cap=3.0))}

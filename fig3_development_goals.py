@@ -1,4 +1,4 @@
-"""Fig. 4 - Six supply scenarios for the magnet rare earths (Nd, Pr, Dy, Tb) from coal ash, 2027-2050, as hexagon radars.
+"""Fig. 3 - Six supply scenarios for the magnet rare earths (Nd, Pr, Dy, Tb) from coal ash, 2027-2050, as hexagon radars.
 
 One hexagon per scenario: goals of 50 % and 100 % of demand; reagent need limited to 100 % and to 50 % of US output (the
 scarcer of NaOH and nitric acid sets the limit); roasting capacity limited to 1 and to 3 Mt of ash a year.
@@ -90,7 +90,7 @@ for k, (ax, key) in enumerate(zip(axes.ravel(), ORDER)):
 fig.legend(handles=[Line2D([], [], color=c, lw=1.6, marker="o", markersize=3, label=l) for l, c in CUT.values()] +
            [Line2D([], [], color=INK, lw=2.2, alpha=0.55, label="Low to high cost case, as studied")],
            loc="upper center", ncol=4, fontsize=6.8, bbox_to_anchor=(0.5, 1.0), columnspacing=1.6, handlelength=1.8)
-fig.savefig(FIG / "Fig4_DevelopmentGoals.png", dpi=300)
-fig.savefig(FIG / "Fig4_DevelopmentGoals.pdf")
+fig.savefig(FIG / "Fig3_DevelopmentGoals.png", dpi=300)
+fig.savefig(FIG / "Fig3_DevelopmentGoals.pdf")
 cols = ["scenario", "reagent_cut_pct", "ash_limit_Mt"] + [a[0] for a in AXES]
 print(g[g.cost_case == "central"][cols].round(2).to_string(index=False))
