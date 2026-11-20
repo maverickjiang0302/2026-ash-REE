@@ -1,7 +1,7 @@
-"""Supplementary Fig. 3 - Annual US demand and coal-ash supply of each rare-earth item, 2025-2050.
+"""Supplementary Fig. 4 - Annual U.S. demand and coal-ash supply of each rare-earth item, 2025-2050.
 
-One panel per item. Thin lines: US demand under DOE trajectories A-D. Thick lines: recovered supply in the cases of
-Fig. 2b that roast ash (C3-C7); cases C1 and C2 recover none. Log scale, because supply and demand differ by orders of
+One panel per item. Thin lines: U.S. demand under DOE trajectories A-D. Thick lines: recovered supply in the cases of
+Fig. 2b that roast ash (C3-C6); cases C1 and C2 recover none. Log scale, because supply and demand differ by orders of
 magnitude for some items. Reads ./data written by 02_scenarios.py and the v10 inputs.
 """
 from pathlib import Path
@@ -23,9 +23,8 @@ EL = ["Nd", "Pr", "Dy", "Tb", "La", "Ce", "Sm", "Eu", "Gd", "Er", "HoLu", "Y", "
 LAB = {e: e for e in EL} | {"HoLu": "Ho–Lu"}
 YEARS = list(range(2025, 2051))
 TRAJ = {"A": "#7FB3D5", "B": "#2E86C1", "C": "#E59866", "D": "#BA4A00"}
-CASE = {"C3": ("#9AA5B1", "C3  Cement + rest of fresh ash roasted"), "C4": ("#6C8E5E", "C4  C3 + legacy ash roasted, ramp 1"),
-        "C5": ("#3D7A4A", "C5  C3 + legacy ash roasted, ramp 2"), "C6": ("#7B4FA3", "C6  Cement first, all other ash roasted, ramp 2"),
-        "C7": ("#14213D", "C7  All ash roasted, ramp 2")}
+CASE = {"C3": ("#9AA5B1", "C3  Cement + rest of fresh ash roasted"), "C4": ("#3D7A4A", "C4  C3 + legacy ash roasted"),
+        "C5": ("#7B4FA3", "C5  Cement first, all other ash roasted"), "C6": ("#14213D", "C6  All ash roasted")}
 
 ann = pd.read_csv(D / "v11_cases_annual.csv")
 dem = pd.read_csv(D / "v10_demand_t.csv")
@@ -59,8 +58,8 @@ for ax in flat[9:13]:
 h1 = [Line2D([], [], color=col, lw=1.5, label=lab) for col, lab in CASE.values()]
 h2 = [Line2D([], [], color=col, lw=0.9, ls=(0, (3, 1.5)), label=f"Demand, trajectory {s_}") for s_, col in TRAJ.items()]
 fig.legend(handles=h1, loc="lower left", bbox_to_anchor=(0.30, 0.085), fontsize=7, title="Supply", title_fontsize=7.5, alignment="left")
-fig.legend(handles=h2, loc="lower left", bbox_to_anchor=(0.30, 0.012), fontsize=7, ncol=2, title="US demand", title_fontsize=7.5, alignment="left",
+fig.legend(handles=h2, loc="lower left", bbox_to_anchor=(0.30, 0.012), fontsize=7, ncol=2, title="U.S. demand", title_fontsize=7.5, alignment="left",
            columnspacing=1.2)
-fig.savefig(FIG / "FigS3_SupplyDemandByElement.png", dpi=300)
-fig.savefig(FIG / "FigS3_SupplyDemandByElement.pdf")
+fig.savefig(FIG / "FigS4_SupplyDemandByElement.png", dpi=300)
+fig.savefig(FIG / "FigS4_SupplyDemandByElement.pdf")
 print("saved")

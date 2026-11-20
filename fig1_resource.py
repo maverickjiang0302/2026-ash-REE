@@ -1,11 +1,11 @@
-"""Fig. 1 - Coal-ash resource and rare-earth content against US demand (no technology).
+"""Fig. 1 - Coal-ash resource and rare-earth content against U.S. demand (no technology).
 
 a  map of fresh fly ash (2025, by plant) and legacy fly ash (all ash in the disposal units, by plant); area = amount
 b  fresh fly ash per year by class and grade, 2025-2050 (announced retirements)
 c  content of each rare-earth item: fresh ash summed over 2025-2050 by tier, and all legacy fly ash (1,288 Mt) split
    into Class F and Class C, cement grade and other (central estimate); the bracket is the p10-p90 range of the
-   legacy content; the number left of each item is the total content divided by US demand in 2025
-d  fresh-ash content / US demand per item and year (central demand); black tick and right label = first year below 1
+   legacy content; the number left of each item is the total content divided by U.S. demand in 2025 (DOE trajectory A)
+Fresh-ash content against demand by year is drawn in figS3_fresh_content_vs_demand.py (Supplementary Fig. 3).
 Reads ./data written by 01_legacy_class_grade.py and the v10 inputs. Needs matplotlib, pandas, pyshp.
 """
 from pathlib import Path
@@ -15,7 +15,6 @@ import numpy as np
 import pandas as pd
 import shapefile
 from matplotlib.collections import PolyCollection
-from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
@@ -38,15 +37,14 @@ FAC = pd.read_csv(D / "v10_content_factor_by_year.csv", index_col=0)
 fresh = pd.read_csv(D / "v10_ash_fresh_Mt.csv", index_col=0)
 fcls = pd.read_csv(D / "v11_fresh_by_class.csv", index_col=0)
 dem = pd.read_csv(D / "v10_demand_t.csv")
-DEM = dem[dem.scenario == "central"].pivot_table(index="year", columns="element", values="demand_t")
+DEM = dem[dem.scenario == "A"].pivot_table(index="year", columns="element", values="demand_t")
 lcont = pd.read_csv(D / "v11_legacy_content.csv", index_col=0)
 lsum = pd.read_csv(D / "v11_legacy_summary.csv").set_index("scope").loc["all fly ash in the units"]
 sites = pd.read_csv(D / "v11_sites.csv")
-fr = pd.DataFrame({y: (fresh.loc[y] * FAC.loc[y, fresh.columns] * content[fresh.columns]).sum(axis=1) for y in YEARS}).T
 
-fig = plt.figure(figsize=(7.09, 9.9))
-gs = fig.add_gridspec(3, 2, height_ratios=[1.08, 0.95, 1.05], hspace=0.36, wspace=0.6, left=0.1, right=0.93, top=0.995, bottom=0.05)
-AX = {"a": fig.add_subplot(gs[0, :]), "b": fig.add_subplot(gs[1, 0]), "c": fig.add_subplot(gs[1, 1]), "d": fig.add_subplot(gs[2, :])}
+fig = plt.figure(figsize=(7.09, 6.75))
+gs = fig.add_gridspec(2, 2, height_ratios=[1.08, 0.95], hspace=0.2, wspace=0.6, left=0.1, right=0.93, top=0.995, bottom=0.07)
+AX = {"a": fig.add_subplot(gs[0, :]), "b": fig.add_subplot(gs[1, 0]), "c": fig.add_subplot(gs[1, 1])}
 
 
 def letter(ax, k, dx=-0.22, dy=1.04):
@@ -157,48 +155,6 @@ ax.text(-0.185, len(EL) - 0.3, "× 2025\ndemand", transform=ax.get_yaxis_transfo
 ax.set_box_aspect(1)
 letter(ax, "c", -0.5)
 print("content over 2025 demand:", dict(zip(EL, np.round(mult).astype(int))))
-
-# ---------------------------------------------------------------- d  fresh-ash content / demand heatmap
-ax = AX["d"]
-Rt = (fr / DEM.loc[YEARS, fr.columns])[EL]
-VMAX = 2.0
-mesh = ax.pcolormesh(np.arange(YEARS[0] - 0.5, YEARS[-1] + 1.0), np.arange(len(EL) + 1), np.clip(Rt[EL[::-1]].T.values, 0, VMAX),
-                     cmap=plt.get_cmap("RdBu"), norm=Normalize(vmin=0.0, vmax=VMAX), edgecolor="white", lw=0.5)
-for r_, e in enumerate(EL[::-1]):
-    v = Rt[e].values
-    for j_, yr in enumerate(YEARS):
-        xv = v[j_]
-        ax.text(yr, r_ + 0.5, f"{xv:.0f}" if xv >= 10 else f"{xv:.1f}", ha="center", va="center", fontsize=5,
-                color="white" if abs(min(xv, VMAX) - 1) > 0.6 else INK)
-    below = np.where(v < 1)[0]
-    if v[0] < 1:
-        lab = "2025"
-    elif len(below):
-        lab = str(YEARS[below[0]])
-        ax.plot([YEARS[below[0]] - 0.5] * 2, [r_, r_ + 1], color="k", lw=1.0)
-    else:
-        lab = "–"
-    ax.text(2051.0, r_ + 0.5, lab, va="center", ha="left", fontsize=7, color=INK if lab != "–" else MUTED)
-ax.text(2051.0, len(EL) + 0.15, "First\nyear < 1", fontsize=6.5, va="bottom", ha="left", color=MUTED)
-ax.set_xlim(YEARS[0] - 0.5, YEARS[-1] + 0.5)
-ax.set_ylim(0, len(EL))
-ax.set_yticks(np.arange(len(EL)) + 0.5)
-ax.set_yticklabels([LAB[e] for e in EL[::-1]], fontsize=8)
-ax.set_xticks(YEARS)
-ax.set_xticklabels([str(y_) for y_ in YEARS], rotation=90, fontsize=7)
-ax.tick_params(axis="both", length=0, pad=2)
-for s_ in ["left", "top", "right", "bottom"]:
-    ax.spines[s_].set_visible(False)
-cax = ax.inset_axes([0.52, 1.07, 0.43, 0.04])
-cb = fig.colorbar(mesh, cax=cax, orientation="horizontal", extend="max")
-cb.set_ticks([0, 0.5, 1, 1.5, 2])
-cb.ax.tick_params(labelsize=7, length=2, pad=1)
-cb.outline.set_linewidth(0.4)
-cax.text(0.0, 1.5, "Shortage", transform=cax.transAxes, fontsize=7, ha="left", va="bottom", color="#B2182B")
-cax.text(0.5, 1.5, "Meets demand", transform=cax.transAxes, fontsize=7, ha="center", va="bottom")
-cax.text(1.0, 1.5, "Surplus", transform=cax.transAxes, fontsize=7, ha="right", va="bottom", color="#2166AC")
-ax.text(0.0, 1.1, "Fresh-ash content ÷ US demand (central)", transform=ax.transAxes, fontsize=8, ha="left", va="center")
-letter(ax, "d", -0.1)
 
 fig.savefig(FIG / "Fig1_Resource.png", dpi=300)
 fig.savefig(FIG / "Fig1_Resource.pdf")

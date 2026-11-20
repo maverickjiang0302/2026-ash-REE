@@ -4,40 +4,40 @@ Fresh fly ash by tier (concrete-grade Class F, concrete-grade Class C, non-speci
 each use, element content, recovery and demand are the v10 inputs. Legacy ash is the harvestable stock (792 Mt) in four
 tiers from 01_legacy_class_grade.py: Class F cement grade, Class F other, Class C cement grade, Class C other.
 
-Legacy harvest capacity (Mt a year; zero before 2027 for extraction):
-  ramp 1   4 Mt in 2027, +1 Mt a year to 15 Mt; ash left in a unit at its closure date is lost (earliest-closing first)
-  ramp 2   4 Mt in 2027, +4 Mt a year up to the level that empties the whole stock by 2050; units are assumed closed by
-           removal, so closure dates do not limit extraction
-Cement takes at most 14.5 Mt of fly ash a year. Harvest of legacy ash for cement continues at 4 Mt a year in 2025-2026.
+Legacy harvest capacity (Mt a year):
+  extraction       zero before 2027, 4 Mt in 2027, +4 Mt a year up to the level that empties the whole stock by 2050; units
+                   are assumed closed by removal, so closure dates do not limit extraction
+  cement only (C2) 4 Mt a year to 2027, then +1 Mt a year to 15 Mt; ash left in a unit at its closure date is lost
+                   (earliest-closing units first)
+Cement takes at most 14.5 Mt of fly ash a year.
 
 Cases (Fig. 2b):
   C1  cement, fresh ash only            concrete-grade fresh ash to cement; everything else disposed of or left in place
-  C2  cement, fresh + legacy            C1 plus cement-grade legacy ash to cement (ramp 1)
+  C2  cement, fresh + legacy            C1 plus cement-grade legacy ash to cement
   C3  C1 + rest of fresh ash extracted  non-specification fresh ash extracted
-  C4  C3 + legacy ash extracted, ramp 1
-  C5  C3 + legacy ash extracted, ramp 2
-  C6  cement first, ramp 2              cement-grade fresh and legacy ash to cement; all other fresh and legacy ash extracted
-  C7  all ash extracted, ramp 2
-  NZ  net zero                          C2 plus the share of non-specification fresh ash at which cumulative net CO2e is zero
+  C4  C3 + legacy ash extracted
+  C5  cement first                      cement-grade fresh and legacy ash to cement; all other fresh and legacy ash extracted
+  C6  all ash extracted
 
 Routes: NaOH roasting (main results) and strong HCl leaching (robustness check).
-Ranges: low and high cost cases use the favourable and unfavourable per-tonne cost, emissions and revenue of the route;
+Ranges: low and high cost cases use the favorable and unfavorable per-tonne cost, emissions and revenue of the route;
 low and high grade cases use the low and high cement-grade estimates of legacy ash.
 
 Reagents: roasting uses 1.0 t of NaOH and 1.26 t of nitric acid (100 %) per tonne of ash. The need is compared with US
 output and consumption (data/us_reagent_supply.csv).
 
-Supply scenarios (Fig. 3), from 2027, magnet elements Nd, Pr, Dy and Tb, central demand:
+US demand follows DOE trajectory A (reference); trajectories B-D are sensitivity cases.
+
+Supply scenarios (Fig. 3), from 2027, magnet elements Nd, Pr, Dy and Tb, each of trajectories A-D:
   goal 50 %, goal 100 %      enough ash is roasted for each magnet element to reach that share of the year's demand
   chemicals 100 %, 50 %      as the 100 % goal, but the reagent need may not exceed that share of US output (the scarcer
                              of NaOH and nitric acid sets the limit)
   capacity 1 Mt, 3 Mt        as the 100 % goal, but at most that much ash is roasted a year
 Non-specification fresh ash is roasted first, then legacy ash (one pool, no closure limit), then concrete-grade fresh
 ash. Three reagent levels: as studied, 90 % less and 99 % less. Cost and emissions are reported relative to case C1.
-The capacity scenario is repeated for capacities from 0 to 40 Mt a year (the trade-off line of Fig. 3a).
 
-Outputs (./data): v11_cases_summary.csv, v11_cases_annual.csv, v11_ramps.csv, v11_netzero.csv, v11_goals_summary.csv,
-v11_goals_annual.csv, v11_goals_frontier.csv, v11_process_lca_tea.csv.
+Outputs (./data): v11_cases_summary.csv, v11_cases_annual.csv, v11_ramps.csv, v11_goals_summary.csv, v11_goals_annual.csv,
+v11_process_lca_tea.csv.
 Run: python 02_scenarios.py
 """
 from pathlib import Path
@@ -56,8 +56,9 @@ CAP = 14.5                                        # Mt of fly ash a year that ce
 Y_EXT = 2027                                      # first year of legacy extraction
 FC_NS = 0.23                                      # Class C share of non-specification ash (v10 inputs)
 CASES = {"C1": "Cement, fresh ash only", "C2": "Cement, fresh and legacy ash", "C3": "Cement + rest of fresh ash extracted",
-         "C4": "C3 + legacy ash extracted, ramp 1", "C5": "C3 + legacy ash extracted, ramp 2",
-         "C6": "Cement first, all other ash extracted, ramp 2", "C7": "All ash extracted, ramp 2"}
+         "C4": "C3 + legacy ash extracted", "C5": "Cement first, all other ash extracted", "C6": "All ash extracted"}
+REF = "A"                                         # DOE demand trajectory used as the reference; B-D are sensitivity cases
+TRAJ = ["A", "B", "C", "D"]
 NAOH_T, HNO3_T = 1.0, 1.26                        # t of reagent per t of ash roasted (100 % basis)
 
 content = pd.read_csv(D / "v10_content_g_per_t.csv", index_col=0)
@@ -114,27 +115,28 @@ def cohorts(case="central"):
 
 
 def ramps(stock_total):
+    """Harvest capacity for cement in C2 (k1) and for extraction (k2), and the plateau of the extraction ramp."""
     k1 = pd.Series({y: (0.0 if y < Y_EXT else min(4.0 + (y - Y_EXT), 15.0)) for y in YEARS})
     lo, hi = 4.0, 200.0
-    for _ in range(60):                             # plateau at which ramp 2 empties the stock by 2050
+    for _ in range(60):                             # plateau at which the extraction ramp empties the stock by 2050
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if sum(min(4.0 * (y - Y_EXT + 1), mid) for y in YEARS if y >= Y_EXT) < stock_total else (lo, mid)
     k2 = pd.Series({y: (0.0 if y < Y_EXT else min(4.0 * (y - Y_EXT + 1), hi)) for y in YEARS})
     return k1, k2, hi
 
 
-def run(case, grade_case="central", route=R, cost_case="central", ns_share=1.0):
-    """One case. ns_share: share of non-specification fresh ash extracted (used by the net-zero case, which is C2 + ns_share)."""
-    base = "C2" if case == "NZ" else case
+def run(case, grade_case="central", route=R, cost_case="central"):
+    """One case."""
+    base = case
     coh = cohorts(grade_case).copy()
     k1, k2, _ = ramps(coh.values.sum())
-    binding = base in ("C2", "C4")                  # closure dates limit harvest (ramp 1)
+    binding = base == "C2"                          # closure dates limit the harvest for cement
     K = k1 if binding else k2
     rows = []
     for y in YEARS:
         use = {}
         f = fresh.loc[y]
-        if base == "C7":
+        if base == "C6":
             for t in FRESH:
                 use[(t, route)] = f[t]
             room = 0.0
@@ -143,23 +145,19 @@ def run(case, grade_case="central", route=R, cost_case="central", ns_share=1.0):
             for t in ["F_grade", "C_grade"]:
                 q = min(f[t], room); use[(t, "scm")] = q; room -= q
                 use[(t, "dispose")] = f[t] - q
-            if case == "NZ":
-                use[("nonspec", route)] = ns_share * f.nonspec
-                use[("nonspec", "dispose")] = (1 - ns_share) * f.nonspec
-            else:
-                use[("nonspec", "dispose" if base in ("C1", "C2") else route)] = f.nonspec
+            use[("nonspec", "dispose" if base in ("C1", "C2") else route)] = f.nonspec
         acc = coh[coh.index >= y] if binding else coh       # cohorts that can still be harvested
         take = pd.DataFrame(0.0, index=coh.index, columns=[f"{t}:{u}" for t in LEG for u in ("scm", "ext")])
-        cap_y = max(K[y], 4.0) if (base in ("C2", "C6") and y < Y_EXT) else K[y]
-        if base in ("C2", "C6"):                            # cement use of cement-grade legacy ash
+        cap_y = max(K[y], 4.0) if (base in ("C2", "C5") and y < Y_EXT) else K[y]
+        if base in ("C2", "C5"):                            # cement use of cement-grade legacy ash
             need = min(room, cap_y)
             for t in ("LF_g", "LC_g"):
                 for c in acc.index:
                     q = min(need, coh.loc[c, t]); take.loc[c, f"{t}:scm"] += q; coh.loc[c, t] -= q; need -= q
             cap_y -= take.filter(like=":scm").values.sum()
             room -= take.filter(like=":scm").values.sum()
-        if base in ("C4", "C5", "C6", "C7") and y >= Y_EXT and cap_y > 1e-9:
-            if base == "C6":                               # keep the cement-grade ash that cement can still take later
+        if base in ("C4", "C5", "C6") and y >= Y_EXT and cap_y > 1e-9:
+            if base == "C5":                               # keep the cement-grade ash that cement can still take later
                 later = sum(max(CAP - fresh.loc[t, ["F_grade", "C_grade"]].sum(), 0.0) for t in YEARS if t > y)
                 spare = max(coh[["LF_g", "LC_g"]].values.sum() - later, 0.0)
                 order = [(["LF_o", "LC_o"], None), (["LF_g", "LC_g"], spare)]
@@ -216,7 +214,7 @@ def run(case, grade_case="central", route=R, cost_case="central", ns_share=1.0):
     return ann
 
 
-def cumcov(ann, els, demand="central", years=YEARS):
+def cumcov(ann, els, demand=REF, years=YEARS):
     Dm = DEM[demand]
     s = ann.set_index("year")
     met = sum(np.minimum(s.loc[years, f"sup_{e}"].values, Dm.loc[years, e].values).sum() for e in els)
@@ -239,7 +237,7 @@ def reagents(roast, cut=0.0):
 def summarise(ann, case, grade_case="central", route=R, cost_case="central"):
     mag = sum(ann[f"sup_{e}"].sum() for e in MAGNET) / 1e3
     tot = sum(ann[f"sup_{e}"].sum() for e in EL) / 1e3
-    d = {"case": case, "label": CASES.get(case, "Net zero"), "route": route, "grade_case": grade_case, "cost_case": cost_case,
+    d = {"case": case, "label": CASES[case], "route": route, "grade_case": grade_case, "cost_case": cost_case,
          "cost_bn": ann.cost_bn.sum(), "revenue_bn": ann.revenue_bn.sum(), "net_cost_bn": ann.cost_bn.sum() - ann.revenue_bn.sum(),
          "co2_Gt": ann.co2_Mt.sum() / 1e3, "REE_kt": tot, "magnet_kt": mag, "other_kt": tot - mag,
          "roast_fresh_Mt": ann.roast_fresh_Mt.sum(), "roast_legacy_Mt": ann.roast_legacy_Mt.sum(),
@@ -251,24 +249,10 @@ def summarise(ann, case, grade_case="central", route=R, cost_case="central"):
     return d
 
 
-def net_zero(grade_case="central", route=R, cost_case="central"):
-    """C2 plus the share of non-specification fresh ash whose extraction brings cumulative net CO2e to zero (bisection)."""
-    lo, hi = 0.0, 1.0
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        lo, hi = (lo, mid) if run("NZ", grade_case, route, cost_case, ns_share=mid).co2_Mt.sum() > 0 else (mid, hi)
-    s = (lo + hi) / 2
-    a = run("NZ", grade_case, route, cost_case, ns_share=s)
-    nd = a.set_index("year").sup_Nd
-    return {**summarise(a, "NZ", grade_case, route, cost_case), "ns_share": s, "Nd_t_min": nd.min(), "Nd_t_max": nd.max(),
-            "co2_Mt_yr_min": a.co2_Mt.min(), "co2_Mt_yr_max": a.co2_Mt.max()}, a
-
-
 # ---------------------------------------------------------------- supply scenarios of Fig. 3
 SCEN = {"goal50": ("Goal: 50 % of demand", dict(target=0.5)), "goal100": ("Goal: 100 % of demand", dict(target=1.0)),
         "chem100": ("Reagents within US output", dict(target=1.0, chem=1.0)), "chem50": ("Reagents within 50 % of US output", dict(target=1.0, chem=0.5)),
         "cap1": ("Roasting capacity 1 Mt a year", dict(target=1.0, cap=1.0)), "cap3": ("Roasting capacity 3 Mt a year", dict(target=1.0, cap=3.0))}
-FRONTIER_CAPS = [0, 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 21, 24, 27, 30, 33, 36, 40]      # Mt of ash a year; 40 is above the largest need
 
 
 def ash_limit(cut, chem=None, cap=None):
@@ -281,7 +265,7 @@ def ash_limit(cut, chem=None, cap=None):
     return lim
 
 
-def supply_run(target, cut=0.0, chem=None, cap=None, demand="central", cost_case="central", grade_case="central"):
+def supply_run(target, cut=0.0, chem=None, cap=None, demand=REF, cost_case="central", grade_case="central"):
     Dm = DEM[demand]
     pool = cohorts(grade_case).sum()                                   # legacy, four tiers, no closure limit
     limit = ash_limit(cut, chem, cap)
@@ -332,7 +316,7 @@ def supply_run(target, cut=0.0, chem=None, cap=None, demand="central", cost_case
     return a
 
 
-def supply_summary(a, base, cut, demand="central"):
+def supply_summary(a, base, cut, demand=REF):
     """Cost and emissions relative to case C1 (base); demand met over the years from Y_EXT."""
     roast = a.roast_fresh_Mt + a.roast_legacy_Mt
     yrs = [y for y in YEARS if y >= Y_EXT]
@@ -353,7 +337,7 @@ def process_table(route=R):
         [("HCl", "cost_hcl", "em_hcl"), ("NaOH", "cost_naoh", "em_naoh")]
     rows = [{"group": "cost", "item": n, "fresh_F": f[c], "legacy": l[c]} for n, c, _ in acid]
     rows += [{"group": "cost", "item": n, "fresh_F": f[k], "legacy": l[k]} for n, k in
-             [("Electricity", "cost_electricity"), ("Heat", "cost_heat"), ("Water and wastewater", "cost_water"), ("Labour", "cost_labor"),
+             [("Electricity", "cost_electricity"), ("Heat", "cost_heat"), ("Water and wastewater", "cost_water"), ("Labor", "cost_labor"),
               ("Maintenance", "cost_maintenance"), ("Overhead", "cost_overhead"), ("Taxes and insurance", "cost_taxes_insurance"),
               ("Capital, annualized", "cost_capital_annualized"), ("Total processing", "cost_processing")]]
     rows += [{"group": "co2e", "item": n, "fresh_F": f[e], "legacy": l[e]} for n, _, e in acid]
@@ -388,61 +372,40 @@ if __name__ == "__main__":
     summ.round(4).to_csv(D / "v11_cases_summary.csv", index=False)
     pd.concat(annual).round(5).to_csv(D / "v11_cases_annual.csv", index=False)
     k1, k2, plateau = ramps(cohorts().values.sum())
-    pd.DataFrame({"year": YEARS, "ramp1_Mt": k1.values, "ramp2_Mt": k2.values}).round(3).to_csv(D / "v11_ramps.csv", index=False)
-    print(f"legacy stock {cohorts().values.sum():.1f} Mt; ramp 2 plateau {plateau:.1f} Mt a year from {int(min(y for y in YEARS if k2[y] >= plateau - 1e-6))}")
+    pd.DataFrame({"year": YEARS, "cement_C2_Mt": [max(k1[y], 4.0) for y in YEARS], "extraction_Mt": k2.values}).round(3).to_csv(D / "v11_ramps.csv", index=False)
+    print(f"legacy stock {cohorts().values.sum():.1f} Mt; extraction plateau {plateau:.1f} Mt a year from {int(min(y for y in YEARS if k2[y] >= plateau - 1e-6))}")
     main = summ[(summ.route == R) & (summ.grade_case == "central") & (summ.cost_case == "central")].set_index("case")
-    assert abs(main.loc["C7", "net_cost_bn"] - 1512.94) < 0.1 and abs(main.loc["C4", "REE_kt"] - 125.77) < 0.05      # unchanged central results
+    assert abs(main.loc["C6", "net_cost_bn"] - 1512.94) < 0.1 and abs(main.loc["C4", "net_cost_bn"] - 1256.9) < 1.0      # unchanged central results
     cols = ["net_cost_bn", "co2_Gt", "REE_kt", "magnet_kt", "roast_fresh_Mt", "roast_legacy_Mt", "cement_legacy_Mt", "cov_NdPr", "cov_DyTb"]
     print(main[cols].round(2).to_string())
     rngc = summ[(summ.route == R) & (summ.grade_case == "central")].pivot_table(index="case", columns="cost_case", values=["net_cost_bn", "co2_Gt"])
     print(rngc.round(2).to_string())
     print(summ[summ.route == "hcl_strong"].pivot_table(index="case", columns="cost_case", values=["net_cost_bn", "co2_Gt", "REE_kt", "cov_NdPr"]).round(2).to_string())
-    print(main[["roast_peak_Mt", "NaOH_x_output", "NaOH_x_consumption", "HNO3_x_output"]].round(2).to_string())
+    print(main[["roast_peak_Mt", "roast_peak_year", "NaOH_peak_Mt", "HNO3_peak_Mt", "NaOH_x_output", "NaOH_x_consumption", "HNO3_x_output"]].round(2).to_string())
 
-    # net-zero case
-    nz = []
-    for route in (R, "hcl_strong"):
-        for gc in ("central", "low", "high"):
-            d, a = net_zero(gc, route)
-            nz.append(d)
-    nz = pd.DataFrame(nz)
-    nz.round(4).to_csv(D / "v11_netzero.csv", index=False)
-    print(nz[["route", "grade_case", "ns_share", "roast_fresh_Mt", "cement_legacy_Mt", "REE_kt", "net_cost_bn", "co2_Gt", "cov_NdPr", "cov_DyTb",
-              "Nd_t_min", "Nd_t_max", "co2_Mt_yr_min", "co2_Mt_yr_max"]].round(3).to_string(index=False))
-
-    # supply scenarios
+    # supply scenarios under each demand trajectory
     base = {"central": main.loc["C1"]}
     for cc in ("low", "high"):
         base[cc] = summ[(summ.route == R) & (summ.grade_case == "central") & (summ.cost_case == cc) & (summ.case == "C1")].iloc[0]
     gs, ga = [], []
-    for key, (label, kw) in SCEN.items():
-        for cut in (0.0, 0.9, 0.99):
-            for cc in ("central", "low", "high"):
-                a = supply_run(cut=cut, cost_case=cc, **kw)
-                gs.append({"scenario": key, "label": label, "reagent_cut_pct": 100 * cut, "cost_case": cc, "demand": "central",
-                           "ash_limit_Mt": ash_limit(cut, kw.get("chem"), kw.get("cap")), **supply_summary(a, base[cc], cut)})
-                if cc == "central":
-                    ga.append(a.assign(scenario=key, reagent_cut_pct=100 * cut))
-        for tr in ("A", "D"):
-            a = supply_run(cut=0.0, demand=tr, **kw)
-            gs.append({"scenario": key, "label": label, "reagent_cut_pct": 0.0, "cost_case": "central", "demand": tr,
-                       "ash_limit_Mt": ash_limit(0.0, kw.get("chem"), kw.get("cap")), **supply_summary(a, base["central"], 0.0, tr)})
+    for tr in TRAJ:
+        for key, (label, kw) in SCEN.items():
+            for cut in (0.0, 0.9, 0.99):
+                for cc in ("central", "low", "high"):
+                    a = supply_run(cut=cut, cost_case=cc, demand=tr, **kw)
+                    gs.append({"scenario": key, "label": label, "reagent_cut_pct": 100 * cut, "cost_case": cc, "demand": tr,
+                               "ash_limit_Mt": ash_limit(cut, kw.get("chem"), kw.get("cap")), **supply_summary(a, base[cc], cut, tr)})
+                    if cc == "central" and tr == REF:
+                        ga.append(a.assign(scenario=key, reagent_cut_pct=100 * cut))
     gs = pd.DataFrame(gs)
     gs.round(4).to_csv(D / "v11_goals_summary.csv", index=False)
     pd.concat(ga).round(5).to_csv(D / "v11_goals_annual.csv", index=False)
-    fr = []                                                            # trade-off line of Fig. 3a: every roasting capacity from 0 to no limit
-    for cut in (0.0, 0.9, 0.99):
-        for cap in FRONTIER_CAPS:
-            a = supply_run(target=1.0, cut=cut, cap=cap)
-            fr.append({"reagent_cut_pct": 100 * cut, "cap_Mt": cap, **supply_summary(a, base["central"], cut)})
-    fr = pd.DataFrame(fr)
-    fr.round(4).to_csv(D / "v11_goals_frontier.csv", index=False)
-    print(fr[fr.reagent_cut_pct == 0][["cap_Mt", "demand_met_pct", "co2_Gt", "net_cost_bn", "roast_peak_Mt"]].round(2).to_string(index=False))
-    gc = ["scenario", "reagent_cut_pct", "ash_limit_Mt", "net_cost_bn", "co2_Gt", "demand_met_pct", "roast_peak_Mt", "roast_mean_Mt", "roast_cum_Mt",
-          "NaOH_x_output", "HNO3_x_output", "NaOH_x_consumption", "years_below_100"]
-    print(gs[(gs.cost_case == "central") & (gs.demand == "central")][gc].round(2).to_string(index=False))
-    print(gs[(gs.reagent_cut_pct == 0) & (gs.demand == "central")].pivot_table(index="scenario", columns="cost_case", values=["net_cost_bn", "co2_Gt"]).round(2).to_string())
-    print(gs[gs.demand != "central"][["scenario", "demand", "net_cost_bn", "co2_Gt", "demand_met_pct", "roast_peak_Mt", "years_below_100"]].round(2).to_string(index=False))
+    gc = ["scenario", "reagent_cut_pct", "ash_limit_Mt", "net_cost_bn", "co2_Gt", "system_net_cost_bn", "system_co2_Gt", "demand_met_pct", "roast_peak_Mt",
+          "roast_peak_year", "roast_cum_Mt", "NaOH_x_output", "HNO3_x_output", "years_below_100"]
+    print(gs[(gs.cost_case == "central") & (gs.demand == REF)][gc].round(3).to_string(index=False))
+    print(gs[(gs.reagent_cut_pct == 0) & (gs.demand == REF)].pivot_table(index="scenario", columns="cost_case", values=["net_cost_bn", "co2_Gt"]).round(2).to_string())
+    print(gs[(gs.demand != REF) & (gs.cost_case == "central")][["scenario", "demand", "reagent_cut_pct", "net_cost_bn", "co2_Gt", "demand_met_pct", "roast_peak_Mt",
+                                                                  "NaOH_x_output", "HNO3_x_output"]].round(2).to_string(index=False))
     pt = pd.concat([process_table(R), process_table("hcl_strong")])
     pt.round(3).to_csv(D / "v11_process_lca_tea.csv", index=False)
     print(pt[pt.item.isin(["Total processing", "Gross", "Net", "Processing cost, US$ per kg of La-Lu, Y and Sc", "Net CO2e, kg per kg of La-Lu, Y and Sc",

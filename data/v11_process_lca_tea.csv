@@ -4,7 +4,7 @@ cost,Nitric acid,415.8,415.8,alkali_roast
 cost,Electricity,127.191,127.191,alkali_roast
 cost,Heat,2.607,2.607,alkali_roast
 cost,Water and wastewater,132.0,132.0,alkali_roast
-cost,Labour,6.589,6.589,alkali_roast
+cost,Labor,6.589,6.589,alkali_roast
 cost,Maintenance,17.956,17.956,alkali_roast
 cost,Overhead,5.596,5.596,alkali_roast
 cost,Taxes and insurance,4.988,4.988,alkali_roast
@@ -31,7 +31,7 @@ cost,NaOH,2023.776,2023.776,hcl_strong
 cost,Electricity,254.383,254.383,hcl_strong
 cost,Heat,0.0,0.0,hcl_strong
 cost,Water and wastewater,132.0,132.0,hcl_strong
-cost,Labour,6.589,6.589,hcl_strong
+cost,Labor,6.589,6.589,hcl_strong
 cost,Maintenance,17.956,17.956,hcl_strong
 cost,Overhead,5.596,5.596,hcl_strong
 cost,Taxes and insurance,4.988,4.988,hcl_strong

@@ -1,6 +1,6 @@
-"""Supplementary Table 7 - Product revenue of NaOH roasting by product (the revenue bars of Fig. 3b).
+"""Supplementary Table 6 - Product revenue of NaOH roasting by product.
 
-Same basis as fig3_roasting_supply_cost.py: all fresh fly ash and the legacy harvest K(t) go to NaOH roasting in
+Basis: all fresh fly ash and the legacy harvest K(t) (data/v10_single_tech_harvest.csv) go to NaOH roasting in
 2025-2050 and every product is sold at its 2025 price. Recovered mass and revenue per tonne of ash are the v08 M4
 central values (RouteResultsPerTonneAsh); non-specification ash = 77 % Class F + 23 % Class C.
 Valuation (v08 m4_extraction.product_value, config/extraction.yaml, D13):
