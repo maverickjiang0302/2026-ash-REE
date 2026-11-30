@@ -17,8 +17,8 @@ D = HERE / "data" / "lit"
 FIG = HERE / "figures"
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
                      "font.size": 9, "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
-                     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "axes.spines.top": False,
-                     "axes.spines.right": False, "legend.frameon": False, "pdf.fonttype": 42})
+                     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "axes.spines.top": True,
+                     "axes.spines.right": True, "legend.frameon": False, "pdf.fonttype": 42})
 SIZE_BY_CITATIONS = True                       # False draws every mark at the same size
 GROUPS = [("Mineral acid", "Mineral acid (pilot-proven)", "#2A78D6", "o"),
           ("Matrix opening, then acid", "Matrix opening, then acid", "#EB6834", "s"),
@@ -39,10 +39,10 @@ def area(c):
 
 
 fig, ax = plt.subplots(figsize=(7.09, 4.3))
-fig.subplots_adjust(left=0.085, right=0.985, top=0.84, bottom=0.115)
+fig.subplots_adjust(left=0.085, right=0.985, top=0.98, bottom=0.115)
 for x0, x1, name in BANDS:
     ax.axvspan(x0 + 0.02, x1 - 0.02, color="#F1F0EC", lw=0, zorder=0)
-    ax.text((x0 + x1) / 2, 109.5, name, ha="center", va="bottom", fontsize=8, color="#52514E")
+    ax.text((x0 + x1) / 2, 110, name, ha="center", va="center", fontsize=8, color="#52514E")
 for v in range(0, 101, 20):
     ax.axhline(v, color="#DDDCD5", lw=0.5, zorder=1)
 for key, name, col, mk in GROUPS:
@@ -57,22 +57,22 @@ for _, r in d[d.label.notna()].iterrows():
                 va={"t": "bottom", "b": "top"}.get(r.label_pos, "center"), zorder=4)
 ax.set_xlim(1.9, 6.1)
 ax.set_xticks([2, 3, 4, 5, 6])
-ax.set_ylim(-5, 108)
+ax.set_ylim(-5, 117)
 ax.set_yticks(range(0, 101, 20))
 ax.tick_params(labelsize=8)
 ax.set_xlabel("Estimated technology readiness level", fontsize=9)
 ax.set_ylabel("Reported leaching efficiency, %", fontsize=9)
 h, l = ax.get_legend_handles_labels()
-leg = ax.legend(h, l, loc="lower left", bbox_to_anchor=(-0.01, 1.085), ncol=3, fontsize=7.5, handletextpad=0.2,
-                columnspacing=1.2, borderaxespad=0, scatterpoints=1)
+leg = ax.legend(h, l, loc="upper left", bbox_to_anchor=(0.515, 0.86), ncol=1, fontsize=7.5, handletextpad=0.3,
+                borderaxespad=0, scatterpoints=1, labelspacing=0.6)
 for hh in leg.legend_handles:
     hh.set_sizes([30])
 if SIZE_BY_CITATIONS:                                                   # size key
     ax.add_artist(leg)
     hs = [ax.scatter([], [], s=area(c), color="#9A988F", edgecolor="white", lw=0.7) for c in (10, 100, 300)]
-    ax.legend(hs, ["10", "100", "300"], title="Citations", title_fontsize=7.5, loc="lower right",
-              bbox_to_anchor=(1.0, 1.075), ncol=3, fontsize=7.5, handletextpad=0.4, columnspacing=1.0,
-              borderaxespad=0)
+    ax.legend(hs, ["10", "100", "300"], title="Citations", title_fontsize=7.5, loc="upper left",
+              bbox_to_anchor=(0.515, 0.42), ncol=3, fontsize=7.5, handletextpad=0.4, columnspacing=1.0,
+              borderaxespad=0, alignment="left")
 
 fig.savefig(FIG / "FigS1_TechnologyReadiness.png", dpi=300)
 fig.savefig(FIG / "FigS1_TechnologyReadiness.pdf")

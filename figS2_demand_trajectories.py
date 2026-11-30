@@ -14,8 +14,8 @@ D = HERE / "data"
 FIG = HERE / "figures"
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
                      "font.size": 9, "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
-                     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "axes.spines.top": False,
-                     "axes.spines.right": False, "legend.frameon": False, "pdf.fonttype": 42})
+                     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "axes.spines.top": True,
+                     "axes.spines.right": True, "legend.frameon": False, "pdf.fonttype": 42})
 EL = ["La", "Ce", "Pr", "Nd", "Sm", "Eu", "Gd", "Tb", "Dy", "Er", "HoLu", "Y", "Sc"]
 MAGNET = ["Nd", "Pr", "Dy", "Tb"]
 YEARS = list(range(2025, 2051))
@@ -27,7 +27,7 @@ dem = pd.read_csv(D / "v10_demand_t.csv")
 DEM = {s: dem[dem.scenario == s].pivot_table(index="year", columns="element", values="demand_t") for s in dem.scenario.unique()}
 
 fig, ax = plt.subplots(figsize=(4.4, 3.1))
-fig.subplots_adjust(left=0.125, right=0.93, top=0.97, bottom=0.1)
+fig.subplots_adjust(left=0.125, right=0.975, top=0.97, bottom=0.1)
 tot25 = DEM["A"].loc[2025, EL].sum() / 1e3
 ax.plot([2021, 2025], [tot25, tot25], color=INK, lw=1.4, solid_capstyle="butt")
 for s_, col in TRAJ.items():
@@ -51,14 +51,13 @@ def demand_pie(xc, yc, s_, year, r=0.085):
 
 
 f25 = demand_pie(0.11, 0.62, "A", 2025)
-ax.text(0.11, 0.62 + 0.14, f"2025\n{f25:.0f} %", transform=ax.transAxes, fontsize=6.5, ha="center", va="bottom", color=INK)
+ax.text(0.11, 0.62 + 0.14, "2025", transform=ax.transAxes, fontsize=6.5, ha="center", va="bottom", color=INK)
 ax.annotate("", xy=(2025, tot25 + 0.4), xytext=(2025, tot25 + 3.6), arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.5))
 share50 = {}
 for i, s_ in enumerate(TRAJ):
     yc = 0.83 - 0.205 * i
     share50[s_] = demand_pie(0.905, yc, s_, 2050, r=0.07)
     ax.text(0.83, yc, f"{s_}", transform=ax.transAxes, fontsize=7, fontweight="bold", color=TRAJ[s_], ha="right", va="center")
-    ax.text(0.985, yc, f"{share50[s_]:.0f} %", transform=ax.transAxes, fontsize=6.5, color=INK, ha="left", va="center", clip_on=False)
 ax.text(0.905, 0.985, "2050", transform=ax.transAxes, fontsize=6.5, ha="center", va="top", color=INK)
 ax.text(0.30, 0.10, "Pies: share of Nd, Pr, Dy, Tb", transform=ax.transAxes, fontsize=6.5, color=MUTED)
 

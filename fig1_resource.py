@@ -30,6 +30,10 @@ EL = ["La", "Ce", "Pr", "Nd", "Sm", "Eu", "Gd", "Tb", "Dy", "Er", "HoLu", "Y", "
 LAB = {e: e for e in EL} | {"HoLu": "Ho–Lu"}
 YEARS = list(range(2025, 2051))
 BLUE, ORANGE, GREY, BROWN, OLIVE = "#2C5F8A", "#E08A1E", "#9AA5B1", "#8C5A2B", "#B79A1E"
+# b and c: one hue per ash class (fresh: blue = Class F, teal = Class C; legacy: brown = Class F, gold = Class C);
+# dark = concrete / cement grade, light = non-specification / other; solid colours, no transparency
+F_DK, F_LT, C_DK, C_LT, NS = "#2C5F8A", "#A9C4DB", "#3A9A93", "#B3DDD6", "#C9D1D9"
+LF_DK, LF_LT, LC_DK, LC_LT = "#8C5A2B", "#DCC3A4", "#C9A227", "#EEE0AE"
 INK, MUTED = "#14213D", "#5A6372"
 
 content = pd.read_csv(D / "v10_content_g_per_t.csv", index_col=0)
@@ -42,8 +46,8 @@ lcont = pd.read_csv(D / "v11_legacy_content.csv", index_col=0)
 lsum = pd.read_csv(D / "v11_legacy_summary.csv").set_index("scope").loc["all fly ash in the units"]
 sites = pd.read_csv(D / "v11_sites.csv")
 
-fig = plt.figure(figsize=(7.09, 6.75))
-gs = fig.add_gridspec(2, 2, height_ratios=[1.08, 0.95], hspace=0.2, wspace=0.6, left=0.1, right=0.93, top=0.995, bottom=0.07)
+fig = plt.figure(figsize=(7.09, 6.3))
+gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.95], hspace=0.02, wspace=0.6, left=0.1, right=0.93, top=0.995, bottom=0.07)
 AX = {"a": fig.add_subplot(gs[0, :]), "b": fig.add_subplot(gs[1, 0]), "c": fig.add_subplot(gs[1, 1])}
 
 
@@ -100,18 +104,19 @@ letter(ax, "a", -0.09, 0.93)
 
 # ---------------------------------------------------------------- b  fresh fly ash by class and grade
 ax = AX["b"]
-LAY = [("F_grade_Mt", "Class F, concrete grade", BLUE, 1.0), ("C_grade_Mt", "Class C, concrete grade", ORANGE, 1.0),
-       ("F_nonspec_Mt", "Class F, non-specification", BLUE, 0.4), ("C_nonspec_Mt", "Class C, non-specification", ORANGE, 0.4)]
+LAY = [("F_grade_Mt", "Class F, concrete grade", F_DK), ("C_grade_Mt", "Class C, concrete grade", C_DK),
+       ("F_nonspec_Mt", "Class F, non-specification", F_LT), ("C_nonspec_Mt", "Class C, non-specification", C_LT)]
 base = np.zeros(len(YEARS))
-for col, lab, c, a in LAY:
+for col, lab, c in LAY:
     v = fcls.loc[YEARS, col].values
-    ax.fill_between(YEARS, base, base + v, color=c, alpha=a, lw=0, label=lab)
+    ax.fill_between(YEARS, base, base + v, facecolor=c, edgecolor="white", lw=0.4, label=lab)
     base += v
 ax.set_xlim(2025, 2050)
 ax.set_xticks([2025, 2030, 2035, 2040, 2045, 2050])
 ax.set_ylim(0, 25)
 ax.set_ylabel("Fresh fly ash, Mt yr$^{-1}$")
 ax.legend(loc="upper right", fontsize=6.5, handlelength=1.0)
+ax.spines[["top", "right"]].set_visible(True)
 ax.set_box_aspect(1)
 letter(ax, "b")
 
@@ -119,34 +124,33 @@ letter(ax, "b")
 ax = AX["c"]
 yv = np.arange(len(EL))[::-1]
 left = np.zeros(len(EL))
-for t, lab, c in [("F_grade", "Fresh, Class F concrete grade", BLUE), ("C_grade", "Fresh, Class C concrete grade", ORANGE),
-                  ("nonspec", "Fresh, non-specification", GREY)]:
+for t, lab, c in [("F_grade", "Fresh, Class F concrete grade", F_DK), ("C_grade", "Fresh, Class C concrete grade", C_DK),
+                  ("nonspec", "Fresh, non-specification", NS)]:
     v = ((fresh.loc[YEARS, t] * FAC.loc[YEARS, t]).sum() * content.loc[EL, t]).values / 1e3
-    ax.barh(yv, v, left=left, height=0.72, color=c, lw=0, label=lab)
+    ax.barh(yv, v, left=left, height=0.72, color=c, edgecolor="white", lw=0.3, label=lab)
     left += v
 fresh_tot = left.copy()
 tot = lcont.loc[EL, "all_gmean_t"].values / 1e3                                    # kt in all legacy fly ash
 mC = lsum.class_C_Mt * lcont.loc[EL, "C_g_per_t"].values / 1e3
 mF = tot - mC
 gF, gC = lsum.grade_F_central_Mt / lsum.class_F_Mt, lsum.grade_C_central_Mt / lsum.class_C_Mt
-for v, lab, c, a in [(mF * gF, "Legacy, Class F cement grade", BROWN, 1.0), (mF * (1 - gF), "Legacy, Class F other", BROWN, 0.45),
-                     (mC * gC, "Legacy, Class C cement grade", OLIVE, 1.0), (mC * (1 - gC), "Legacy, Class C other", OLIVE, 0.45)]:
-    ax.barh(yv, v, left=left, height=0.72, color=c, alpha=a, lw=0, label=lab)
+for v, lab, c in [(mF * gF, "Legacy, Class F cement grade", LF_DK), (mF * (1 - gF), "Legacy, Class F other", LF_LT),
+                  (mC * gC, "Legacy, Class C cement grade", LC_DK), (mC * (1 - gC), "Legacy, Class C other", LC_LT)]:
+    ax.barh(yv, v, left=left, height=0.72, color=c, edgecolor="white", lw=0.3, label=lab)
     left += v
 lo = fresh_tot + lcont.loc[EL, "all_p10_t"].values / 1e3
 hi = fresh_tot + lcont.loc[EL, "all_p90_t"].values / 1e3
 ax.hlines(yv, lo, hi, color=INK, lw=0.8, zorder=5)
 for xx in (lo, hi):
     ax.vlines(xx, yv - 0.16, yv + 0.16, color=INK, lw=0.8, zorder=5)
-for yi, v, h in zip(yv, left, hi):
-    ax.text(h + 4, yi, f"{v:.0f}" if v >= 10 else f"{v:.1f}", va="center", fontsize=7)
 ax.set_yticks(yv)
 ax.set_yticklabels([LAB[e] for e in EL], fontsize=8)
 ax.tick_params(axis="y", length=0)
 ax.set_xlim(0, 360)
 ax.set_xticks([0, 100, 200, 300])
 ax.set_xlabel("Content, kt")
-ax.legend(loc="center right", fontsize=6, handlelength=1.0, bbox_to_anchor=(1.04, 0.36), labelspacing=0.3)
+ax.spines[["top", "right"]].set_visible(True)
+ax.legend(loc="center right", fontsize=6, handlelength=1.0, bbox_to_anchor=(0.995, 0.40), labelspacing=0.3)
 mult = left * 1e3 / DEM.loc[2025, EL].values                                  # total content over 2025 demand
 for yi, m in zip(yv, mult):
     ax.text(-0.185, yi, f"{m:,.0f}×", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=6.5, color=MUTED)
