@@ -1,0 +1,804 @@
+unit_id,plant,unit,unit_type,state,lat,lon,volume_cy,closure_status,closure_method,plant_life_y,source,last_year,harvestable_fraction,stock_all_Mt,stock_harvestable_Mt
+ccr_0000,A.B. Brown Generating Station,Ash Pond,Pond,IN,37.9053,-87.715,6384100.0,"Open, Part A",Removal,2.0,Earthjustice 2022,2050,0.5,6.143621,3.07181
+ccr_0001,A.B. Brown Generating Station,Landfill,Landfill,IN,37.9053,-87.715,5148500.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,4.954564,3.468195
+ccr_0002,A.B. Brown Generating Station,Sedimentation Pond,Pond,IN,37.9053,-87.715,401074.0,Open,Removal,2.0,Earthjustice 2022,2050,0.5,0.385966,0.192983
+ccr_0003,AES Somerset LLC,Sludge Stabilization Basin,Pond,NY,43.364167,-78.608889,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0004,AES Somerset LLC,Solid Waste Disposal Area (SDWA) II,Landfill,NY,43.364167,-78.608889,2500000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,5.168559,3.617991
+ccr_0005,Allen Fossil Plant,East Ash Disposal Area CCR Unit,Pond,TN,35.0742,-90.1439,2540500.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,1.535653,0.767827
+ccr_0006,Allen Steam Station,Active Ash Basin,Pond,NC,35.1897,-81.0122,8810928.0,Notice of Intent to Close,Removal,2.0,Earthjustice 2022,2050,0.5,3.377434,1.688717
+ccr_0007,Allen Steam Station,Retired Ash Basin,Pond,NC,35.1897,-81.0122,5126925.0,"Open, No Notice of Intent to Close Posted",Removal,2.0,Earthjustice 2022,2050,0.5,1.96527,0.982635
+ccr_0008,Allen Steam Station,Retired Ash Basin Landfill,Landfill,NC,35.1897,-81.0122,1211615.0,Open,Removal,2.0,Earthjustice 2022,2050,0.7,0.46444,0.325108
+ccr_0009,Ames Electric Services Power Plant,Landfill,Landfill,IA,42.0247,-93.6069,80000.0,Open,Undetermined,0.0,Earthjustice 2022,2023,0.7,0.062299,0.04361
+ccr_0010,Antelope Valley Station,CCR Landfill,Landfill,ND,47.3714,-101.8344,12949000.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,7.359826,5.151878
+ccr_0011,Apache Generating Station,"Ash Ponds (Ash Pond Nos. 1 through 4), Scrubber Pond No. 2",Pond,AZ,32.0619,-109.8931,4846930.0,Open,In Place,5.0,Earthjustice 2022,2032,0.5,1.741591,0.870796
+ccr_0012,Asbury Power Plant,Asbury CCR Impoundment,Pond,MO,37.3596,-94.5913,2609700.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.847631,0.423816
+ccr_0013,Asheville Steam Electric Plant,1964 Ash Basin,Pond,NC,35.4714,-82.5431,2262182.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.867147,0.433573
+ccr_0014,Asheville Steam Electric Plant,1982 Ash Basin,Pond,NC,35.4714,-82.5431,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0015,Bailly Generating Station,Bailly Boiler Slag Pond,Pond,IN,41.6433,-87.1225,11000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.010586,0.005293
+ccr_0016,Bailly Generating Station,Bailly Primary 1,Pond,IN,41.6433,-87.1225,28000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.026945,0.013473
+ccr_0017,Bailly Generating Station,Bailly Primary 2,Pond,IN,41.6433,-87.1225,10020000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,9.642562,4.821281
+ccr_0018,Bailly Generating Station,Bailly Secondary 1,Pond,IN,41.6433,-87.1225,6000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.005774,0.002887
+ccr_0019,Baldwin Energy Complex,East Fly Ash Pond,Pond,IL,38.205,-89.855,4839993.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,1.793334,0.896667
+ccr_0020,Baldwin Energy Complex,Old East Fly Ash Pond,Pond,IL,38.205,-89.855,3629995.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,1.345001,0.6725
+ccr_0021,Baldwin Energy Complex,West Fly Ash Pond,Pond,IL,38.205,-89.855,1613000.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.597656,0.298828
+ccr_0022,Baldwin Energy Complex,Baldwin Bottom Ash Pond,Pond,IL,38.205,-89.855,2903996.0,"Open, Part A",In Place,4.0,Earthjustice 2022,2028,0.5,1.076001,0.538
+ccr_0023,BC Cobb Power Plant,Bottom Ash Pond,Pond,MI,43.2542,-86.2417,6900.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.003174,0.001587
+ccr_0024,BC Cobb Power Plant,Ponds 0-8,Pond,MI,43.2542,-86.2417,240000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.110395,0.055198
+ccr_0025,Belews Creek Steam Station,Active Ash Basin,Pond,NC,36.2811,-80.0603,11812809.0,Notice of Intent to Close,Removal,18.0,Earthjustice 2022,2050,0.5,4.528125,2.264062
+ccr_0026,Belews Creek Steam Station,Craig Road Landfill,Landfill,NC,36.2811,-80.0603,2260735.0,Open,In Place,18.0,Earthjustice 2022,2041,0.7,0.866592,0.606615
+ccr_0027,Belews Creek Steam Station,FGD Landfill,Landfill,NC,36.2811,-80.0603,755744.0,Open,In Place,18.0,Earthjustice 2022,2041,0.7,0.289694,0.202786
+ccr_0028,Belle River Power Plant,"Bottom Ash Impoundment: North, South, and Diversion Basins",Pond,MI,42.7748,-82.4945,12200.0,"Open, Part B",Removal,7.0,Earthjustice 2022,2050,0.5,0.005612,0.002806
+ccr_0029,Belle River Power Plant,Range Road Coal Combustion Residual Landfill,Landfill,MI,42.7748,-82.4945,20000000.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,9.199586,6.43971
+ccr_0030,Big Bend Power Station,Economizer Ash and Pyrite Pond System,Pond,FL,27.7944,-82.4036,0.0,Closed,Removal,3.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0031,Big Bend Power Station,West Slag Disposal Pond,Pond,FL,27.7944,-82.4036,0.0,Closed,Removal,3.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0032,Big Brown Steam Electric Station,Ash Disposal Area II,Landfill,TX,31.8206,-96.0561,93038.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.071025,0.049717
+ccr_0033,Big Brown Steam Electric Station,N. Bottom Ash Pond,Pond,TX,31.8206,-96.0561,53800.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,0.041071,0.020535
+ccr_0034,Big Brown Steam Electric Station,S. Bottom Ash Pond,Pond,TX,31.8206,-96.0561,34500.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,0.026337,0.013169
+ccr_0035,Big Cajun II Power Plant,Bottom Ash Pond,Pond,LA,30.7261,-91.3669,1116000.0,"Open, Part A",In Place,40.0,Earthjustice 2022,2028,0.5,0.750357,0.375178
+ccr_0036,Big Cajun II Power Plant,Fly Ash Pond,Pond,LA,30.7261,-91.3669,1800000.0,Notice of Intent to Close,In Place,40.0,Earthjustice 2022,2028,0.5,1.210253,0.605126
+ccr_0037,Big Fork Ranch,CCR Landfill,Landfill,OK,36.575546,-97.013307,64484.0,Open,Undetermined,,Earthjustice 2022,2040,0.7,0.072287,0.050601
+ccr_0038,Big Sandy Plant,Bottom Ash Pond,Pond,KY,38.17232,-82.616606,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0039,Big Sandy Plant,Fly Ash Pond,Pond,KY,38.17232,-82.616606,1532664.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.563394,0.281697
+ccr_0040,Big Stone Plant,Ash Fill Disposal Area,Landfill,SD,45.3047,-96.5103,3020000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.141414,0.79899
+ccr_0041,Big Stone Plant,Slag Pond Area,Pond,SD,45.3047,-96.5103,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0042,Big Stone Plant,Temporary Storage Area,Landfill,SD,45.3047,-96.5103,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.7,0.0,0.0
+ccr_0043,Black Dog Plant,Inactive Ash Pond 1,Pond,MN,44.811443,-93.250522,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0044,Black Dog Plant,Inactive Ash Pond 2,Pond,MN,44.811443,-93.250522,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0045,Black Dog Plant,Inactive Ash Pond 3,Pond,MN,44.811443,-93.250522,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0046,Blue Valley Generating Station,North Fly Ash Pond,Pond,MO,39.0919,-94.3261,480151.5,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.155953,0.077977
+ccr_0047,Blue Valley Generating Station,South Fly Ash Pond,Pond,MO,39.0919,-94.3261,480151.5,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.155953,0.077977
+ccr_0048,Boardman Power Plant,CCR Landfill,Landfill,OR,45.6933,-119.8056,586979.5,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,0.678298,0.474809
+ccr_0049,Bonanza Power Plant,Bottom Ash Landfill,Landfill,UT,40.0864,-109.2844,817000.0,Open,In Place,40.0,Earthjustice 2022,2063,0.7,0.44704,0.312928
+ccr_0050,Bonanza Power Plant,Fly Ash and FGD Sludge Landfill,Landfill,UT,40.0864,-109.2844,7579000.0,Open,In Place,40.0,Earthjustice 2022,2063,0.7,4.147021,2.902914
+ccr_0051,Boswell Energy Center,Bottom Ash Surface Impoundment,Pond,MN,47.2603,-93.6531,2390000.0,"Open, Part A",Undetermined,14.0,Earthjustice 2022,2041,0.5,1.305842,0.652921
+ccr_0052,Boswell Energy Center,Landfill,Landfill,MN,47.2603,-93.6531,790000.0,Open,Undetermined,14.0,Earthjustice 2022,2037,0.7,0.431638,0.302147
+ccr_0053,Boswell Energy Center,Old Bottom Ash Surface Impoundment,Pond,MN,47.2603,-93.6531,0.0,Closed,Removal,14.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0054,Boswell Energy Center,Unit 3 Impoundment,Pond,MN,47.2603,-93.6531,4760000.0,"Open, Part A",In Place,14.0,Earthjustice 2022,2028,0.5,2.600757,1.300378
+ccr_0055,Boswell Energy Center,Unit 4 Impoundment,Pond,MN,47.2603,-93.6531,12340000.0,Notice of Intent to Close,In Place,14.0,Earthjustice 2022,2028,0.5,6.742298,3.371149
+ccr_0056,Brame Energy Center (formerly Rodemacher),Bottom Ash Pond,Pond,LA,31.395,-92.7167,1110577.0,"Open, Part A",In Place,28.0,Earthjustice 2022,2028,0.5,0.746711,0.373355
+ccr_0057,Brame Energy Center (formerly Rodemacher),Fly Ash Pond,Pond,LA,31.395,-92.7167,702692.0,"Open, No Notice of Intent to Close Posted",Removal,28.0,Earthjustice 2022,2050,0.5,0.472464,0.236232
+ccr_0058,Brandywine Ash Management Facility,Landfill Phase II,Landfill,MD,38.70277,-76.803932,1378000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,4.718792,3.303154
+ccr_0059,Brayton Point Power Station,Basin A,Pond,MA,41.7125,-71.1914,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,4.991256,2.495628
+ccr_0060,Brayton Point Power Station,Basin B,Pond,MA,41.7125,-71.1914,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,4.991256,2.495628
+ccr_0061,Brayton Point Power Station,Basin C,Pond,MA,41.7125,-71.1914,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,4.991256,2.495628
+ccr_0062,Bremo Power Station,"East Ash Pond, Inactive",Pond,VA,37.7089,-78.2878,240709.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.133974,0.066987
+ccr_0063,Bremo Power Station,North Ash Pond,Pond,VA,37.7089,-78.2878,5001810.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,2.783913,1.391956
+ccr_0064,Bremo Power Station,"West Ash Pond, Inactive",Pond,VA,37.7089,-78.2878,264586.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.147264,0.073632
+ccr_0065,"Brickhaven No. 2 Mine Tract ""A""",Structural Fill,Landfill,NC,35.596757,-79.024403,7215909.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,2.766026,1.936218
+ccr_0066,Bruce Mansfield Plant,Little Blue Run Disposal Facility,Pond,PA,40.625345,-80.512742,129052000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,35.540912,17.770456
+ccr_0067,Brunner Island Steam Electric Station,Ash Basin No. 6,Pond,PA,40.1,-76.6917,3955048.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,1.08922,0.54461
+ccr_0068,Brunner Island Steam Electric Station,Disposal Area 8,Landfill,PA,40.1,-76.6917,158000.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,0.043513,0.030459
+ccr_0069,Buck Steam Station,Additional Primary Pond (Ash Basin 1),Pond,NC,35.7133,-80.3767,2912062.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,1.116261,0.558131
+ccr_0070,Buck Steam Station,Primary Pond (Ash Basin 2),Pond,NC,35.7133,-80.3767,1791765.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.686825,0.343413
+ccr_0071,Buck Steam Station,Secondary Pond (Ash Basin 3),Pond,NC,35.7133,-80.3767,714706.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.273963,0.136982
+ccr_0072,Bull Run Fossil Plant,Dry Fly Ash Stack Lateral Expansion CCR Unit,Landfill,TN,36.0211,-84.1567,744000.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,0.449725,0.314807
+ccr_0073,Burlington Generating Station,Ash Seal Pond,Pond,IA,40.7389,-91.1222,106000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.082547,0.041273
+ccr_0074,Burlington Generating Station,Economizer Ash Pond,Pond,IA,40.7389,-91.1222,478240.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.372426,0.186213
+ccr_0075,Burlington Generating Station,Main Ash Pond,Pond,IA,40.7389,-91.1222,443000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.344983,0.172491
+ccr_0076,Burlington Generating Station,Upper Ash Pond,Pond,IA,40.7389,-91.1222,155200.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.120861,0.06043
+ccr_0077,C.D. McIntosh Power Plant,Byproduct Storage Area,Landfill,FL,28.0809,-81.9256,2910000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,5.60187,3.921309
+ccr_0078,Calaveras Power Station,Evaporation Pond,Pond,TX,29.309225,-98.322261,106480.0,"Open, Part A",Removal,28.0,Earthjustice 2022,2050,0.5,0.081286,0.040643
+ccr_0079,Calaveras Power Station,Fly Ash Landfill,Landfill,TX,29.309225,-98.322261,1613.0,Open,In Place,28.0,Earthjustice 2022,2051,0.7,0.001231,0.000862
+ccr_0080,Calaveras Power Station,North Sludge Recycle Holding (SRH) Pond,Pond,TX,29.309225,-98.322261,27427.0,"Open, Part A",Removal,28.0,Earthjustice 2022,2050,0.5,0.020938,0.010469
+ccr_0081,Calaveras Power Station,South Bottom Ash Pond,Pond,TX,29.309225,-98.322261,0.0,Notice of Intent to Close,Removal,28.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0082,Calaveras Power Station,South Sludge Recycle Holding (SRH) Pond,Pond,TX,29.309225,-98.322261,193600.0,"Open, Part A",Removal,28.0,Earthjustice 2022,2050,0.5,0.147793,0.073897
+ccr_0083,Calaveras Power Station,North Bottom Ash Pond,Pond,TX,29.309225,-98.322261,0.0,Notice of Intent to Close,Removal,28.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0084,Cane Run Generating Station,Ash Pond,Pond,KY,38.1828,-85.8894,1165361.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.428377,0.214188
+ccr_0085,Cardinal Plant,Bottom Ash Pond,Pond,OH,40.2522,-80.6486,522719.0,"Open, Part A",In Place,9.0,Earthjustice 2022,2028,0.5,0.303038,0.151519
+ccr_0086,Cardinal Plant,FAR I RSW Landfill,Landfill,OH,40.2522,-80.6486,2100000.0,Open,In Place,9.0,Earthjustice 2022,2032,0.7,1.217442,0.85221
+ccr_0087,Cardinal Plant,Fly Ash Reservoir II,Pond,OH,40.2522,-80.6486,17423996.0,Notice of Intent to Close,In Place,9.0,Earthjustice 2022,2028,0.5,10.101291,5.050645
+ccr_0088,Cayuga Generating Station,Primary Ash Settling Pond,Pond,IN,39.9239,-87.4272,145200.0,Notice of Intent to Close,Removal,6.0,Earthjustice 2022,2050,0.5,0.139731,0.069865
+ccr_0089,Cayuga Generating Station,Secondary Ash Settling Pond,Pond,IN,39.9239,-87.4272,38720.0,Notice of Intent to Close,Removal,6.0,Earthjustice 2022,2050,0.5,0.037261,0.018631
+ccr_0090,Cayuga Generating Station,Cayuga Landfill RWS Type I FP#83-12,Landfill,IN,39.9239,-87.4272,1446897.0,Open,In Place,6.0,Earthjustice 2022,2029,0.7,1.392395,0.974676
+ccr_0091,Cayuga Generating Station,Lined Ash Disposal Area,Pond,IN,39.9239,-87.4272,0.0,Notice of Intent to Close,Removal,6.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0092,Cayuga Power Plant,CCR Landfill,Landfill,NY,42.595568,-76.635125,85567.0,"Closed, no certification",In Place,0.0,Earthjustice 2022,2024,0.7,0.176903,0.123832
+ccr_0093,Charles R. Lowman Power Plant,Flue-Gas Desulfurization Waste (FGD) Pond,Pond,AL,31.4833,-87.9125,1417434.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.615501,0.307751
+ccr_0094,Charles R. Lowman Power Plant,Unit #1 Ash Pond,Pond,AL,31.4833,-87.9125,15327.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.006656,0.003328
+ccr_0095,Charles R. Lowman Power Plant,Unit #2/3 Ash Pond,Pond,AL,31.4833,-87.9125,1240188.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.538534,0.269267
+ccr_0096,Cherokee Station,Center Ash Pond,Pond,CO,39.8093,-104.9603,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0097,Cherokee Station,Cooling Tower Retention Pond,Pond,CO,39.8093,-104.9603,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0098,Cherokee Station,East Ash Pond,Pond,CO,39.8093,-104.9603,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0099,Cherokee Station,West Ash Pond,Pond,CO,39.8093,-104.9603,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0100,Chesapeake Power Station,Bottom Ash Pond,Pond,VA,36.7711,-76.3019,40979.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.022808,0.011404
+ccr_0101,Chesterfield Power Station,Fossil Fuel Combustion Products Management Facility,Landfill,VA,37.3822,-77.3833,9360000.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,5.209599,3.646719
+ccr_0102,Chesterfield Power Station,Upper Ash Pond,Pond,VA,37.3822,-77.3833,11144427.0,Notice of Intent to Close,Removal,2.0,Earthjustice 2022,2050,0.5,6.202777,3.101389
+ccr_0103,Chesterfield Power Station,Lower Ash Pond,Pond,VA,37.3822,-77.3833,2273183.0,Notice of Intent to Close,Removal,2.0,Earthjustice 2022,2050,0.5,1.265211,0.632605
+ccr_0104,Cheswick Generating Station,Bottom Ash Emergency Pond,Pond,PA,40.5367,-79.7942,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0105,Cheswick Generating Station,Bottom Ash Recycle Pond,Pond,PA,40.5367,-79.7942,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0106,Cheswick Generating Station,Cheswick Ash Disposal Site,Landfill,PA,40.5367,-79.7942,3696344.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,1.017973,0.712581
+ccr_0107,"Choctaw Generation Limited Partnership, LLLP - Red Hills Operations",Ash Management Unit,Landfill,MS,33.3761,-89.2183,5466000.0,Open,In Place,,Earthjustice 2022,2040,0.7,3.811328,2.667929
+ccr_0108,Cholla Power Plant,Bottom Ash Monofill,Landfill,AZ,34.9333,-110.3,1786925.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,0.642075,0.449453
+ccr_0109,Cholla Power Plant,Bottom Ash Pond,Pond,AZ,34.9333,-110.3,2973369.0,"Open, Part A",In Place,4.0,Earthjustice 2022,2028,0.5,1.068386,0.534193
+ccr_0110,Cholla Power Plant,"SEDI (Sedimentation Pond, Cooling Pond Dam)",Pond,AZ,34.9333,-110.3,0.0,Notice of Intent to Close,Removal,4.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0111,Clear Spring Ranch,Coal Combustion Residuals Landfill,Landfill,CO,38.613997,-104.713365,3802500.0,Open,In Place,9.0,Earthjustice 2022,2032,0.7,3.44567,2.411969
+ccr_0112,Cliffside Steam Station,CCP Landfill,Landfill,NC,35.22,-81.7594,2696842.0,Open,In Place,28.0,Earthjustice 2022,2051,0.7,1.033762,0.723634
+ccr_0113,Cliffside Steam Station,Inactive Units 1 - 4 Basin,Pond,NC,35.22,-81.7594,0.0,Notice of Intent to Close,Removal,28.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0114,Cliffside Steam Station,Active Ash Basin,Pond,NC,35.22,-81.7594,4233380.0,Notice of Intent to Close,Removal,28.0,Earthjustice 2022,2050,0.5,1.622753,0.811377
+ccr_0115,Cliffside Steam Station,Inactive Unit 5 Basin,Pond,NC,35.22,-81.7594,1523000.0,Notice of Intent to Close,Removal,28.0,Earthjustice 2022,2050,0.5,0.583801,0.291901
+ccr_0116,Clifty Creek Station,Landfill,Landfill,IN,38.7383,-85.4192,2862566.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,2.754737,1.928316
+ccr_0117,Clifty Creek Station,Landfill Runoff Collection Pond,Pond,IN,38.7383,-85.4192,3703000.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,3.563514,1.781757
+ccr_0118,Clifty Creek Station,West Boiler Slag Pond,Pond,IN,38.7383,-85.4192,1619000.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,1.558015,0.779007
+ccr_0119,Clinch River Plant,"Ash Pond Complex (1A, 1B, Reclaim)",Pond,VA,36.9333,-82.1997,806665.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.448974,0.224487
+ccr_0120,Clover Power Station,Sludge Sedimentation Basins,Pond,VA,36.8667,-78.7,38000.0,Open,Removal,4.0,Earthjustice 2022,2050,0.5,0.02115,0.010575
+ccr_0121,Clover Power Station,Stage III Industrial Landfill,Landfill,VA,36.8667,-78.7,6585022.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,3.665099,2.565569
+ccr_0122,Coal Creek Station,Drains Pond System,Pond,ND,47.3761,-101.1567,159949.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,0.09091,0.045455
+ccr_0123,Coal Creek Station,Southeast 16,Landfill,ND,47.3761,-101.1567,4090000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,2.324634,1.627244
+ccr_0124,Coal Creek Station,Upstream Raise 91,Pond,ND,47.3761,-101.1567,2680000.0,Open,In Place,5.0,Earthjustice 2022,2032,0.5,1.523232,0.761616
+ccr_0125,Coal Creek Station,Upstream Raise Surface Impoundment,Pond,ND,47.3761,-101.1567,12720000.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,7.229669,3.614835
+ccr_0126,Coffeen Power Station,Coffeen GMF Gypsum Stack Pond,Pond,IL,39.0586,-89.4031,1533000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.568014,0.284007
+ccr_0127,Coffeen Power Station,Coffeen Ash Pond No. 1,Pond,IL,39.0586,-89.4031,1452000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.538001,0.269001
+ccr_0128,Coffeen Power Station,Coffeen GMF Recycle Pond,Pond,IL,39.0586,-89.4031,758266.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.280956,0.140478
+ccr_0129,Coffeen Power Station,Coffeen Landfill,Landfill,IL,39.0586,-89.4031,610950.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.226372,0.15846
+ccr_0130,Coffeen Power Station,Coffeen Ash Pond No. 2,Pond,IL,39.0586,-89.4031,2097330.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.777111,0.388556
+ccr_0131,Colbert Fossil Plant,Ash Disposal Area 4 CCR Unit,Pond,AL,34.7439,-87.8486,3290000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,1.428637,0.714318
+ccr_0132,Coleto Creek Power Station,Coleto Creek Primary Ash Pond,Pond,TX,28.7087,-97.2083,5001326.0,"Open, Part A",In Place,6.0,Earthjustice 2022,2028,0.5,3.817981,1.908991
+ccr_0133,Coleto Creek Power Station,Coleto Creek Secondary Ash Pond,Pond,TX,28.7087,-97.2083,0.0,"Open, No Notice of Intent to Close Posted",Removal,6.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0134,Colstrip Steam Electric Station,"1&2 STEP, D Cell",Pond,MT,46.2329,-106.7332,185000.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.049673,0.024837
+ccr_0135,Colstrip Steam Electric Station,"1&2 STEP, E Cell",Pond,MT,46.2329,-106.7332,818000.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.219637,0.109819
+ccr_0136,Colstrip Steam Electric Station,"1&2 STEP, Old Clearwell",Pond,MT,46.2329,-106.7332,0.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.0,0.0
+ccr_0137,Colstrip Steam Electric Station,"3&4 EHP, A Cell",Pond,MT,46.2329,-106.7332,0.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.0,0.0
+ccr_0138,Colstrip Steam Electric Station,"3&4 EHP, B Cell",Pond,MT,46.2329,-106.7332,852000.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.228766,0.114383
+ccr_0139,Colstrip Steam Electric Station,"3&4 EHP, C Cell",Pond,MT,46.2329,-106.7332,704000.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.189028,0.094514
+ccr_0140,Colstrip Steam Electric Station,"3&4 EHP, D/E Cell",Pond,MT,46.2329,-106.7332,1450000.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.389332,0.194666
+ccr_0141,Colstrip Steam Electric Station,"3&4 EHP, G Cell",Pond,MT,46.2329,-106.7332,0.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.0,0.0
+ccr_0142,Colstrip Steam Electric Station,"3&4 EHP, J Cell",Pond,MT,46.2329,-106.7332,9200000.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,2.470247,1.235123
+ccr_0143,Colstrip Steam Electric Station,"3&4 EHP, J-1 Cell**",Pond,MT,46.2329,-106.7332,388000.0,Open,In Place,4.0,Earthjustice 2022,2031,0.5,0.10418,0.05209
+ccr_0144,Colstrip Steam Electric Station,Units 1&2 B Fly Ash Pond,Pond,MT,46.2329,-106.7332,316213.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.084905,0.042452
+ccr_0145,Colstrip Steam Electric Station,Units 1&2 Bottom Ash Pond,Pond,MT,46.2329,-106.7332,71000.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.019064,0.009532
+ccr_0146,Colstrip Steam Electric Station,Units 3&4 Bottom Ash Pond,Pond,MT,46.2329,-106.7332,61307.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.016461,0.008231
+ccr_0147,Columbia Energy Center,Primary Ash Pond,Pond,WI,43.4864,-89.4203,355000.0,Notice of Intent to Close,In Place,3.0,Earthjustice 2022,2028,0.5,0.430637,0.215319
+ccr_0148,Columbia Energy Center,Secondary Pond,Pond,WI,43.4864,-89.4203,55400.0,Notice of Intent to Close,Removal,3.0,Earthjustice 2022,2050,0.5,0.067204,0.033602
+ccr_0149,Columbia Energy Center,Dry Ash Disposal Facility - Modules 1 - 3,Landfill,WI,43.4864,-89.4203,1028140.0,Open,In Place,3.0,Earthjustice 2022,2026,0.7,1.247198,0.873039
+ccr_0150,Columbia Energy Center,Dry Ash Disposal Facility - Module 2,Landfill,WI,43.4864,-89.4203,248534.0,Open,In Place,3.0,Earthjustice 2022,2026,0.7,0.301487,0.211041
+ccr_0151,Columbia Energy Center,Dry Ash Disposal Facility - Module 3,Landfill,WI,43.4864,-89.4203,104181.0,Open,In Place,3.0,Earthjustice 2022,2026,0.7,0.126378,0.088465
+ccr_0152,Columbia Municipal Power Plant,More's Lake Surface Impoundment,Pond,MO,38.9658,-92.3175,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0153,Comanche Generating Station,Bottom Ash Pond,Pond,CO,38.2081,-104.5747,58500.0,Notice of Intent to Close,Removal,28.0,Earthjustice 2022,2050,0.5,0.05301,0.026505
+ccr_0154,Comanche Generating Station,Landfill,Landfill,CO,38.2081,-104.5747,4272415.0,Open,In Place,28.0,Earthjustice 2022,2051,0.7,3.871488,2.710041
+ccr_0155,Conemaugh Generating Station,Ash/Refuse Disposal Site Stage II & III (#300876),Landfill,PA,40.3842,-79.0611,67196028.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,18.505781,12.954047
+ccr_0156,Conemaugh Generating Station,Bottom Ash Filter Pond - B (#3283201),Pond,PA,40.3842,-79.0611,10000.0,"Open, Part B",Removal,7.0,Earthjustice 2022,2050,0.5,0.002754,0.001377
+ccr_0157,Conemaugh Generating Station,Bottom Ash Filter Pond - C (#3283201),Pond,PA,40.3842,-79.0611,10000.0,"Open, Part B",Removal,7.0,Earthjustice 2022,2050,0.5,0.002754,0.001377
+ccr_0158,Conemaugh Generating Station,Bottom Ash Filter Pond - D (#3283201),Pond,PA,40.3842,-79.0611,10000.0,"Open, Part B",Removal,7.0,Earthjustice 2022,2050,0.5,0.002754,0.001377
+ccr_0159,Conemaugh Generating Station,Bottom Ash Filter Recycle Pond - A (#3283201),Pond,PA,40.3842,-79.0611,10000.0,"Open, Part B",Removal,7.0,Earthjustice 2022,2050,0.5,0.002754,0.001377
+ccr_0160,Conesville Plant,Ash Pond,Pond,OH,40.1842,-81.8811,3226997.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,1.870801,0.935401
+ccr_0161,Conesville Plant,Landfill,Landfill,OH,40.1842,-81.8811,1525281.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.884258,0.618981
+ccr_0162,Cooper Power Station,CCR Landfill,Landfill,KY,37.0,-84.5917,2474626.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.909651,0.636756
+ccr_0163,Cope Generating Station,Class Three Landfill,Landfill,SC,33.3642,-81.03,698105.0,Open,In Place,9.0,Earthjustice 2022,2032,0.7,0.366835,0.256784
+ccr_0164,Coronado Generating Station,Ash Disposal Landfill,Landfill,AZ,34.5778,-109.2717,6200000.0,Open,In Place,11.0,Earthjustice 2022,2034,0.7,2.227774,1.559442
+ccr_0165,Coronado Generating Station,Evaporation Pond,Pond,AZ,34.5778,-109.2717,3908889.0,"Open, Part B",In Place,11.0,Earthjustice 2022,2028,0.5,1.404536,0.702268
+ccr_0166,Coronado Generating Station,Inactive Ash Slurry Settling Ponds,Pond,AZ,34.5778,-109.2717,6140000.0,Closed,In Place,11.0,Earthjustice 2022,2024,0.5,2.206215,1.103108
+ccr_0167,Coyote Station,Slag Pond,Pond,ND,47.2217,-101.8139,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0168,Coyote Station,Sluice Outfall,Pond,ND,47.2217,-101.8139,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0169,Coyote Station,Blue Pit,Landfill,ND,47.2217,-101.8139,3729000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,2.119453,1.483617
+ccr_0170,Coyote Station,Nelsen Pond,Pond,ND,47.2217,-101.8139,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0171,Cross Generating Station,Class 3 Landfill,Landfill,SC,33.3692,-80.1119,915000.0,Open,In Place,26.0,Earthjustice 2022,2049,0.7,0.480807,0.336565
+ccr_0172,Cross Generating Station,Closed Class 2 Landfill,Landfill,SC,33.3692,-80.1119,7856203.0,Closed,In Place,26.0,Earthjustice 2022,2024,0.7,4.128218,2.889753
+ccr_0173,Cross Generating Station,Gypsum Pond,Pond,SC,33.3692,-80.1119,0.0,Closed,Removal,26.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0174,Cross Generating Station,Bottom Ash Pond,Pond,SC,33.3692,-80.1119,350093.0,Notice of Intent to Close,Removal,26.0,Earthjustice 2022,2050,0.5,0.183964,0.091982
+ccr_0175,Crystal River Energy Complex,Ash Landfill,Landfill,FL,28.9594,-82.7003,3483900.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,6.706651,4.694656
+ccr_0176,Crystal River Energy Complex,Backup FGD Blowdown Treatment Pond,Pond,FL,28.9594,-82.7003,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0177,Crystal River Energy Complex,Primary FGD Blowdown Treatment Pond,Pond,FL,28.9594,-82.7003,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0178,Cumberland Fossil Plant,Bottom Ash Pond,Pond,TN,36.3903,-87.6539,359100.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,0.217065,0.108532
+ccr_0179,Cumberland Fossil Plant,Dry Ash Stack,Landfill,TN,36.3903,-87.6539,11010000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,6.655202,4.658642
+ccr_0180,Cumberland Fossil Plant,Gypsum Storage Area,Landfill,TN,36.3903,-87.6539,12000000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,7.253626,5.077538
+ccr_0181,D.B. Wilson Generating Station,Wilson Phase II Landfill,Landfill,KY,37.4497,-87.0803,3300000.0,Open,Undetermined,2.0,Earthjustice 2022,2025,0.7,1.213051,0.849136
+ccr_0182,Dairyland Power Cooperative,Alma Off-Site Disposal Facility Phase IV Landfill,Landfill,WI,44.3078,-91.905,1253000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.519967,1.063977
+ccr_0183,Dallman Power Generating Station,Dallman Ash Pond,Pond,IL,39.7539,-89.6011,1228000.0,"Open, Part A",In Place,27.0,Earthjustice 2022,2028,0.5,0.455004,0.227502
+ccr_0184,Dallman Power Generating Station,Lakeside Ash Pond,Pond,IL,39.7539,-89.6011,1218000.0,"Open, Part A",In Place,27.0,Earthjustice 2022,2028,0.5,0.451298,0.225649
+ccr_0185,Dallman Power Generating Station,Landfill,Landfill,IL,39.7539,-89.6011,25760.0,Open,In Place,27.0,Earthjustice 2022,2050,0.7,0.009545,0.006681
+ccr_0186,Dan River Steam Station,CCP Landfill,Landfill,NC,36.4861,-79.7244,2620125.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,1.004355,0.703048
+ccr_0187,Dan River Steam Station,Primary Ash Basin,Pond,NC,36.4861,-79.7244,0.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0188,Dan River Steam Station,Secondary Ash Basin,Pond,NC,36.4861,-79.7244,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0189,Dave Johnston Power Plant,Expansion Landfill,Landfill,WY,42.8361,-105.7767,4350000.0,Open,In Place,6.0,Earthjustice 2022,2029,0.7,2.251395,1.575977
+ccr_0190,Dave Johnston Power Plant,Unit 0 Pond,Pond,WY,42.8361,-105.7767,168012.0,Open,In Place,6.0,Earthjustice 2022,2033,0.5,0.086957,0.043478
+ccr_0191,Dave Johnston Power Plant,Ash Pond Unit (4A & 4B),Pond,WY,42.8361,-105.7767,0.0,Notice of Intent to Close,Removal,6.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0192,DE Karn Power Plant,Bottom Ash Pond,Pond,MI,43.6425,-83.8431,0.0,Notice of Intent to Close,Removal,2.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0193,Deerhaven Generating Station,Surface Impoundment System,Pond,FL,29.7586,-82.3883,113319.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.218144,0.109072
+ccr_0194,Deerhaven Generating Station,Landfill,Landfill,FL,29.7586,-82.3883,518500.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.998134,0.698694
+ccr_0195,Dolet Hills Power Station,Ash Basin No. 1,Pond,LA,32.0306,-93.5692,589933.0,"Open, Part A",In Place,0.0,Earthjustice 2022,2028,0.5,0.396649,0.198324
+ccr_0196,Dolet Hills Power Station,Ash Basin No. 2,Pond,LA,32.0306,-93.5692,345200.0,"Open, Part A",In Place,0.0,Earthjustice 2022,2028,0.5,0.2321,0.11605
+ccr_0197,Dolet Hills Power Station,Landfill,Landfill,LA,32.0306,-93.5692,19153500.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,12.8781,9.01467
+ccr_0198,Duck Creek Power Station,Duck Creek Bottom Ash Basin,Pond,IL,40.4663,-89.9841,0.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0199,Duck Creek Power Station,Duck Creek GMF Pond,Pond,IL,40.4663,-89.9841,1452000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.538001,0.269001
+ccr_0200,Duck Creek Power Station,Duck Creek Landfill,Landfill,IL,40.4663,-89.9841,1078000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.399425,0.279598
+ccr_0201,Duck Creek Power Station,Ash Pond No. 1,Pond,IL,40.4663,-89.9841,4033327.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,1.494445,0.747223
+ccr_0202,Duck Creek Power Station,Ash Pond No. 2,Pond,IL,40.4663,-89.9841,6049991.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,2.241668,1.120834
+ccr_0203,Dunkirk Generating Station,Dunkirk Landfill,Landfill,NY,42.49,-79.35,948576.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,1.961108,1.372776
+ccr_0204,E.C. Gaston Steam Plant,Plant Gaston Gypsum Pond,Pond,AL,33.2442,-86.4567,500000.0,Open,In Place,7.0,Earthjustice 2022,2034,0.5,0.217118,0.108559
+ccr_0205,E.W. Brown Generating Station,Auxiliary Pond,Pond,KY,37.7889,-84.7139,1613000.0,Notice of Intent to Close,In Place,7.0,Earthjustice 2022,2028,0.5,0.592925,0.296462
+ccr_0206,E.W. Brown Generating Station,Special Waste Landfill,Landfill,KY,37.7889,-84.7139,715000.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,0.262828,0.183979
+ccr_0207,Eagle Valley Generating Station,Pond A,Pond,IN,39.4867,-86.4165,622746.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.599288,0.299644
+ccr_0208,Eagle Valley Generating Station,Pond B,Pond,IN,39.4867,-86.4165,219413.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.211148,0.105574
+ccr_0209,Eagle Valley Generating Station,Pond C,Pond,IN,39.4867,-86.4165,153263.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.14749,0.073745
+ccr_0210,East Bend Electric Plant,Ash Basin,Pond,KY,38.9031,-84.8511,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0211,East Bend Electric Plant,East Landfill,Landfill,KY,38.9031,-84.8511,21041168.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,7.734551,5.414186
+ccr_0212,East Bend Electric Plant,West Landfill,Landfill,KY,38.9031,-84.8511,1340000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.492572,0.344801
+ccr_0213,Edgewater Generating Station,EDG B-Pond,Pond,WI,43.715,-87.7094,31000.0,Closed,In Place,1.0,Earthjustice 2022,2024,0.5,0.037605,0.018802
+ccr_0214,Edgewater Generating Station,EDG North A-Pond,Pond,WI,43.715,-87.7094,54500.0,Closed,In Place,1.0,Earthjustice 2022,2024,0.5,0.066112,0.033056
+ccr_0215,Edgewater Generating Station,EDG Slag Pond,Pond,WI,43.715,-87.7094,40300.0,Closed,In Place,1.0,Earthjustice 2022,2024,0.5,0.048886,0.024443
+ccr_0216,Edgewater Generating Station,EDG South A-Pond,Pond,WI,43.715,-87.7094,63800.0,Closed,In Place,1.0,Earthjustice 2022,2024,0.5,0.077393,0.038697
+ccr_0217,Edgewater Generating Station,I-43 Disposal Facility,Landfill,WI,43.715,-87.7094,424200.0,Open,In Place,1.0,Earthjustice 2022,2024,0.7,0.514581,0.360207
+ccr_0218,Edwards Power Station,Edwards Ash Pond,Pond,IL,40.5958,-89.6631,4856126.0,"Open, Part A",In Place,1.0,Earthjustice 2022,2028,0.5,1.799312,0.899656
+ccr_0219,Elmer Smith Station,Coal Ash Ponds,Pond,KY,37.7958,-87.0597,208333.0,"Open, No Notice of Intent to Close Posted",Removal,0.0,Earthjustice 2022,2050,0.5,0.076581,0.038291
+ccr_0220,Erickson Power Station,Clear Water Pond,Pond,MI,42.69,-84.66,42000.0,"Open, Part A",Removal,4.0,Earthjustice 2022,2050,0.5,0.019319,0.00966
+ccr_0221,Erickson Power Station,Forebay,Pond,MI,42.69,-84.66,30815.0,"Open, Part A",Removal,4.0,Earthjustice 2022,2050,0.5,0.014174,0.007087
+ccr_0222,Erickson Power Station,Retention Basin,Pond,MI,42.69,-84.66,35704.0,"Open, Part A",Removal,4.0,Earthjustice 2022,2050,0.5,0.016423,0.008212
+ccr_0223,Escalante Generating Station,CCR Landfill,Landfill,NM,35.4159,-108.082,1090000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,3.537435,2.476204
+ccr_0224,F.B. Culley Generating Station,East Ash Pond,Pond,IN,37.91,-87.3267,442800.0,"Open, Part A",Removal,5.0,Earthjustice 2022,2050,0.5,0.42612,0.21306
+ccr_0225,Fayette Power Project,Combustion Byproducts Landfill,Landfill,TX,29.9172,-96.7506,1305570.0,Open,In Place,6.0,Earthjustice 2022,2029,0.7,0.996664,0.697665
+ccr_0226,Flint Creek Power Plant,Landfill CCR Management Unit,Landfill,AR,36.2561,-94.5241,1542563.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.632143,1.1425
+ccr_0227,Flint Creek Power Plant,Primary Bottom Ash Pond CCR Management Unit,Pond,AR,36.2561,-94.5241,782466.0,"Open, Part A",Removal,5.0,Earthjustice 2022,2050,0.5,0.827905,0.413953
+ccr_0228,Fort Armistead Road,Lot 15 Industrial Landfill Site,Landfill,MD,39.200053,-76.55014,903400.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,3.093582,2.165508
+ccr_0229,Four Corners Power Plant,Dry Fly Ash Disposal Area,Landfill,NM,36.69,-108.4814,9247613.0,Open,In Place,10.0,Earthjustice 2022,2033,0.7,30.011766,21.008236
+ccr_0230,Four Corners Power Plant,Lined Ash Impoundment,Pond,NM,36.69,-108.4814,9639652.0,Notice of Intent to Close,In Place,10.0,Earthjustice 2022,2028,0.5,31.284071,15.642036
+ccr_0231,Four Corners Power Plant,Lined Decant Water Pond,Pond,NM,36.69,-108.4814,154880.0,Notice of Intent to Close,In Place,10.0,Earthjustice 2022,2028,0.5,0.50264,0.25132
+ccr_0232,Four Corners Power Plant,Combined Waste Treatment Pond,Pond,NM,36.69,-108.4814,203893.0,Notice of Intent to Close,Removal,10.0,Earthjustice 2022,2050,0.5,0.661705,0.330852
+ccr_0233,Four Corners Power Plant,Upper Retention Sump,Pond,NM,36.69,-108.4814,0.0,Notice of Intent to Close,Removal,10.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0234,Fox Lake Generating Station,Inactive Surface Impoundment,Pond,MN,43.672355,-94.708033,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0235,Ft. Martin Power Station,Landfill,Landfill,WV,39.7107,-79.9275,3464000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.651617,1.156132
+ccr_0236,Gallagher Generating Station,Restricted Waste Site Type I Landfill FP #22-01,Landfill,IN,38.2636,-85.8381,844174.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.812375,0.568663
+ccr_0237,Gallagher Generating Station,Secondary Settling Pond,Pond,IN,38.2636,-85.8381,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0238,Gallagher Generating Station,Ash Pond A,Pond,IN,38.2636,-85.8381,1057700.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,1.017858,0.508929
+ccr_0239,Gallagher Generating Station,Primary Pond,Pond,IN,38.2636,-85.8381,401074.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.385966,0.192983
+ccr_0240,Gallatin Fossil Plant,Ash Pond A,Pond,TN,36.3156,-86.4006,5767000.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,3.485972,1.742986
+ccr_0241,Gallatin Fossil Plant,Ash Pond E,Pond,TN,36.3156,-86.4006,4950000.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,2.992121,1.49606
+ccr_0242,Gallatin Fossil Plant,Bottom Ash Pond,Pond,TN,36.3156,-86.4006,400000.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.241788,0.120894
+ccr_0243,Gallatin Fossil Plant,Middle Pond A,Pond,TN,36.3156,-86.4006,1040000.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.628648,0.314324
+ccr_0244,Gallatin Fossil Plant,North Rail Loop Landfill,Landfill,TN,36.3156,-86.4006,891500.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.538884,0.377219
+ccr_0245,Gavin Power Plant,Bottom Ash Complex,Pond,OH,38.9347,-82.1158,1774826.0,"Open, Part A",Removal,5.0,Earthjustice 2022,2050,0.5,1.028928,0.514464
+ccr_0246,Gavin Power Plant,Residual Waste Landfill,Landfill,OH,38.9347,-82.1158,59300000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,34.378252,24.064777
+ccr_0247,Gavin Power Plant,Fly Ash Reservoir,Pond,OH,38.9347,-82.1158,6291991.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,3.647684,1.823842
+ccr_0248,General Waste Industrial Landfill,Landfill,Landfill,MN,47.386528,-93.080041,604249.0,Open,In Place,,Earthjustice 2022,2040,0.7,0.330148,0.231104
+ccr_0249,Gerald Gentleman Station,CCR Landfill,Landfill,NE,41.0836,-101.1456,750000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.902188,0.631531
+ccr_0250,Ghent Generating Station,Ash Treatment Basin 2,Pond,KY,38.7497,-85.035,9563000.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,3.515276,1.757638
+ccr_0251,Ghent Generating Station,Gypsum Stack,Pond,KY,38.7497,-85.035,328000.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.12057,0.060285
+ccr_0252,Ghent Generating Station,Reclaim Pond/Gypsum Stack Surge Pond,Pond,KY,38.7497,-85.035,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0253,Ghent Generating Station,Ash Treatment Basin 1,Pond,KY,38.7497,-85.035,7387000.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,2.715397,1.357699
+ccr_0254,Ghent Generating Station,Landfill,Landfill,KY,38.7497,-85.035,2804000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.030726,0.721508
+ccr_0255,Ghent Generating Station,Secondary Pond,Pond,KY,38.7497,-85.035,0.0,"Open, No Notice of Intent to Close Posted",Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0256,Gibbons Creek Steam Electric Generating Station,Ash Ponds,Pond,TX,30.6167,-96.0778,580799.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,0.443378,0.221689
+ccr_0257,Gibbons Creek Steam Electric Generating Station,Scrubber Sludge Pond,Pond,TX,30.6167,-96.0778,127453.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,0.097297,0.048648
+ccr_0258,Gibbons Creek Steam Electric Generating Station,Site F Landfill,Landfill,TX,30.6167,-96.0778,7370000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,5.626213,3.938349
+ccr_0259,Gibson Generating Station,East Settling Basin,Pond,IN,38.3722,-87.7661,0.0,Closed,Removal,14.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0260,Gibson Generating Station,RWS Type I South Landfill FP# 26-06,Landfill,IN,38.3722,-87.7661,4358035.0,Open,In Place,14.0,Earthjustice 2022,2037,0.7,4.193874,2.935712
+ccr_0261,Gibson Generating Station,South Settling Basin,Pond,IN,38.3722,-87.7661,0.0,Closed,Removal,14.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0262,Gibson Generating Station,North Ash Pond,Pond,IN,38.3722,-87.7661,2620049.0,Notice of Intent to Close,In Place,14.0,Earthjustice 2022,2028,0.5,2.521356,1.260678
+ccr_0263,Gibson Generating Station,North Settling Basin,Pond,IN,38.3722,-87.7661,245226.0,Notice of Intent to Close,Removal,14.0,Earthjustice 2022,2050,0.5,0.235989,0.117994
+ccr_0264,Grand River Energy Center,GRDA Landfill,Landfill,OK,36.189139,-95.288783,3765000.0,Open,In Place,3.0,Earthjustice 2022,2026,0.7,4.2206,2.95442
+ccr_0265,Grand Tower Energy Center,GTEC Ash Basin,Pond,IL,37.657519,-89.511394,675000.0,Closed,In Place,,Earthjustice 2022,2024,0.5,0.250104,0.125052
+ccr_0266,Greenidge Power Generating Station,C-Pond,Pond,NY,42.68,-76.947884,948576.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,1.961108,0.980554
+ccr_0267,H.B. Robinson Steam Electric Plant,Ash Basin,Pond,SC,34.4017,-80.1589,1013000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.532304,0.266152
+ccr_0268,H.F. Lee Energy Complex,Active Ash Basin,Pond,NC,35.3775,-78.0875,4368096.0,Notice of Intent to Close,Removal,8.0,Earthjustice 2022,2050,0.5,1.674393,0.837196
+ccr_0269,H.L. Spurlock Power Station,CCR Ash Pond,Pond,KY,38.7,-83.8175,2279123.0,"Open, Part A",Removal,27.0,Earthjustice 2022,2050,0.5,0.837786,0.418893
+ccr_0270,H.L. Spurlock Power Station,CCR Landfill,Landfill,KY,38.7,-83.8175,26201781.0,Open,In Place,27.0,Earthjustice 2022,2050,0.7,9.631548,6.742083
+ccr_0271,H.L. Spurlock Power Station,Peg's Hill Landfill,Landfill,KY,38.7,-83.8175,0.0,Open,Undetermined,27.0,Earthjustice 2022,2050,0.7,0.0,0.0
+ccr_0272,H.W. Pirkey Power Plant,East Bottom Ash Pond,Pond,TX,32.4607,-94.4852,2500.0,"Open, Part A",Removal,2.0,Earthjustice 2022,2050,0.5,0.001908,0.000954
+ccr_0273,H.W. Pirkey Power Plant,Flue Gas Desulfurization (FGD) Stackout Area,Landfill,TX,32.4607,-94.4852,0.0,Open,Removal,2.0,Earthjustice 2022,2050,0.7,0.0,0.0
+ccr_0274,H.W. Pirkey Power Plant,Landfill,Landfill,TX,32.4607,-94.4852,15500000.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,11.832604,8.282823
+ccr_0275,H.W. Pirkey Power Plant,West Bottom Ash Pond,Pond,TX,32.4607,-94.4852,168534.0,"Open, Part A",Removal,2.0,Earthjustice 2022,2050,0.5,0.128658,0.064329
+ccr_0276,Halifax County Ash Landfill,Ash Monofill (2 cells),Landfill,NC,36.372892,-77.810213,954000.0,Notice of Intent to Close,In Place,,Earthjustice 2022,2028,0.7,0.36569,0.255983
+ccr_0277,Harding Street Generating Station,Pond 2A,Pond,IN,39.7119,-86.1975,43560.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.041919,0.02096
+ccr_0278,Harding Street Generating Station,Pond 2B,Pond,IN,39.7119,-86.1975,0.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.0,0.0
+ccr_0279,Harding Street Generating Station,Pond 3,Pond,IN,39.7119,-86.1975,51627.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.049682,0.024841
+ccr_0280,Harding Street Generating Station,Pond 1,Pond,IN,39.7119,-86.1975,153263.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.14749,0.073745
+ccr_0281,Harrison Power Station,Coal Combustion Byproduct Landfill,Landfill,WV,39.3836,-80.3161,67200000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,32.040613,22.428429
+ccr_0282,Hatfield's Ferry Power Station,Coal Combustion Byproduct Landfill,Landfill,PA,39.8528,-79.9278,16365000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,4.50692,3.154844
+ccr_0283,Havana Power Station,"Havana East Ash Pond (Cells 1, 2, 3, and 4)",Pond,IL,40.2797,-90.0775,5845098.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,2.16575,1.082875
+ccr_0284,Hayden Station,Landfill,Landfill,CO,40.4856,-107.185,8822367.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,7.994468,5.596128
+ccr_0285,Hennepin Power Station,Hennepin East Ash Pond,Pond,IL,41.3017,-89.3136,564666.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.209222,0.104611
+ccr_0286,Hennepin Power Station,Hennepin Landfill,Landfill,IL,41.3017,-89.3136,7000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.002594,0.001816
+ccr_0287,Hennepin Power Station,Henepin Old West Ash Pond (Pond No. 1 and Pond No. 3),Pond,IL,41.3017,-89.3136,500133.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.185311,0.092656
+ccr_0288,Hennepin Power Station,Hennepin Ash Pond No. 2,Pond,IL,41.3017,-89.3136,701799.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.260034,0.130017
+ccr_0289,Hennepin Power Station,Hennepin Old West Polishing Pond,Pond,IL,41.3017,-89.3136,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0290,"Holcomb Common Facilities, LLC",Sunflower Electric Holcomb Landfill,Landfill,KS,37.9306,-100.9725,391965.0,Open,In Place,40.0,Earthjustice 2022,2063,0.7,0.130137,0.091096
+ccr_0291,Homer City Generating Station,Ash Disposal Site,Landfill,PA,40.511,-79.1968,20560000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,5.662223,3.963556
+ccr_0292,Hoot Lake Plant,Ash Landfill,Landfill,MN,46.2928,-96.043184,604249.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.330148,0.231104
+ccr_0293,Hudson Generating Station,Bottom Ash Pond,Pond,NJ,40.7478,-74.0719,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.51104,0.25552
+ccr_0294,Hudson Generating Station,North Fly Ash Pond,Pond,NJ,40.7478,-74.0719,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.51104,0.25552
+ccr_0295,Hudson Generating Station,South Fly Ash Pond,Pond,NJ,40.7478,-74.0719,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.51104,0.25552
+ccr_0296,Hugo Power Station,CCR Unit 1 Landfill,Landfill,OK,34.0158,-95.3206,288882.0,Open,In Place,40.0,Earthjustice 2022,2063,0.7,0.323839,0.226688
+ccr_0297,Hugo Power Station,CCR Unit 2 & 3 Surface Impoundment,Pond,OK,34.0158,-95.3206,1348400.0,"Open, No Notice of Intent to Close Posted",Removal,40.0,Earthjustice 2022,2050,0.5,1.511569,0.755784
+ccr_0298,Hunter Power Plant,CCR Landfill,Landfill,UT,39.1667,-111.0261,17600000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,9.630237,6.741166
+ccr_0299,Huntington Power Plant,CCR Landfill,Landfill,UT,39.3792,-111.075,7700000.0,Open,In Place,15.0,Earthjustice 2022,2038,0.7,4.213229,2.94926
+ccr_0300,Huntley Generating Station,South Settling Pond,Pond,NY,42.97,-78.93,37271.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.077055,0.038527
+ccr_0301,Huntley Generating Station,Huntley Landfill,Landfill,NY,42.97,-78.93,1464719.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,3.028195,2.119736
+ccr_0302,Iatan Generating Station,CCR Landfill,Landfill,MO,39.4464,-94.9856,3200000.0,Open,In Place,28.0,Earthjustice 2022,2051,0.7,1.039361,0.727553
+ccr_0303,Iatan Generating Station,North Ash / South Ash Impoundment,Pond,MO,39.4464,-94.9856,1700000.0,Notice of Intent to Close,Removal,28.0,Earthjustice 2022,2050,0.5,0.55216,0.27608
+ccr_0304,Independence Plant,CCR Landfill,Landfill,AR,35.6733,-91.4083,1900910.0,Open,In Place,9.0,Earthjustice 2022,2032,0.7,2.0113,1.40791
+ccr_0305,Independence Plant,East Recycle Pond,Pond,AR,35.6733,-91.4083,124500.0,Notice of Intent to Close,Removal,9.0,Earthjustice 2022,2050,0.5,0.13173,0.065865
+ccr_0306,Independence Plant,West Recycle Pond,Pond,AR,35.6733,-91.4083,124500.0,Notice of Intent to Close,Removal,9.0,Earthjustice 2022,2050,0.5,0.13173,0.065865
+ccr_0307,Indian River Generating Station,Coal Ash Landfill,Landfill,DE,38.5833,-75.2333,1488455.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,4.138011,2.896608
+ccr_0308,Intermountain Generating Facility,Bottom Ash Basin,Pond,UT,39.5108,-112.5792,3145834.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,1.721314,0.860657
+ccr_0309,Intermountain Generating Facility,Waste Water Basin,Pond,UT,39.5108,-112.5792,1405000.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,0.768777,0.384389
+ccr_0310,Intermountain Generating Facility,Combustion By-Products Landfill,Landfill,UT,39.5108,-112.5792,12561361.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,6.873232,4.811262
+ccr_0311,J. Robert Welsh Power Plant,Bottom Ash Storage Pond,Pond,TX,33.0583,-94.8458,534013.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,0.407662,0.203831
+ccr_0312,J. Robert Welsh Power Plant,Landfill,Landfill,TX,33.0583,-94.8458,665242.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,0.507842,0.355489
+ccr_0313,J. Robert Welsh Power Plant,Primary Bottom Ash Pond,Pond,TX,33.0583,-94.8458,515008.0,"Open, Part A",Removal,7.0,Earthjustice 2022,2050,0.5,0.393154,0.196577
+ccr_0314,J.K. Smith Power Station,Landfill,Landfill,KY,37.884339,-84.091149,567301.0,Open,In Place,,Earthjustice 2022,2040,0.7,0.208535,0.145974
+ccr_0315,James DeYoung Power Plant,Ash Pond 1,Pond,MI,42.7956,-86.1133,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0316,James DeYoung Power Plant,Ash Pond 2,Pond,MI,42.7956,-86.1133,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0317,James DeYoung Power Plant,Ash Pond 3,Pond,MI,42.7956,-86.1133,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0318,"James H. Miller, Jr., Electric Generating Plant",Plant Miller Ash Pond,Pond,AL,33.6319,-87.0597,20650000.0,Notice of Intent to Close,In Place,9.0,Earthjustice 2022,2028,0.5,8.966976,4.483488
+ccr_0319,James M. Barry Electric Generating Plant,Gypsum Storage Pond,Pond,AL,31.0069,-88.0103,265000.0,Open,In Place,7.0,Earthjustice 2022,2034,0.5,0.115073,0.057536
+ccr_0320,James River Power Station,East Pond,Pond,MO,37.1086,-93.2592,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0321,James River Power Station,Utility Waste Landfill,Landfill,MO,37.1086,-93.2592,1552000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.50409,0.352863
+ccr_0322,James River Power Station,West Pond,Pond,MO,37.1086,-93.2592,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0323,JB Sims Power Generation Plant,Inactive Unit 1 & 2 Ponds,Pond,MI,43.0722,-86.2342,311000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.143054,0.071527
+ccr_0324,JB Sims Power Generation Plant,Unit 3 Ash Ponds East (A) and West (B),Pond,MI,43.0722,-86.2342,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0325,JC Weadock Power Plant,Ash Landfill,Landfill,MI,43.6425,-83.8431,3037657.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,1.397259,0.978082
+ccr_0326,JC Weadock Power Plant,Bottom Ash Pond,Pond,MI,43.6425,-83.8431,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0327,Jeffrey Energy Center,Bottom Ash Area 1 Impoundment,Pond,KS,39.2853,-96.1086,645332.0,Closed,In Place,29.0,Earthjustice 2022,2024,0.5,0.214259,0.107129
+ccr_0328,Jeffrey Energy Center,Bottom Ash Area 1 Landfill,Landfill,KS,39.2853,-96.1086,766000.0,Open,Removal,29.0,Earthjustice 2022,2050,0.7,0.254322,0.178025
+ccr_0329,Jeffrey Energy Center,Bottom Ash Settling Area,Pond,KS,39.2853,-96.1086,441000.0,Notice of Intent to Close,In Place,29.0,Earthjustice 2022,2028,0.5,0.146418,0.073209
+ccr_0330,Jeffrey Energy Center,Flue Gas Desulfurization Landfill,Landfill,KS,39.2853,-96.1086,952000.0,Open,In Place,29.0,Earthjustice 2022,2052,0.7,0.316076,0.221253
+ccr_0331,Jeffrey Energy Center,Fly Ash Area 1 Landfill,Landfill,KS,39.2853,-96.1086,3737000.0,Open,In Place,29.0,Earthjustice 2022,2052,0.7,1.240733,0.868513
+ccr_0332,JH Campbell Power Plant,Dry Ash Landfill,Landfill,MI,42.9103,-86.2036,5331095.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,2.452193,1.716535
+ccr_0333,JH Campbell Power Plant,Pond A,Pond,MI,42.9103,-86.2036,391500.0,"Closed, no certification",In Place,4.0,Earthjustice 2022,2024,0.5,0.180082,0.090041
+ccr_0334,JH Campbell Power Plant,Unit 3 North & 3 South,Pond,MI,42.9103,-86.2036,0.0,"Closed, no certification",Removal,4.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0335,JH Campbell Power Plant,Units 1-2 North and 1-2 South,Pond,MI,42.9103,-86.2036,0.0,"Closed, no certification",Removal,4.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0336,Jim Bridger Power Plant,Ash Landfill,Landfill,WY,41.75,-108.8,15010000.0,Open,In Place,16.0,Earthjustice 2022,2039,0.7,7.768608,5.438025
+ccr_0337,Jim Bridger Power Plant,FGD Pond 1,Pond,WY,41.75,-108.8,2984662.0,Closed,In Place,16.0,Earthjustice 2022,2024,0.5,1.544748,0.772374
+ccr_0338,Jim Bridger Power Plant,FGD Pond 2,Pond,WY,41.75,-108.8,8689400.0,"Open, Part A",In Place,16.0,Earthjustice 2022,2028,0.5,4.497304,2.248652
+ccr_0339,JM Stuart Station,Landfill 11,Landfill,OH,38.6361,-83.6939,4600000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,2.666778,1.866745
+ccr_0340,JM Stuart Station,Landfill 9,Landfill,OH,38.6361,-83.6939,15500000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,8.985884,6.290119
+ccr_0341,JM Stuart Station,Pond 10,Pond,OH,38.6361,-83.6939,100.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,5.8e-05,2.9e-05
+ccr_0342,JM Stuart Station,Pond 3A,Pond,OH,38.6361,-83.6939,100.0,"Open, No Notice of Intent to Close Posted",Removal,0.0,Earthjustice 2022,2050,0.5,5.8e-05,2.9e-05
+ccr_0343,JM Stuart Station,Pond 5,Pond,OH,38.6361,-83.6939,1214900.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,0.704319,0.35216
+ccr_0344,JM Stuart Station,Pond 6,Pond,OH,38.6361,-83.6939,1766000.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,1.023811,0.511906
+ccr_0345,JM Stuart Station,Pond 7,Pond,OH,38.6361,-83.6939,1746600.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,1.012564,0.506282
+ccr_0346,JM Stuart Station,Carter Hollow Landfill,Landfill,OH,38.6361,-83.6939,0.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.0,0.0
+ccr_0347,John E Amos Plant,Bottom Ash Pond CCR Management Unit,Pond,WV,38.4731,-81.8233,584026.0,"Open, Part A",Removal,5.0,Earthjustice 2022,2050,0.5,0.278461,0.13923
+ccr_0348,John E Amos Plant,Fly  Ash Pond CCR Management Unit,Pond,WV,38.4731,-81.8233,14699059.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,7.008435,3.504218
+ccr_0349,John E Amos Plant,Landfill CCR Management Unit,Landfill,WV,38.4731,-81.8233,8467537.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,4.037278,2.826095
+ccr_0350,John Sevier Fossil Plant,Bottom Ash Pond,Pond,TN,36.3767,-82.9639,660892.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.399489,0.199744
+ccr_0351,John Twitty Energy Center,East Pond,Pond,MO,37.151706,-93.38804,0.0,Closed,Removal,29.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0352,John Twitty Energy Center,Utility Waste Landfill,Landfill,MO,37.151706,-93.38804,1778000.0,Open,In Place,29.0,Earthjustice 2022,2052,0.7,0.577495,0.404246
+ccr_0353,John Twitty Energy Center,West Pond,Pond,MO,37.151706,-93.38804,0.0,Closed,Removal,29.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0354,John W. Turk Power Plant,Landfill CCR Management Unit,Landfill,AR,33.649722,-93.811944,732476.0,Open,In Place,30.0,Earthjustice 2022,2053,0.7,0.775012,0.542509
+ccr_0355,Johnsonville Fossil Plant,Active Ash Pond 2 CCR Unit,Pond,TN,36.0278,-87.9861,4916800.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,2.972053,1.486026
+ccr_0356,Joliet #29 Generating Station,Ash Pond 2,Pond,IL,41.4947,-88.125,10971.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.004065,0.002033
+ccr_0357,Joliet #9 Generating Station,Lincoln Stone Quarry,Pond,IL,41.4931,-88.1153,2572178.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.953054,0.476527
+ccr_0358,Joppa Power Station,Joppa East Ash Pond,Pond,IL,37.2103,-88.8606,6477524.0,"Open, Part A",In Place,1.0,Earthjustice 2022,2028,0.5,2.400079,1.20004
+ccr_0359,Joppa Power Station,Joppa Landfill,Landfill,IL,37.2103,-88.8606,0.0,Open,In Place,1.0,Earthjustice 2022,2024,0.7,0.0,0.0
+ccr_0360,JR Whiting Power Plant,Pond 6,Pond,MI,41.7917,-83.4486,915815.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.421256,0.210628
+ccr_0361,JR Whiting Power Plant,Ponds 1 and 2,Pond,MI,41.7917,-83.4486,520100.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.239235,0.119618
+ccr_0362,Keystone Generating Station,Ash/Refuse Disposal Site East and West Valley (#300837),Landfill,PA,40.6604,-79.3411,29340336.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,8.080326,5.656229
+ccr_0363,Keystone Generating Station,Bottom Ash Pond A (#0386201) [retrofit in process],Pond,PA,40.6604,-79.3411,7000.0,"Open, No Notice of Intent to Close Posted",Removal,7.0,Earthjustice 2022,2050,0.5,0.001928,0.000964
+ccr_0364,Keystone Generating Station,Bottom Ash Pond B (#0386201) [retrofit in process],Pond,PA,40.6604,-79.3411,7000.0,"Open, No Notice of Intent to Close Posted",Removal,7.0,Earthjustice 2022,2050,0.5,0.001928,0.000964
+ccr_0365,Keystone Generating Station,Bottom Ash Pond C (#0386201) [retrofit cert 12/17],Pond,PA,40.6604,-79.3411,7000.0,Open,Removal,7.0,Earthjustice 2022,2050,0.5,0.001928,0.000964
+ccr_0366,Killen Station,Ash Pond,Pond,OH,38.6903,-83.4803,14430000.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,8.365568,4.182784
+ccr_0367,Killen Station,Collection Basin 1,Pond,OH,38.6903,-83.4803,15000.0,"Open, No Notice of Intent to Close Posted",Removal,0.0,Earthjustice 2022,2050,0.5,0.008696,0.004348
+ccr_0368,Killen Station,Collection Basin 2,Pond,OH,38.6903,-83.4803,15000.0,"Open, No Notice of Intent to Close Posted",Removal,0.0,Earthjustice 2022,2050,0.5,0.008696,0.004348
+ccr_0369,Kincaid Power Station,Ash Pond,Pond,IL,39.5942,-89.4983,3871994.0,"Open, Part A",In Place,6.0,Earthjustice 2022,2028,0.5,1.434667,0.717334
+ccr_0370,Kingston Fossil Plant,Sluice Trench and Ballfield East of Sluice Trench,Pond,TN,35.8992,-84.5194,1832000.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,1.107387,0.553693
+ccr_0371,Kingston Fossil Plant,Peninsula Disposal Area CCR Unit,Landfill,TN,35.8992,-84.5194,1832000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.107387,0.775171
+ccr_0372,Kingston Fossil Plant,Stilling Pond,Pond,TN,35.8992,-84.5194,1071100.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,0.647447,0.323723
+ccr_0373,Kyger Creek Station,Boiler Slag Pond,Pond,OH,38.9161,-82.1281,685665.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.397504,0.198752
+ccr_0374,Kyger Creek Station,Class III Residual Waste Landfill,Landfill,OH,38.9161,-82.1281,4280278.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,2.481425,1.736997
+ccr_0375,Kyger Creek Station,South Fly Ash Pond,Pond,OH,38.9161,-82.1281,3646128.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,2.113786,1.056893
+ccr_0376,L.V. Sutton Energy Complex,CCP Landfill,Landfill,NC,34.2836,-77.9797,3876762.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,1.486053,1.040237
+ccr_0377,L.V. Sutton Energy Complex,1971 Ash Basin,Pond,NC,34.2836,-77.9797,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0378,L.V. Sutton Energy Complex,1984 Ash Basin,Pond,NC,34.2836,-77.9797,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0379,La Cygne Generating Station,Bottom Ash Impoundment,Pond,KS,38.3472,-94.6389,0.0,Closed,Removal,18.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0380,La Cygne Generating Station,CCR Landfill,Landfill,KS,38.3472,-94.6389,5000000.0,Open,In Place,18.0,Earthjustice 2022,2041,0.7,1.660065,1.162046
+ccr_0381,La Cygne Generating Station,Lower AQC Impoundment,Pond,KS,38.3472,-94.6389,3800000.0,Notice of Intent to Close,In Place,18.0,Earthjustice 2022,2028,0.5,1.26165,0.630825
+ccr_0382,La Cygne Generating Station,Upper AQC Impoundment,Pond,KS,38.3472,-94.6389,14400000.0,Notice of Intent to Close,In Place,18.0,Earthjustice 2022,2028,0.5,4.780988,2.390494
+ccr_0383,Labadie Energy Center,LCL1 (Utility Waste Landfill Cell 1),Landfill,MO,38.5583,-90.8361,187089.0,Open,In Place,21.0,Earthjustice 2022,2044,0.7,0.060767,0.042537
+ccr_0384,Labadie Energy Center,LCPA,Pond,MO,38.5583,-90.8361,16223761.0,Notice of Intent to Close,In Place,21.0,Earthjustice 2022,2028,0.5,5.269482,2.634741
+ccr_0385,Labadie Energy Center,LCPB,Pond,MO,38.5583,-90.8361,3861136.0,Notice of Intent to Close,In Place,21.0,Earthjustice 2022,2028,0.5,1.254098,0.627049
+ccr_0386,Lansing Generating Station,Landfill,Landfill,IA,43.3339,-91.17,379200.0,Open,In Place,1.0,Earthjustice 2022,2024,0.7,0.295299,0.206709
+ccr_0387,Lansing Generating Station,Upper Ash Pond,Pond,IA,43.3339,-91.17,527000.0,Notice of Intent to Close,In Place,1.0,Earthjustice 2022,2028,0.5,0.410397,0.205199
+ccr_0388,Laramie River Station,Ash Landfill,Landfill,WY,42.1103,-104.8828,8212000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,4.25022,2.975154
+ccr_0389,Laramie River Station,Ash Pond 1,Pond,WY,42.1103,-104.8828,0.0,"Open, No Notice of Intent to Close Posted",In Place,5.0,Earthjustice 2022,2032,0.5,0.0,0.0
+ccr_0390,Laramie River Station,Ash Pond 2,Pond,WY,42.1103,-104.8828,937345.0,"Open, No Notice of Intent to Close Posted",In Place,5.0,Earthjustice 2022,2032,0.5,0.485134,0.242567
+ccr_0391,Laramie River Station,Ash Pond 3,Pond,WY,42.1103,-104.8828,1242000.0,"Open, No Notice of Intent to Close Posted",In Place,5.0,Earthjustice 2022,2032,0.5,0.642812,0.321406
+ccr_0392,Laramie River Station,East Emergency Holding Pond,Pond,WY,42.1103,-104.8828,379133.0,"Open, No Notice of Intent to Close Posted",In Place,5.0,Earthjustice 2022,2032,0.5,0.196225,0.098112
+ccr_0393,Laramie River Station,West Emergency Holding Pond,Pond,WY,42.1103,-104.8828,774399.0,"Open, No Notice of Intent to Close Posted",In Place,5.0,Earthjustice 2022,2032,0.5,0.4008,0.2004
+ccr_0394,Lawrence Energy Center,Area 2 Pond,Pond,KS,39.0114,-95.2764,0.0,"Closed, no certification",Removal,2.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0395,Lawrence Energy Center,Area 3 Pond,Pond,KS,39.0114,-95.2764,0.0,"Closed, no certification",Removal,2.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0396,Lawrence Energy Center,Area 4 Pond,Pond,KS,39.0114,-95.2764,0.0,"Closed, no certification",Removal,2.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0397,Lawrence Energy Center,Ash Landfill 847,Landfill,KS,39.0114,-95.2764,2023000.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,0.671662,0.470164
+ccr_0398,Leland Olds Station,Glenharold CCR Landfill,Landfill,ND,47.2819,-101.3194,13156000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,7.477479,5.234235
+ccr_0399,Leland Olds Station,Pond 2 Surface Impoundment,Pond,ND,47.2819,-101.3194,0.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,0.0,0.0
+ccr_0400,Leland Olds Station,Pond 3 Surface Impoundment,Pond,ND,47.2819,-101.3194,0.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,0.0,0.0
+ccr_0401,Lewis & Clark Station,Scrubber Pond (East),Pond,MT,47.6794,-104.1533,40000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.01074,0.00537
+ccr_0402,Lewis & Clark Station,Scrubber Pond (West),Pond,MT,47.6794,-104.1533,0.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0403,Lewis & Clark Station,Temporary Storage Pad,Landfill,MT,47.6794,-104.1533,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.7,0.0,0.0
+ccr_0404,Limestone Electric Generating Station,Landfill Unit (Unit 004),Landfill,TX,31.4108,-96.2617,30530000.0,Open,In Place,40.0,Earthjustice 2022,2063,0.7,23.306414,16.31449
+ccr_0405,Limestone Electric Generating Station,Secondary E Pond Unit (Unit 003),Pond,TX,31.4108,-96.2617,0.0,Closed,Removal,40.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0406,Lockwood Ash Disposal Site,Landfill,Landfill,NY,42.62,-77.015574,2027877.0,Open,In Place,,Earthjustice 2022,2040,0.7,4.192481,2.934736
+ccr_0407,Lon D. Wright Power Plant,CCR Monofill,Landfill,NE,41.4275,-96.4619,7812.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.009397,0.006578
+ccr_0408,Louisa Generating Station,Impoundment,Pond,IA,41.3153,-91.0936,872278.0,Closed,In Place,1.0,Earthjustice 2022,2024,0.5,0.67928,0.33964
+ccr_0409,Louisa Generating Station,Monofill,Landfill,IA,41.3153,-91.0936,1593900.0,Closed,In Place,1.0,Earthjustice 2022,2024,0.7,1.241237,0.868866
+ccr_0410,Louisa Generating Station,East Monofill,Landfill,IA,41.3153,-91.0936,107222.0,Open,In Place,1.0,Earthjustice 2022,2024,0.7,0.083498,0.058449
+ccr_0411,Marion Power Plant,Emery Holding Pond,Pond,IL,37.6206,-88.955,701799.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.260034,0.130017
+ccr_0412,Marshall Steam Station,Industrial Landfill No. 1,Landfill,NC,35.5975,-80.9658,2445362.0,Open,In Place,14.0,Earthjustice 2022,2037,0.7,0.937364,0.656155
+ccr_0413,Marshall Steam Station,Active Ash Basin,Pond,NC,35.5975,-80.9658,14440925.0,Notice of Intent to Close,Removal,14.0,Earthjustice 2022,2050,0.5,5.535543,2.767771
+ccr_0414,Martin Lake Steam Electric Station,A1 Area Landfill,Landfill,TX,32.2597,-94.5703,51560000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,39.360586,27.55241
+ccr_0415,Martin Lake Steam Electric Station,East Ash Pond,Pond,TX,32.2597,-94.5703,1000.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.000763,0.000382
+ccr_0416,Martin Lake Steam Electric Station,New Scrubber Pond,Pond,TX,32.2597,-94.5703,601872.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.459465,0.229733
+ccr_0417,Martin Lake Steam Electric Station,Permanent Disposal Pond 5,Pond,TX,32.2597,-94.5703,395871.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.302205,0.151103
+ccr_0418,Martin Lake Steam Electric Station,West Ash Pond,Pond,TX,32.2597,-94.5703,511823.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.390723,0.195361
+ccr_0419,Mayo Steam Electric Plant,Ash Basin,Pond,NC,36.5278,-78.8917,5650958.0,"Open, No Notice of Intent to Close Posted",Removal,8.0,Earthjustice 2022,2050,0.5,2.166144,1.083072
+ccr_0420,Mayo Steam Electric Plant,CCP Monofill,Landfill,NC,36.5278,-78.8917,822704.0,Open,In Place,8.0,Earthjustice 2022,2031,0.7,0.315362,0.220753
+ccr_0421,Mayo Steam Electric Plant,FGD Forward Flush Pond,Pond,NC,36.5278,-78.8917,0.0,Closed,Removal,8.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0422,Mayo Steam Electric Plant,FGD Settling Pond,Pond,NC,36.5278,-78.8917,0.0,Closed,Removal,8.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0423,Meramec Energy Center,CCR Unit MCPA,Pond,MO,38.4017,-90.3358,320419.0,"Open, Part A",In Place,1.0,Earthjustice 2022,2028,0.5,0.104072,0.052036
+ccr_0424,Meramec Energy Center,CCR Unit MCPB,Pond,MO,38.4017,-90.3358,0.0,"Open, Part A",In Place,1.0,Earthjustice 2022,2028,0.5,0.0,0.0
+ccr_0425,Meramec Energy Center,CCR Unit MCPC,Pond,MO,38.4017,-90.3358,0.0,"Open, Part A",In Place,1.0,Earthjustice 2022,2028,0.5,0.0,0.0
+ccr_0426,Meramec Energy Center,CCR Unit MCPD,Pond,MO,38.4017,-90.3358,460303.0,"Open, No Notice of Intent to Close Posted",In Place,1.0,Earthjustice 2022,2028,0.5,0.149507,0.074753
+ccr_0427,Meramec Energy Center,CCR Unit MCPE,Pond,MO,38.4017,-90.3358,500000.0,Closed,In Place,1.0,Earthjustice 2022,2024,0.5,0.1624,0.0812
+ccr_0428,Mercer Generating Station,North Fly Ash Pond,Pond,NJ,40.179421,-74.731906,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.51104,0.25552
+ccr_0429,Mercer Generating Station,South Fly Ash Pond,Pond,NJ,40.179421,-74.731906,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.51104,0.25552
+ccr_0430,Merom Generating Station,Area 3 Landfill,Landfill,IN,39.0694,-87.5108,3791504.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,3.648684,2.554079
+ccr_0431,Merrimack Station,Landfill,Landfill,NH,43.1411,-71.4692,208500.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.149914,0.80494
+ccr_0432,Miami Fort Power Station,Lawrenceburg Road Landfill,Landfill,OH,39.1131,-84.8031,1002804.0,Open,In Place,6.0,Earthjustice 2022,2029,0.7,0.58136,0.406952
+ccr_0433,Miami Fort Power Station,Miami Fort Basin A,Pond,OH,39.1131,-84.8031,1806931.0,"Open, Part A",In Place,6.0,Earthjustice 2022,2028,0.5,1.04754,0.52377
+ccr_0434,Miami Fort Power Station,Miami Fort Basin B,Pond,OH,39.1131,-84.8031,1291000.0,"Open, Part A",In Place,6.0,Earthjustice 2022,2028,0.5,0.748437,0.374219
+ccr_0435,Mill Creek Generating Station,Dead Storage Pond,Pond,KY,38.0531,-85.91,0.0,Closed,Removal,7.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0436,Mill Creek Generating Station,Landfill,Landfill,KY,38.0531,-85.91,13741000.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,5.051072,3.535751
+ccr_0437,Mill Creek Generating Station,Ash Treatment Basin,Pond,KY,38.0531,-85.91,6786000.0,Closed,In Place,7.0,Earthjustice 2022,2024,0.5,2.494475,1.247237
+ccr_0438,Mill Creek Generating Station,Clearwell Pond,Pond,KY,38.0531,-85.91,0.0,Closed,Removal,7.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0439,Mill Creek Generating Station,Construction Runoff Pond,Pond,KY,38.0531,-85.91,0.0,Closed,Removal,7.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0440,Mill Creek Generating Station,Emergency Pond,Pond,KY,38.0531,-85.91,0.0,Closed,Removal,7.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0441,Milton L Kapp,Main Ash Pond,Pond,IA,41.8117,-90.23,470000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.366009,0.183004
+ccr_0442,Milton R. Young Station,CCR Unit,Pond,ND,47.0664,-101.2139,6430000.0,Open,In Place,5.0,Earthjustice 2022,2032,0.5,3.654621,1.82731
+ccr_0443,Missouri City Generating Station,Inactive CCR Surface Impoundment,Pond,MO,39.32,-94.42,480151.5,Closed,In Place,,Earthjustice 2022,2024,0.5,0.155953,0.077977
+ccr_0444,Mitchell Plant,Bottom Ash Pond,Pond,WV,39.8297,-80.8153,185800.0,"Open, Part A",Removal,5.0,Earthjustice 2022,2050,0.5,0.088588,0.044294
+ccr_0445,Mitchell Plant,Landfill,Landfill,WV,39.8297,-80.8153,1871822.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.892475,0.624733
+ccr_0446,Monroe Power Plant,CCR Landfill,Landfill,MI,41.8917,-83.3461,170000.0,Open,In Place,19.0,Earthjustice 2022,2042,0.7,0.078196,0.054738
+ccr_0447,Monroe Power Plant,Fly Ash Basin,Pond,MI,41.8917,-83.3461,25990000.0,"Open, Part B",In Place,19.0,Earthjustice 2022,2028,0.5,11.954862,5.977431
+ccr_0448,Monroe Power Plant,Bottom Ash Pond,Pond,MI,41.8917,-83.3461,3400000.0,Notice of Intent to Close,Removal,19.0,Earthjustice 2022,2050,0.5,1.56393,0.781965
+ccr_0449,Monticello Steam Electric Station,Northeast Ash Water Retention Pond,Pond,TX,33.0917,-95.0417,137000.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,0.104585,0.052292
+ccr_0450,Monticello Steam Electric Station,Southwest Ash Settling Pond,Pond,TX,33.0917,-95.0417,25000.0,"Open, No Notice of Intent to Close Posted",Removal,0.0,Earthjustice 2022,2050,0.5,0.019085,0.009542
+ccr_0451,Monticello Steam Electric Station,West Ash Settling Pond,Pond,TX,33.0917,-95.0417,147000.0,"Open, No Notice of Intent to Close Posted",In Place,0.0,Earthjustice 2022,2027,0.5,0.112219,0.056109
+ccr_0452,Montour Steam Electric Station,Ash Basin No. 1,Pond,PA,41.0711,-76.6742,9808173.0,"Open, Part A",In Place,4.0,Earthjustice 2022,2028,0.5,2.70117,1.350585
+ccr_0453,Montour Steam Electric Station,Disposal Area 3,Landfill,PA,41.0711,-76.6742,815938.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,0.224709,0.157296
+ccr_0454,Montrose Generating Station,North Ash Impoundment,Pond,MO,38.3108,-93.9331,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0455,Montrose Generating Station,South Ash Impoundment,Pond,MO,38.3108,-93.9331,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0456,Mount Storm Power Station,Low Volume Waste Sedimentation Ponds,Pond,WV,39.2014,-79.2667,0.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0457,Mount Storm Power Station,Phase A Landfill,Landfill,WV,39.2014,-79.2667,535500.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.255324,0.178727
+ccr_0458,Mount Storm Power Station,Phase B Landfill,Landfill,WV,39.2014,-79.2667,19823000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,9.451504,6.616053
+ccr_0459,Mountaineer Plant,Bottom Ash Pond CCR Management Unit,Pond,WV,38.9794,-81.9344,308146.0,"Open, Part A",Removal,5.0,Earthjustice 2022,2050,0.5,0.146922,0.073461
+ccr_0460,Mountaineer Plant,Landfill CCR Management Unit,Landfill,WV,38.9794,-81.9344,24880000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,11.862656,8.303859
+ccr_0461,Muscatine Power & Water CCR Landfill,CCR Landfill,Landfill,IA,41.3925,-91.0544,796000.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,0.619879,0.433915
+ccr_0462,Muskogee Generating Station,Emergency Ash Basin,Pond,OK,35.7617,-95.2847,0.0,"Closed, no certification",Removal,2.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0463,Naughton Power Plant,FGD Pond 1,Pond,WY,41.7572,-110.5986,1681091.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.870069,0.435035
+ccr_0464,Naughton Power Plant,FGD Pond 2,Pond,WY,41.7572,-110.5986,1170000.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.605548,0.302774
+ccr_0465,Naughton Power Plant,FGD Pond 4,Pond,WY,41.7572,-110.5986,1948904.0,Open,In Place,4.0,Earthjustice 2022,2031,0.5,1.008679,0.504339
+ccr_0466,Naughton Power Plant,FGD Pond 5 (new),Pond,WY,41.7572,-110.5986,1010687.0,Open,In Place,4.0,Earthjustice 2022,2031,0.5,0.523093,0.261547
+ccr_0467,Naughton Power Plant,North Ash Pond,Pond,WY,41.7572,-110.5986,3020075.0,Notice of Intent to Close,In Place,4.0,Earthjustice 2022,2028,0.5,1.563076,0.781538
+ccr_0468,Naughton Power Plant,South Ash Pond,Pond,WY,41.7572,-110.5986,1431000.0,"Open, Part A",In Place,4.0,Earthjustice 2022,2028,0.5,0.740631,0.370316
+ccr_0469,Navajo Generating Station,Ash Landfill,Landfill,AZ,36.9125,-111.3917,21800000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,7.833142,5.483199
+ccr_0470,Neal North Energy Center,Impoundment 1 N & S,Pond,IA,42.3167,-96.3667,0.0,"Closed, no certification",Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0471,Neal North Energy Center,Impoundment 2,Pond,IA,42.3167,-96.3667,0.0,"Closed, no certification",Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0472,Neal North Energy Center,Impoundment 3A,Pond,IA,42.3167,-96.3667,0.0,"Closed, no certification",Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0473,Neal North Energy Center,Impoundment 3B,Pond,IA,42.3167,-96.3667,1794500.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,1.397453,0.698726
+ccr_0474,Neal North Energy Center,CCR Monofill,Landfill,IA,42.3167,-96.3667,349260.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.271984,0.190388
+ccr_0475,Neal South Energy Center,CCR Monofill,Landfill,IA,42.3022,-96.3622,856333.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.7,0.666863,0.466804
+ccr_0476,Nearman Creek Power Station,Bottom Ash Pond,Pond,KS,39.1714,-94.6958,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0477,Nebraska City Generating Station,Ash Landfill Unit 1,Landfill,NE,40.6215,-95.7765,3266700.0,Open,In Place,27.0,Earthjustice 2022,2050,0.7,3.929568,2.750698
+ccr_0478,Nebraska City Generating Station,Ash Landfill Unit 2,Landfill,NE,40.6215,-95.7765,1537000.0,Open,In Place,27.0,Earthjustice 2022,2050,0.7,1.848883,1.294218
+ccr_0479,Nelson Dewey Station,Slag Pond,Pond,WI,42.7247,-91.0058,75000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.09098,0.04549
+ccr_0480,Nelson Dewey Station,WPDES Pond,Pond,WI,42.7247,-91.0058,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0481,New Castle Generating Station,Ash Landfill,Landfill,PA,40.9378,-80.3681,1378851.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.379735,0.265815
+ccr_0482,New Castle Generating Station,North Ash Pond,Pond,PA,40.9378,-80.3681,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0483,New Madrid Power Plant,Pond 003,Pond,MO,36.5147,-89.5617,2784609.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.904442,0.452221
+ccr_0484,New Madrid Power Plant,Utility Waste Landfill,Landfill,MO,36.5147,-89.5617,1415000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.459592,0.321715
+ccr_0485,New Madrid Power Plant,Lined Ash Pond,Pond,MO,36.5147,-89.5617,2700000.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,0.876961,0.43848
+ccr_0486,New Madrid Power Plant,Pond 004,Pond,MO,36.5147,-89.5617,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0487,Newton Power Station,Newton Landfill 2,Landfill,IL,38.9361,-88.2778,643183.0,Open,In Place,6.0,Earthjustice 2022,2029,0.7,0.238315,0.16682
+ccr_0488,Newton Power Station,Newton Primary Ash Pond,Pond,IL,38.9361,-88.2778,22586633.0,"Open, Part A",In Place,6.0,Earthjustice 2022,2028,0.5,8.368894,4.184447
+ccr_0489,North Omaha Station,Ash Landfill,Landfill,NE,41.3287,-95.9505,883300.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,1.062536,0.743775
+ccr_0490,North Valmy Generating Station,CCR Landfill,Landfill,NV,40.8831,-117.1542,5353800.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,3.689964,2.582975
+ccr_0491,Northeast Power Station,NE Plant Pond,Pond,MN,43.669181,-92.969763,604249.0,Closed,In Place,,Earthjustice 2022,2024,0.5,0.330148,0.165074
+ccr_0492,Northeastern 3&4 Power Station,Bottom Ash Pond,Pond,OK,36.4317,-95.7008,529173.0,"Open, No Notice of Intent to Close Posted",In Place,5.0,Earthjustice 2022,2032,0.5,0.593208,0.296604
+ccr_0493,Northeastern 3&4 Power Station,Landfill,Landfill,OK,36.4317,-95.7008,1674012.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.876583,1.313608
+ccr_0494,Nucla Generating Station,Nucla Station Ash Disposal Facility,Landfill,CO,38.2387,-108.5083,4748000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,4.302444,3.01171
+ccr_0495,Oak Creek Power Plant,Caledonia Ash Landfill,Landfill,WI,42.838243,-87.841374,1660000.0,Open,In Place,3.0,Earthjustice 2022,2026,0.7,2.013684,1.409579
+ccr_0496,Oak Grove Steam Electric Station,Ash Landfill 1,Landfill,TX,31.1803,-96.4866,15930000.0,Open,In Place,29.0,Earthjustice 2022,2052,0.7,12.160864,8.512605
+ccr_0497,Oak Grove Steam Electric Station,FGD-A Pond,Pond,TX,31.1803,-96.4866,193600.0,"Open, No Notice of Intent to Close Posted",In Place,29.0,Earthjustice 2022,2056,0.5,0.147793,0.073897
+ccr_0498,Oak Grove Steam Electric Station,FGD-B Pond,Pond,TX,31.1803,-96.4866,114657.0,Open,In Place,29.0,Earthjustice 2022,2056,0.5,0.087528,0.043764
+ccr_0499,Oak Grove Steam Electric Station,FGD-C Pond,Pond,TX,31.1803,-96.4866,626774.0,Open,In Place,29.0,Earthjustice 2022,2056,0.5,0.478475,0.239238
+ccr_0500,Oklaunion Power Station,Pond 21,Pond,TX,34.0833,-99.1769,177467.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.135477,0.067739
+ccr_0501,Oklaunion Power Station,Pond 22,Pond,TX,34.0833,-99.1769,177466.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.135476,0.067738
+ccr_0502,Oklaunion Power Station,Pond 23,Pond,TX,34.0833,-99.1769,395266.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.301744,0.150872
+ccr_0503,Oklaunion Power Station,Pond 6,Pond,TX,34.0833,-99.1769,1508667.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,1.151707,0.575854
+ccr_0504,Oklaunion Power Station,Wastewater & Sludge Pond,Pond,TX,34.0833,-99.1769,645332.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.492642,0.246321
+ccr_0505,Ottumwa Generating Station,Ottumwa-Midland Landfill,Landfill,IA,41.0961,-92.5556,1132669.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.882057,0.61744
+ccr_0506,Ottumwa Generating Station,"Ottumwa-Midland Landfill Expansion, Phase 1",Landfill,IA,41.0961,-92.5556,24696.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.019232,0.013462
+ccr_0507,Ottumwa Generating Station,OGS Ash Pond,Pond,IA,41.0961,-92.5556,580400.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.451982,0.225991
+ccr_0508,Ottumwa Generating Station,Zero Liquid Discharge Pond,Pond,IA,41.0961,-92.5556,0.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0509,OUC Stanton Energy Center,Active Landfill,Landfill,FL,28.4836,-81.1686,1770000.0,Open,In Place,6.0,Earthjustice 2022,2029,0.7,3.407323,2.385126
+ccr_0510,Paradise Fossil Plant,Gypsum Disposal Area,Pond,KY,37.2608,-86.9783,13511045.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,4.966543,2.483272
+ccr_0511,Paradise Fossil Plant,Gypsum Disposal Area Stilling Pond 1,Pond,KY,37.2608,-86.9783,450200.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.16549,0.082745
+ccr_0512,Paradise Fossil Plant,Gypsum Disposal Area Stilling Pond 2,Pond,KY,37.2608,-86.9783,43200.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.01588,0.00794
+ccr_0513,Paradise Fossil Plant,New CCR Landfill,Landfill,KY,37.2608,-86.9783,1165361.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.428377,0.299864
+ccr_0514,Paradise Fossil Plant,Peabody Ash Pond,Pond,KY,37.2608,-86.9783,1700000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.624905,0.312453
+ccr_0515,Paradise Fossil Plant,Slag Ponds Area,Pond,KY,37.2608,-86.9783,460000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.169092,0.084546
+ccr_0516,Paradise Fossil Plant,Slag Stilling Pond 2C,Pond,KY,37.2608,-86.9783,100.0,"Closed, no certification",In Place,0.0,Earthjustice 2022,2024,0.5,3.7e-05,1.8e-05
+ccr_0517,Pawnee Station,Ash Water Recovery Pond,Pond,CO,40.2217,-103.6803,0.0,"Closed, no certification",Removal,7.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0518,Pawnee Station,Bottom Ash Storage Pond,Pond,CO,40.2217,-103.6803,0.0,"Closed, no certification",Removal,7.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0519,Pawnee Station,North Landfill,Landfill,CO,40.2217,-103.6803,269100.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,0.243847,0.170693
+ccr_0520,Petersburg Generating Station,RWS Type III Landfill,Landfill,IN,38.5267,-87.2525,7043808.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,6.778478,4.744935
+ccr_0521,Petersburg Generating Station,Pond A,Pond,IN,38.5267,-87.2525,1560061.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,1.501296,0.750648
+ccr_0522,Petersburg Generating Station,Pond A',Pond,IN,38.5267,-87.2525,150037.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,0.144385,0.072193
+ccr_0523,Petersburg Generating Station,Pond C,Pond,IN,38.5267,-87.2525,1129310.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,1.086771,0.543385
+ccr_0524,Plant Bowen,Ash Pond 1,Pond,GA,34.1256,-84.9192,20415000.0,Notice of Intent to Close,Removal,14.0,Earthjustice 2022,2050,0.5,9.976828,4.988414
+ccr_0525,Plant Bowen,Landfill,Landfill,GA,34.1256,-84.9192,1493832.0,Open,In Place,14.0,Earthjustice 2022,2037,0.7,0.730037,0.511026
+ccr_0526,Plant Crisp,Ash Pond,Pond,GA,31.5833,-83.8339,51000.0,"Open, No Notice of Intent to Close Posted",Removal,,Earthjustice 2022,2050,0.5,0.024924,0.012462
+ccr_0527,Plant Crist,Ash Landfill No. 1,Landfill,FL,30.5661,-87.2289,3620000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,6.968649,4.878055
+ccr_0528,Plant Crist,Ash Landfill No. 2,Landfill,FL,30.5661,-87.2289,246100.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.473753,0.331627
+ccr_0529,Plant Crist,Gypsum Storage Area,Pond,FL,30.5661,-87.2289,213000.0,Open,Removal,0.0,Earthjustice 2022,2050,0.5,0.410034,0.205017
+ccr_0530,Plant Gadsden,Inactive CCR Surface Impoundment,Pond,AL,34.0136,-85.9703,1185000.0,"Closed, no certification",In Place,0.0,Earthjustice 2022,2024,0.5,0.51457,0.257285
+ccr_0531,Plant Greene County,Ash Pond,Pond,AL,32.6017,-87.7811,10310000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,4.476975,2.238487
+ccr_0532,Plant Hammond,Huffaker Road Landfill,Landfill,GA,34.2533,-85.3456,1268964.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.620144,0.434101
+ccr_0533,Plant Hammond,Ash Pond 1,Pond,GA,34.2533,-85.3456,630000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.307882,0.153941
+ccr_0534,Plant Hammond,Ash Pond 2,Pond,GA,34.2533,-85.3456,696500.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.34038,0.17019
+ccr_0535,Plant Hammond,Ash Pond 3,Pond,GA,34.2533,-85.3456,1230000.0,"Closed, no certification",In Place,0.0,Earthjustice 2022,2024,0.5,0.601102,0.300551
+ccr_0536,Plant Jack McDonough,Ash Pond 2,Pond,GA,33.8244,-84.475,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0537,Plant Jack McDonough,Ash Pond 1,Pond,GA,33.8244,-84.475,1400000.0,"Closed, no certification",In Place,0.0,Earthjustice 2022,2024,0.5,0.684181,0.342091
+ccr_0538,Plant Jack McDonough,Ash Pond 3,Pond,GA,33.8244,-84.475,1880000.0,"Closed, no certification",In Place,0.0,Earthjustice 2022,2024,0.5,0.918758,0.459379
+ccr_0539,Plant Jack McDonough,Ash Pond 4,Pond,GA,33.8244,-84.475,3028700.0,"Closed, no certification",In Place,0.0,Earthjustice 2022,2024,0.5,1.480128,0.740064
+ccr_0540,Plant McIntosh,Landfill No. 4,Landfill,GA,32.3558,-81.1683,558973.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.273171,0.191219
+ccr_0541,Plant McIntosh,Ash Pond 1,Pond,GA,32.3558,-81.1683,0.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0542,Plant McManus,"AP-1, inactive",Pond,GA,31.215417,-81.546412,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0543,Plant Scherer,Ash Pond 1,Pond,GA,33.0583,-83.8072,26784000.0,Notice of Intent to Close,In Place,7.0,Earthjustice 2022,2028,0.5,13.089364,6.544682
+ccr_0544,Plant Scherer,Landfill,Landfill,GA,33.0583,-83.8072,361069.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,0.176455,0.123518
+ccr_0545,Plant Smith,CCR Ash Pond,Pond,FL,30.2689,-85.7003,818400.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,1.575454,0.787727
+ccr_0546,Plant Victor Daniel,Gypsum Storage Area,Landfill,MS,30.5335,-88.5574,105000.0,Open,In Place,6.0,Earthjustice 2022,2029,0.7,0.073214,0.05125
+ccr_0547,Plant Victor Daniel,North Ash Management Unit,Landfill,MS,30.5335,-88.5574,630000.0,Open,In Place,6.0,Earthjustice 2022,2029,0.7,0.439286,0.3075
+ccr_0548,Plant Victor Daniel,Ash Pond B,Pond,MS,30.5335,-88.5574,0.0,Notice of Intent to Close,Removal,6.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0549,Plant Wansley,Coal Combustion By-Product Disposal Facility,Landfill,GA,33.4112,-85.0341,523384.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,0.255778,0.179045
+ccr_0550,Plant Watson,Ash Pond 1,Pond,MS,30.4408,-89.0265,4500000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,3.137756,1.568878
+ccr_0551,Plant Yates,Ash Pond 1,Pond,GA,33.4622,-84.8986,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0552,Plant Yates,Ash Pond A,Pond,GA,33.4622,-84.8986,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0553,Plant Yates,Ash Pond 2,Pond,GA,33.4622,-84.8986,49756.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.024316,0.012158
+ccr_0554,Plant Yates,Ash Pond 3,Pond,GA,33.4622,-84.8986,2224870.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,1.087296,0.543648
+ccr_0555,Plant Yates,Ash Pond B,Pond,GA,33.4622,-84.8986,0.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0556,Plant Yates,Ash Pond B',Pond,GA,33.4622,-84.8986,473627.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.231462,0.115731
+ccr_0557,Platte Generating Station,Combustion Ash Landfill,Landfill,NE,40.855,-98.3494,44000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.052928,0.03705
+ccr_0558,Pleasant Prairie Power Plant,Pleasant Prairie Power Plant Ash Landfill,Landfill,WI,42.5381,-87.9033,110210.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.133692,0.093584
+ccr_0559,Pleasants Power Station,McElroy's Run Disposal Impoundment,Pond,WV,39.3668,-81.2944,10310001.0,"Open, Part A",In Place,2.0,Earthjustice 2022,2028,0.5,4.915755,2.457878
+ccr_0560,Pleasants Power Station,McElroy's Run Dry Disposal Landfill Area,Landfill,WV,39.3668,-81.2944,10944750.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,5.2184,3.65288
+ccr_0561,Plum Point Energy Station,Landfill,Landfill,AR,35.658501,-89.943628,1425100.0,Open,In Place,40.0,Earthjustice 2022,2063,0.7,1.507859,1.055501
+ccr_0562,Possum Point Power Station,Pond A,Pond,VA,38.538853,-77.279449,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0563,Possum Point Power Station,Pond B,Pond,VA,38.538853,-77.279449,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0564,Possum Point Power Station,Pond C,Pond,VA,38.538853,-77.279449,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0565,Possum Point Power Station,Pond E,Pond,VA,38.538853,-77.279449,0.0,Closed,Removal,,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0566,Possum Point Power Station,Pond D,Pond,VA,38.538853,-77.279449,5885367.0,Notice of Intent to Close,Removal,,Earthjustice 2022,2050,0.5,3.275684,1.637842
+ccr_0567,Powerton Generating Station,Former Ash Basin,Pond,IL,40.5408,-89.6786,37107.0,Notice of Intent to Close,In Place,9.0,Earthjustice 2022,2028,0.5,0.013749,0.006875
+ccr_0568,Powerton Generating Station,Ash By-pass Basin,Pond,IL,40.5408,-89.6786,222156.0,"Open, Part A",Removal,9.0,Earthjustice 2022,2050,0.5,0.082314,0.041157
+ccr_0569,Powerton Generating Station,Ash Surge Basin,Pond,IL,40.5408,-89.6786,37107.0,"Open, Part A",Removal,9.0,Earthjustice 2022,2050,0.5,0.013749,0.006875
+ccr_0570,Prairie Creek Generating Station,Beneficial Use Storage Area,Landfill,IA,41.9378,-91.6383,0.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.7,0.0,0.0
+ccr_0571,Prairie Creek Generating Station,PCS Beneficial Use Storage Area,Landfill,IA,41.9378,-91.6383,0.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.7,0.0,0.0
+ccr_0572,"Prairie State Generating Company, LLC",Near Field Landfill,Landfill,IL,38.279167,-89.666944,23222366.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,8.604448,6.023114
+ccr_0573,Presque Isle Power Plant,Ash Landfill No. 3,Landfill,MI,46.578412,-87.395906,642460.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,0.295518,0.206863
+ccr_0574,"R.D. Morrow, Sr. Generating Station",CCR Landfill,Landfill,MS,31.2194,-89.3933,2302600.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,1.605555,1.123888
+ccr_0575,"R.D. Morrow, Sr. Generating Station",Emergency Scrubber Surge Pond,Pond,MS,31.2194,-89.3933,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0576,"R.D. Morrow, Sr. Generating Station",Scrubber Supply Pond,Pond,MS,31.2194,-89.3933,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0577,R.M. Heskett Station,CCR Landfill,Landfill,ND,46.8669,-100.8839,1971000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,1.120258,0.78418
+ccr_0578,R.M. Schahfer Generating Station,Restricted Waste Type I Landfill,Landfill,IN,41.2175,-87.0239,1091634.0,Closed,In Place,2.0,Earthjustice 2022,2024,0.7,1.050514,0.73536
+ccr_0579,R.M. Schahfer Generating Station,Waste Disposal Area,Pond,IN,41.2175,-87.0239,1733362.0,"Open, Part A",In Place,2.0,Earthjustice 2022,2028,0.5,1.668069,0.834034
+ccr_0580,R.M. Schahfer Generating Station,Drying Area,Pond,IN,41.2175,-87.0239,28000.0,Notice of Intent to Close,Removal,2.0,Earthjustice 2022,2050,0.5,0.026945,0.013473
+ccr_0581,R.M. Schahfer Generating Station,Material Storage Runoff Basin,Pond,IN,41.2175,-87.0239,107000.0,Notice of Intent to Close,Removal,2.0,Earthjustice 2022,2050,0.5,0.102969,0.051485
+ccr_0582,R.M. Schahfer Generating Station,Metal Cleaning Waste Basin,Pond,IN,41.2175,-87.0239,57000.0,Notice of Intent to Close,Removal,2.0,Earthjustice 2022,2050,0.5,0.054853,0.027426
+ccr_0583,Rawhide Energy Station,Bottom Ash Transfer Impoundment 2,Pond,CO,40.8611,-105.0206,117000.0,Notice of Intent to Close,Removal,9.0,Earthjustice 2022,2050,0.5,0.106021,0.05301
+ccr_0584,Rawhide Energy Station,Ash Monofill,Landfill,CO,40.8611,-105.0206,2694263.0,Open,In Place,9.0,Earthjustice 2022,2032,0.7,2.441431,1.709002
+ccr_0585,Rawhide Energy Station,Bottom Ash Transfer Impoundment 1,Pond,CO,40.8611,-105.0206,117000.0,Notice of Intent to Close,Removal,9.0,Earthjustice 2022,2050,0.5,0.106021,0.05301
+ccr_0586,Reid Gardner Generating Station,SI B-2,Pond,NV,36.6531,-114.6364,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0587,Reid Gardner Generating Station,SI B-3,Pond,NV,36.6531,-114.6364,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0588,Reid Gardner Generating Station,SI E-1,Pond,NV,36.6531,-114.6364,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0589,Reid Gardner Generating Station,SI M-5,Pond,NV,36.6531,-114.6364,49709.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.034261,0.01713
+ccr_0590,Reid Gardner Generating Station,SI M-7,Pond,NV,36.6531,-114.6364,46887.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.032316,0.016158
+ccr_0591,Reid Gardner Generating Station,Mesa Landfill,Landfill,NV,36.6531,-114.6364,6863100.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,4.730209,3.311147
+ccr_0592,Reid Gardner Generating Station,SI B-1,Pond,NV,36.6531,-114.6364,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0593,"Richmond Mill, Inc.",Fly Ash Site II,Landfill,OH,40.492927,-80.65946,3091600.0,Open,In Place,,Earthjustice 2022,2040,0.7,1.792307,1.254615
+ccr_0594,River Rouge Power Plant,Bottom Ash Basin,Pond,MI,42.2733,-83.1131,13900.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.006394,0.003197
+ccr_0595,Rockport Plant,Bottom Ash Pond,Pond,IN,37.9256,-87.0372,712240.0,"Open, Part A",In Place,7.0,Earthjustice 2022,2028,0.5,0.685411,0.342705
+ccr_0596,Rockport Plant,CCR Landfill,Landfill,IN,37.9256,-87.0372,7569548.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,7.284414,5.09909
+ccr_0597,Roxboro Steam Electric Plant,East FGD Settling Pond,Pond,NC,36.4833,-79.0731,500.0,Notice of Intent to Close,Removal,8.0,Earthjustice 2022,2050,0.5,0.000192,9.6e-05
+ccr_0598,Roxboro Steam Electric Plant,FGD Forward Flush Pond,Pond,NC,36.4833,-79.0731,0.0,Notice of Intent to Close,Removal,8.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0599,Roxboro Steam Electric Plant,Industrial Landfill,Landfill,NC,36.4833,-79.0731,14023831.0,Open,In Place,8.0,Earthjustice 2022,2031,0.7,5.375661,3.762962
+ccr_0600,Roxboro Steam Electric Plant,West FGD Settling Pond,Pond,NC,36.4833,-79.0731,54462.0,Notice of Intent to Close,Removal,8.0,Earthjustice 2022,2050,0.5,0.020877,0.010438
+ccr_0601,Roxboro Steam Electric Plant,East Ash Pond,Pond,NC,36.4833,-79.0731,12974000.0,Notice of Intent to Close,Removal,8.0,Earthjustice 2022,2050,0.5,4.973236,2.486618
+ccr_0602,Roxboro Steam Electric Plant,West Ash Basin,Pond,NC,36.4833,-79.0731,13155949.0,Notice of Intent to Close,Removal,8.0,Earthjustice 2022,2050,0.5,5.042981,2.521491
+ccr_0603,Roy S. Nelson Plant,Coal Ash Landfill,Landfill,LA,30.2844,-93.2911,363000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.244068,0.170847
+ccr_0604,Rush Island Energy Center,RCPA Surface Impoundment,Pond,MO,38.1306,-90.2625,12964032.0,Notice of Intent to Close,In Place,3.0,Earthjustice 2022,2028,0.5,4.210721,2.105361
+ccr_0605,San Miguel Plant,Ash Water Transport Ponds (N. Ash Pond A & S. Ash Pond B),Pond,TX,28.7094,-98.4722,214100.0,"Open, No Notice of Intent to Close Posted",In Place,5.0,Earthjustice 2022,2032,0.5,0.163443,0.081721
+ccr_0606,San Miguel Plant,Equalization Pond,Pond,TX,28.7094,-98.4722,633500.0,"Open, No Notice of Intent to Close Posted",In Place,5.0,Earthjustice 2022,2032,0.5,0.48361,0.241805
+ccr_0607,San Miguel Plant,Ash Pile,Landfill,TX,28.7094,-98.4722,2100.0,Open,Removal,5.0,Earthjustice 2022,2050,0.7,0.001603,0.001122
+ccr_0608,Sandow Steam Electric Station,AX Landfill,Landfill,TX,30.5642,-97.0639,4900000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,3.74063,2.618441
+ccr_0609,Sandy Creek Energy Station,CCR Landfill (Cells 1 & 2),Landfill,TX,31.476342,-96.952306,1256375.0,Open,In Place,31.0,Earthjustice 2022,2054,0.7,0.959109,0.671376
+ccr_0610,Sebree Generating Station,Green CCR Landfill,Landfill,KY,37.6467,-87.5006,22400000.0,Open,In Place,1.0,Earthjustice 2022,2024,0.7,8.234046,5.763832
+ccr_0611,Sebree Generating Station,Green Station Surface Impoundment,Pond,KY,37.6467,-87.5006,990722.0,Notice of Intent to Close,In Place,1.0,Earthjustice 2022,2028,0.5,0.364181,0.18209
+ccr_0612,Sebree Generating Station,Reid/HMPL Station CCR Surface Impoundment,Pond,KY,37.6467,-87.5006,787668.0,Notice of Intent to Close,In Place,1.0,Earthjustice 2022,2028,0.5,0.28954,0.14477
+ccr_0613,Seminole Generating Station,Increment One Landfill,Landfill,FL,29.7333,-81.6339,1183700.0,Open,In Place,3.0,Earthjustice 2022,2026,0.7,2.278671,1.59507
+ccr_0614,Shawnee Fossil Plant,CCR Landfill,Landfill,KY,37.1517,-88.775,5000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.001838,0.001287
+ccr_0615,Shawnee Fossil Plant,Consolidated Waste Dry Stack,Landfill,KY,37.1517,-88.775,23437080.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.7,8.615267,6.030687
+ccr_0616,Shawnee Fossil Plant,SHF Ash Pond 2 (Main Ash Pond/Stilling Pond),Pond,KY,37.1517,-88.775,23011000.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,8.458644,4.229322
+ccr_0617,Sheldon Station,Ash Landfill No. 4,Landfill,NE,40.5589,-96.7842,271000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,0.32599,0.228193
+ccr_0618,Sherburne County Generating Plant,Bottom Ash Pond,Pond,MN,45.382,-93.894,600891.0,Notice of Intent to Close,In Place,9.0,Earthjustice 2022,2028,0.5,0.328313,0.164157
+ccr_0619,Sherburne County Generating Plant,Scrubber Solids Pond No. 3,Pond,MN,45.382,-93.894,6800000.0,Open,In Place,9.0,Earthjustice 2022,2036,0.5,3.715367,1.857683
+ccr_0620,Sherburne County Generating Plant,Unit 3 Landfill,Landfill,MN,45.382,-93.894,7700000.0,Open,In Place,9.0,Earthjustice 2022,2032,0.7,4.207106,2.944975
+ccr_0621,Shiras Steam Plant,Holding Pond,Pond,MI,46.5314,-87.3917,5276.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.002427,0.001213
+ccr_0622,Sibley Generating Station,Landfill,Landfill,MO,39.1778,-94.1861,1900000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.617121,0.431984
+ccr_0623,Sibley Generating Station,Slag Settling Impoundment,Pond,MO,39.1778,-94.1861,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0624,Sibley Generating Station,Fly Ash Impoundment,Pond,MO,39.1778,-94.1861,0.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0625,Sikeston Power Station,Fly Ash Pond,Pond,MO,36.8786,-89.6169,814000.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,0.264387,0.132194
+ccr_0626,Sikeston Power Station,Scrubber Sludge/Bottom Ash Pond,Pond,MO,36.8786,-89.6169,1239000.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.402428,0.201214
+ccr_0627,Sioux Energy Center,SCL1 (Landfill Cell 4A),Landfill,MO,38.9158,-90.2917,212582.0,Open,In Place,9.0,Earthjustice 2022,2032,0.7,0.069047,0.048333
+ccr_0628,Sioux Energy Center,SCPA (Bottom Ash Pond),Pond,MO,38.9158,-90.2917,1677604.0,"Open, No Notice of Intent to Close Posted",In Place,9.0,Earthjustice 2022,2036,0.5,0.544886,0.272443
+ccr_0629,Sioux Energy Center,SCPB (Fly Ash Pond),Pond,MO,38.9158,-90.2917,2398001.0,"Open, No Notice of Intent to Close Posted",In Place,9.0,Earthjustice 2022,2036,0.5,0.778871,0.389436
+ccr_0630,Sioux Energy Center,SCPC (Gypsum Pond Cell 1),Pond,MO,38.9158,-90.2917,10310002.0,Open,In Place,9.0,Earthjustice 2022,2036,0.5,3.348691,1.674346
+ccr_0631,Springerville Generating Station,Ash Landfill,Landfill,AZ,34.3186,-109.1636,32550000.0,Open,In Place,27.0,Earthjustice 2022,2050,0.7,11.695815,8.187071
+ccr_0632,St. Clair Power Plant,Bottom Ash Basins,Pond,MI,42.7625,-82.4722,6530.0,"Open, Part A",Removal,0.0,Earthjustice 2022,2050,0.5,0.003004,0.001502
+ccr_0633,St. Clair Power Plant,Scrubber Impoundment,Pond,MI,42.7625,-82.4722,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0634,St. John's River Power Park,Byproduct Storage Area B Phase I,Landfill,FL,30.4311,-81.5508,1800000.0,Closed,In Place,20.0,Earthjustice 2022,2024,0.7,3.465074,2.425552
+ccr_0635,Stanton Station,Bottom Ash CCR Landfill,Landfill,ND,47.2872,-101.3314,160000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,0.090939,0.063657
+ccr_0636,Stanton Station,Bottom Ash CCR Surface Impoundment,Pond,ND,47.2872,-101.3314,88000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.050017,0.025008
+ccr_0637,Sunbury,Ash Basin No. 1,Pond,PA,40.83973,-76.823588,1935997.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.533173,0.266587
+ccr_0638,Sunnyside Cogeneration Associates Facility,SCA #2 CCR Ash Landfill,Landfill,UT,39.5472,-110.3917,1206566.0,Open,In Place,11.0,Earthjustice 2022,2034,0.7,0.6602,0.46214
+ccr_0639,Sutherland Generating Station,Main Pond,Pond,IA,42.0472,-92.8627,34000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.026477,0.013239
+ccr_0640,Sutherland Generating Station,North Primary Pond,Pond,IA,42.0472,-92.8627,34000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.026477,0.013239
+ccr_0641,Sutherland Generating Station,Polishing Pond,Pond,IA,42.0472,-92.8627,34000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.026477,0.013239
+ccr_0642,Sutherland Generating Station,South Primary Pond,Pond,IA,42.0472,-92.8627,34000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.026477,0.013239
+ccr_0643,Syl Laskin Energy Center,Ash Pond Cell E,Pond,MN,47.53015,-92.25007,757000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.413608,0.206804
+ccr_0644,Taconite Harbor,CCR Landfill,Landfill,MN,47.53083,-90.911468,462000.0,Closed,In Place,1.0,Earthjustice 2022,2024,0.7,0.252426,0.176698
+ccr_0645,Tecumseh Energy Center,Ash Landfill 322,Landfill,KS,39.0522,-95.5669,799000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,0.265278,0.185695
+ccr_0646,Tecumseh Energy Center,Bottom Ash Settling Pond,Pond,KS,39.0522,-95.5669,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0647,Thomas Hill Energy Center,Cell 001,Pond,MO,39.5531,-92.6392,24200.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.00786,0.00393
+ccr_0648,Thomas Hill Energy Center,Cell 003,Pond,MO,39.5531,-92.6392,258132.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.083841,0.041921
+ccr_0649,Thomas Hill Energy Center,Cell 004,Pond,MO,39.5531,-92.6392,153266.0,"Open, Part A",In Place,5.0,Earthjustice 2022,2028,0.5,0.049781,0.02489
+ccr_0650,Thomas Hill Energy Center,Cell 2 West,Pond,MO,39.5531,-92.6392,0.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0651,TransAlta Centralia Mine,Limited Purpose Landfill,Landfill,WA,46.7625,-122.8567,836340.0,Open,In Place,4.0,Earthjustice 2022,2027,0.7,4.175387,2.922771
+ccr_0652,Trenton Power Plant,Sibley Quarry Coal Combustion Residual Landfill,Landfill,MI,42.1236,-83.1811,18720000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,8.610812,6.027569
+ccr_0653,Trimble County Generating Station,Gypsum Storage Pond,Pond,KY,38.5847,-85.4117,1714000.0,Notice of Intent to Close,Removal,29.0,Earthjustice 2022,2050,0.5,0.630052,0.315026
+ccr_0654,Trimble County Generating Station,Landfill Phase 1A,Landfill,KY,38.5847,-85.4117,1165361.0,Open,Undetermined,29.0,Earthjustice 2022,2052,0.7,0.428377,0.299864
+ccr_0655,Trimble County Generating Station,Bottom Ash Pond,Pond,KY,38.5847,-85.4117,10287420.0,Notice of Intent to Close,In Place,29.0,Earthjustice 2022,2028,0.5,3.781566,1.890783
+ccr_0656,TS Power Plant,CCR Landfill,Landfill,NV,40.7461,-116.5297,270000.0,Open,In Place,1.0,Earthjustice 2022,2024,0.7,0.18609,0.130263
+ccr_0657,Twin Oaks Power Station,CCR Landfill,Landfill,TX,31.0978,-96.6922,11900000.0,Open,In Place,9.0,Earthjustice 2022,2032,0.7,9.084387,6.359071
+ccr_0658,Valmont Station,CCR Impoundment 3A,Pond,CO,40.0195,-105.202,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0659,Valmont Station,CCR Impoundment 3B,Pond,CO,40.0195,-105.202,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0660,Valmont Station,EPRI Ash Settling Pond,Pond,CO,40.0195,-105.202,0.0,"Closed, no certification",Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0661,Valmont Station,Landfill,Landfill,CO,40.0195,-105.202,1613753.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.7,1.462317,1.023622
+ccr_0662,Virginia City Hybrid Energy Center,Curley Hollow Solid Waste Management Facility,Landfill,VA,36.916389,-82.338055,8144000.0,Open,In Place,30.0,Earthjustice 2022,2053,0.7,4.532796,3.172957
+ccr_0663,W.A. Parish Electric Generating Station,Air Preheater Pond,Pond,TX,29.4828,-95.6311,11500.0,"Open, No Notice of Intent to Close Posted",Removal,5.0,Earthjustice 2022,2050,0.5,0.008779,0.00439
+ccr_0664,W.A. Parish Electric Generating Station,FGD Emergency Pond,Pond,TX,29.4828,-95.6311,5700.0,"Open, No Notice of Intent to Close Posted",Removal,5.0,Earthjustice 2022,2050,0.5,0.004351,0.002176
+ccr_0665,W.A. Parish Electric Generating Station,"Solid Waste Management Unit 001 (Cells 1C, 2A, 2B, 3)",Landfill,TX,29.4828,-95.6311,1821000.0,Open,In Place,5.0,Earthjustice 2022,2028,0.7,1.39014,0.973098
+ccr_0666,W.H. Sammis Power Station,Hollow Rock Facility Landfill,Landfill,OH,40.5308,-80.6311,3608915.0,Open,In Place,2.0,Earthjustice 2022,2025,0.7,2.092212,1.464549
+ccr_0667,W.H. Sammis Power Station,North Pond,Pond,OH,40.5308,-80.6311,29395.0,"Open, Part A",Removal,2.0,Earthjustice 2022,2050,0.5,0.017041,0.008521
+ccr_0668,W.H. Sammis Power Station,South Pond,Pond,OH,40.5308,-80.6311,14520.0,"Open, Part A",Removal,2.0,Earthjustice 2022,2050,0.5,0.008418,0.004209
+ccr_0669,W.H. Weatherspoon Power Plant,1979 Ash Basin,Pond,NC,34.5889,-78.975,1510000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.578818,0.289409
+ccr_0670,W.S. Lee Steam Station,Primary Ash Basin,Pond,SC,34.6022,-82.435,1896842.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.996738,0.498369
+ccr_0671,W.S. Lee Steam Station,Secondary Ash Basin,Pond,SC,34.6022,-82.435,0.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0672,Wabash River Generating Station,Ash Pond A,Pond,IN,39.53,-87.4247,2177997.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,2.095955,1.047978
+ccr_0673,Wabash River Generating Station,Ash Pond B,Pond,IN,39.53,-87.4247,700992.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.674587,0.337293
+ccr_0674,Wabash River Generating Station,Secondary Settling Pond,Pond,IN,39.53,-87.4247,54853.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.052787,0.026393
+ccr_0675,Wabash River Generating Station,South Ash Pond,Pond,IN,39.53,-87.4247,1418927.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,1.365478,0.682739
+ccr_0676,Walter Scott Jr. Energy Center,Monofill,Landfill,IA,41.18,-95.8408,3971413.0,Open,In Place,25.0,Earthjustice 2022,2048,0.7,3.092707,2.164895
+ccr_0677,Walter Scott Jr. Energy Center,South Surface Impoundment,Pond,IA,41.18,-95.8408,1276769.0,Notice of Intent to Close,In Place,25.0,Earthjustice 2022,2028,0.5,0.994274,0.497137
+ccr_0678,Wateree Generating Station,FGD Forebay 1 & 2,Pond,SC,33.8264,-80.6218,16450.0,Open,Removal,7.0,Earthjustice 2022,2050,0.5,0.008644,0.004322
+ccr_0679,Wateree Generating Station,Landfill,Landfill,SC,33.8264,-80.6218,2813143.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,1.478229,1.03476
+ccr_0680,Wateree Generating Station,Ash Pond,Pond,SC,33.8264,-80.6218,0.0,"Closed, no certification",Removal,7.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0681,Waukegan Station,East Ash Pond,Pond,IL,42.3833,-87.8133,80667.0,"Open, Part A",In Place,0.0,Earthjustice 2022,2028,0.5,0.029889,0.014945
+ccr_0682,Waukegan Station,West Ash Pond,Pond,IL,42.3833,-87.8133,32267.0,"Open, Part A",Removal,0.0,Earthjustice 2022,2050,0.5,0.011956,0.005978
+ccr_0683,Westland Ash Management Facility,Cell B,Landfill,MD,39.2086,-77.4644,3835356.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,13.133705,9.193593
+ccr_0684,Weston Power Plant Disposal Site,No. 3 Landfill,Landfill,WI,44.8606,-89.6553,446200.0,Open,In Place,26.0,Earthjustice 2022,2049,0.7,0.541268,0.378888
+ccr_0685,Weston Power Plant Disposal Site,North Primary CCR Surface Impoundment,Pond,WI,44.8606,-89.6553,0.0,Open,Removal,26.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0686,Weston Power Plant Disposal Site,Northeast Secondary CCR Surface Impoundment,Pond,WI,44.8606,-89.6553,18200.0,Open,Removal,26.0,Earthjustice 2022,2050,0.5,0.022078,0.011039
+ccr_0687,Weston Power Plant Disposal Site,South Primary CCR Surface Impoundment,Pond,WI,44.8606,-89.6553,0.0,Open,Removal,26.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0688,Weston Power Plant Disposal Site,Southeast Secondary CCR Surface Impoundment,Pond,WI,44.8606,-89.6553,0.0,Open,Removal,26.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0689,Whelan Energy Center,WEC Temporary Ash Disposal Area,Pond,NE,40.5806,-98.3106,330181.0,"Open, Part A",Removal,29.0,Earthjustice 2022,2050,0.5,0.39718,0.19859
+ccr_0690,White Bluff Plant,CCR Landfill Cells 1-4,Landfill,AR,34.4236,-92.1392,978200.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,1.035006,0.724504
+ccr_0691,White Bluff Plant,Recycle Pond B,Pond,AR,34.4236,-92.1392,153400.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,0.162308,0.081154
+ccr_0692,White Bluff Plant,Recycle Pond A,Pond,AR,34.4236,-92.1392,190600.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,0.201669,0.100834
+ccr_0693,Whitewater Valley Station,"P1, P2, P3, P4",Pond,IN,39.8028,-84.8953,395700.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,0.380795,0.190397
+ccr_0694,Will County Station,Ash Pond 2 South,Pond,IL,41.6344,-88.0592,21300.0,"Open, Part A",In Place,0.0,Earthjustice 2022,2028,0.5,0.007892,0.003946
+ccr_0695,Will County Station,Ash Pond 3 South,Pond,IL,41.6344,-88.0592,21400.0,"Open, Part A",In Place,0.0,Earthjustice 2022,2028,0.5,0.007929,0.003965
+ccr_0696,William C. Gorgas Electric Generating Plant,Bottom Ash Landfill,Landfill,AL,33.6446,-87.2003,3800000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,1.650097,1.155068
+ccr_0697,William C. Gorgas Electric Generating Plant,CCR Landfill,Landfill,AL,33.6446,-87.2003,81000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.035173,0.024621
+ccr_0698,William C. Gorgas Electric Generating Plant,Gypsum Landfill,Landfill,AL,33.6446,-87.2003,0.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.0,0.0
+ccr_0699,William C. Gorgas Electric Generating Plant,Gypsum Pond,Pond,AL,33.6446,-87.2003,325000.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.141127,0.070563
+ccr_0700,William C. Gorgas Electric Generating Plant,Ash Pond,Pond,AL,33.6446,-87.2003,29000000.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,12.592848,6.296424
+ccr_0701,Williams Generating Station,Class Three Landfill,Landfill,SC,33.0163,-79.9285,992015.0,Open,In Place,7.0,Earthjustice 2022,2030,0.7,0.521277,0.364894
+ccr_0702,Williams Generating Station,FGD Pond 1 & 2,Pond,SC,33.0163,-79.9285,7000.0,Open,Removal,7.0,Earthjustice 2022,2050,0.5,0.003678,0.001839
+ccr_0703,Winyah Generating Station,Class Three Landfill,Landfill,SC,33.3303,-79.3611,953507.5,Open,In Place,6.0,Earthjustice 2022,2029,0.7,0.501042,0.350729
+ccr_0704,Winyah Generating Station,Slurry Pond 2,Pond,SC,33.3303,-79.3611,0.0,"Closed, no certification",Removal,6.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0705,Winyah Generating Station,South Ash Pond,Pond,SC,33.3303,-79.3611,2000530.0,Notice of Intent to Close,In Place,6.0,Earthjustice 2022,2028,0.5,1.051223,0.525612
+ccr_0706,Winyah Generating Station,Ash Pond A,Pond,SC,33.3303,-79.3611,1291000.0,Notice of Intent to Close,Removal,6.0,Earthjustice 2022,2050,0.5,0.678385,0.339192
+ccr_0707,Winyah Generating Station,Ash Pond B,Pond,SC,33.3303,-79.3611,1661731.0,Notice of Intent to Close,Removal,6.0,Earthjustice 2022,2050,0.5,0.873194,0.436597
+ccr_0708,Winyah Generating Station,Slurry Pond 3&4,Pond,SC,33.3303,-79.3611,2400636.0,Notice of Intent to Close,Removal,6.0,Earthjustice 2022,2050,0.5,1.261468,0.630734
+ccr_0709,Wood River Power Station,Wood River Primary East Ash Pond,Pond,IL,38.8639,-90.1325,193600.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.071733,0.035867
+ccr_0710,Wood River Power Station,Wood River West Ash Pond 1,Pond,IL,38.8639,-90.1325,701799.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.260034,0.130017
+ccr_0711,Wood River Power Station,Wood River West Ash Pond 2E,Pond,IL,38.8639,-90.1325,661466.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.245089,0.122545
+ccr_0712,Wood River Power Station,Wood River West Ash Pond 2W,Pond,IL,38.8639,-90.1325,661466.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.245089,0.122545
+ccr_0713,Yorktown Power Station,Landfill,Landfill,VA,37.2144,-76.4611,1760000.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.7,0.979583,0.685708
+ccr_0714,Zimmer Power Station,Coal Pile Runoff Pond,Pond,OH,38.8689,-84.2286,56467.0,"Open, Part A",Removal,0.0,Earthjustice 2022,2050,0.5,0.032736,0.016368
+ccr_0715,Zimmer Power Station,D Basin,Pond,OH,38.8689,-84.2286,56467.0,"Open, Part A",Removal,0.0,Earthjustice 2022,2050,0.5,0.032736,0.016368
+ccr_0716,Zimmer Power Station,Gypsum Recycle Pond,Pond,OH,38.8689,-84.2286,3227.0,"Open, Part A",Removal,0.0,Earthjustice 2022,2050,0.5,0.001871,0.000935
+ccr_0717,Zimmer Power Station,Landfill,Landfill,OH,38.8689,-84.2286,21667000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,12.561106,8.792774
+ccr_0718,Ames Electric Services Power Plant,Surface Impoundments,Pond,IA,42.0247,-93.6069,102200.0,Notice of Intent to Close,Removal,0.0,Earthjustice 2022,2050,0.5,0.079587,0.039794
+ccr_0719,B.L. England Generating Station,Slag Ponds,Pond,NJ,39.29,-74.6339,0.0,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.51104,0.25552
+ccr_0720,Blue Valley Generating Station,Bottom Ash Pond,Pond,MO,39.0919,-94.3261,480151.5,Closed,Removal,0.0,Earthjustice 2022,2050,0.5,0.155953,0.077977
+ccr_0721,Bull Run Fossil Plant,Main Ash Pond,Pond,TN,36.0211,-84.1567,754274.5,Notice of Intent to Close,Removal,2.0,Earthjustice 2022,2050,0.5,0.455935,0.227968
+ccr_0722,Bull Run Fossil Plant,Fly Ash Stilling Pond 2C and Sluice Channel,Pond,TN,36.0211,-84.1567,25000.0,"Closed, no certification",Removal,2.0,Earthjustice 2022,2050,0.5,0.015112,0.007556
+ccr_0723,Cholla Power Plant,Fly Ash Pond,Pond,AZ,34.9333,-110.3,5224000.0,"Open, Part A",Removal,4.0,Earthjustice 2022,2050,0.5,1.87708,0.93854
+ccr_0724,Cumberland Fossil Plant,Stilling Pond (Incl. Retention Pond),Pond,TN,36.3903,-87.6539,616800.0,Notice of Intent to Close,Removal,5.0,Earthjustice 2022,2050,0.5,0.372836,0.186418
+ccr_0725,E.C. Gaston Steam Plant,Plant Gaston Ash Pond,Pond,AL,33.2442,-86.4567,12400000.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,5.384528,2.692264
+ccr_0726,F.B. Culley Generating Station,West Ash Pond,Pond,IN,37.91,-87.3267,521750.0,Closed,Removal,5.0,Earthjustice 2022,2050,0.5,0.502096,0.251048
+ccr_0727,James M. Barry Electric Generating Plant,Ash Pond,Pond,AL,31.0069,-88.0103,10925000.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,4.74403,2.372015
+ccr_0728,Michigan City Generating Station,Michigan City Boiler Slag Pond,Pond,IN,41.7203,-86.9097,19500.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,0.018765,0.009383
+ccr_0729,Michigan City Generating Station,Primary Settling Pond 2,Pond,IN,41.7203,-86.9097,5012.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,0.004823,0.002412
+ccr_0730,Montrose Generating Station,CCR Landfill,Landfill,MO,38.3108,-93.9331,1100000.0,Open,Removal,0.0,Earthjustice 2022,2050,0.7,0.35728,0.250096
+ccr_0731,Plant Wansley,Ash Pond,Pond,GA,33.4112,-85.0341,12800000.0,Notice of Intent to Close,Removal,7.0,Earthjustice 2022,2050,0.5,6.255371,3.127686
+ccr_0732,Prairie Creek Generating Station,PCS Discharge Pond,Pond,IA,41.9378,-91.6383,0.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0733,Prairie Creek Generating Station,PCS Pond 1,Pond,IA,41.9378,-91.6383,0.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0734,Prairie Creek Generating Station,PCS Pond 2,Pond,IA,41.9378,-91.6383,0.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.5,0.0,0.0
+ccr_0735,Prairie Creek Generating Station,PCS Pond 3,Pond,IA,41.9378,-91.6383,8050.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.5,0.006269,0.003134
+ccr_0736,Prairie Creek Generating Station,PCS Pond 4,Pond,IA,41.9378,-91.6383,8050.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.5,0.006269,0.003134
+ccr_0737,Prairie Creek Generating Station,PCS Pond 5,Pond,IA,41.9378,-91.6383,8050.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.5,0.006269,0.003134
+ccr_0738,Prairie Creek Generating Station,PCS Pond 6,Pond,IA,41.9378,-91.6383,8050.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.5,0.006269,0.003134
+ccr_0739,Prairie Creek Generating Station,PCS Pond 7,Pond,IA,41.9378,-91.6383,8050.0,Closed,Removal,4.0,Earthjustice 2022,2050,0.5,0.006269,0.003134
+ccr_0740,Walter Scott Jr. Energy Center,North Surface Impoundment,Pond,IA,41.18,-95.8408,1211150.0,Notice of Intent to Close,Removal,25.0,Earthjustice 2022,2050,0.5,0.943174,0.471587
+ccr_0741,Ames Electric Services Power Plant,Surface Impoundments,Pond,IA,42.0247,-93.6069,102200.0,Notice of Intent to Close,In Place,0.0,Earthjustice 2022,2028,0.5,0.079587,0.039794
+ccr_0742,B.L. England Generating Station,Slag Ponds,Pond,NJ,39.29,-74.6339,0.0,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.51104,0.25552
+ccr_0743,Blue Valley Generating Station,Bottom Ash Pond,Pond,MO,39.0919,-94.3261,480151.5,Closed,In Place,0.0,Earthjustice 2022,2024,0.5,0.155953,0.077977
+ccr_0744,Bull Run Fossil Plant,Main Ash Pond,Pond,TN,36.0211,-84.1567,754274.5,Notice of Intent to Close,In Place,2.0,Earthjustice 2022,2028,0.5,0.455935,0.227968
+ccr_0745,Bull Run Fossil Plant,Fly Ash Stilling Pond 2C and Sluice Channel,Pond,TN,36.0211,-84.1567,25000.0,"Closed, no certification",In Place,2.0,Earthjustice 2022,2024,0.5,0.015112,0.007556
+ccr_0746,Cholla Power Plant,Fly Ash Pond,Pond,AZ,34.9333,-110.3,5224000.0,"Open, Part A",In Place,4.0,Earthjustice 2022,2028,0.5,1.87708,0.93854
+ccr_0747,Cumberland Fossil Plant,Stilling Pond (Incl. Retention Pond),Pond,TN,36.3903,-87.6539,616800.0,Notice of Intent to Close,In Place,5.0,Earthjustice 2022,2028,0.5,0.372836,0.186418
+ccr_0748,E.C. Gaston Steam Plant,Plant Gaston Ash Pond,Pond,AL,33.2442,-86.4567,12400000.0,Notice of Intent to Close,In Place,7.0,Earthjustice 2022,2028,0.5,5.384528,2.692264
+ccr_0749,F.B. Culley Generating Station,West Ash Pond,Pond,IN,37.91,-87.3267,521750.0,Closed,In Place,5.0,Earthjustice 2022,2024,0.5,0.502096,0.251048
+ccr_0750,James M. Barry Electric Generating Plant,Ash Pond,Pond,AL,31.0069,-88.0103,10925000.0,Notice of Intent to Close,In Place,7.0,Earthjustice 2022,2028,0.5,4.74403,2.372015
+ccr_0751,Michigan City Generating Station,Michigan City Boiler Slag Pond,Pond,IN,41.7203,-86.9097,19500.0,Notice of Intent to Close,In Place,7.0,Earthjustice 2022,2028,0.5,0.018765,0.009383
+ccr_0752,Michigan City Generating Station,Primary Settling Pond 2,Pond,IN,41.7203,-86.9097,5012.0,Notice of Intent to Close,In Place,7.0,Earthjustice 2022,2028,0.5,0.004823,0.002412
+ccr_0753,Montrose Generating Station,CCR Landfill,Landfill,MO,38.3108,-93.9331,1100000.0,Open,In Place,0.0,Earthjustice 2022,2023,0.7,0.35728,0.250096
+ccr_0754,Plant Wansley,Ash Pond,Pond,GA,33.4112,-85.0341,12800000.0,Notice of Intent to Close,In Place,7.0,Earthjustice 2022,2028,0.5,6.255371,3.127686
+ccr_0755,Prairie Creek Generating Station,PCS Discharge Pond,Pond,IA,41.9378,-91.6383,0.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.0,0.0
+ccr_0756,Prairie Creek Generating Station,PCS Pond 1,Pond,IA,41.9378,-91.6383,0.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.0,0.0
+ccr_0757,Prairie Creek Generating Station,PCS Pond 2,Pond,IA,41.9378,-91.6383,0.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.0,0.0
+ccr_0758,Prairie Creek Generating Station,PCS Pond 3,Pond,IA,41.9378,-91.6383,8050.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.006269,0.003134
+ccr_0759,Prairie Creek Generating Station,PCS Pond 4,Pond,IA,41.9378,-91.6383,8050.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.006269,0.003134
+ccr_0760,Prairie Creek Generating Station,PCS Pond 5,Pond,IA,41.9378,-91.6383,8050.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.006269,0.003134
+ccr_0761,Prairie Creek Generating Station,PCS Pond 6,Pond,IA,41.9378,-91.6383,8050.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.006269,0.003134
+ccr_0762,Prairie Creek Generating Station,PCS Pond 7,Pond,IA,41.9378,-91.6383,8050.0,Closed,In Place,4.0,Earthjustice 2022,2024,0.5,0.006269,0.003134
+ccr_0763,Walter Scott Jr. Energy Center,North Surface Impoundment,Pond,IA,41.18,-95.8408,1211150.0,Notice of Intent to Close,In Place,25.0,Earthjustice 2022,2028,0.5,0.943174,0.471587
+ccr_0764,Wansley,Gypsum Landfill,Pond,GA,33.41342,-85.032329,630000.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.307882,0.153941
+ccr_0765,Walter Scott Jr Energy Center,Landfill,Pond,IA,41.18,-95.8408,34000.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.026477,0.013239
+ccr_0766,Newton,Landfill 2,Pond,IL,38.9361,-88.2781,701799.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.260034,0.130017
+ccr_0767,Cayuga (IN),Landfill,Pond,IN,39.9242,-87.4244,401074.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.385966,0.192983
+ccr_0768,R Gallagher,Gallagher Landfill,Pond,IN,38.2636,-85.8381,401074.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.385966,0.192983
+ccr_0769,East Bend,West Landfill,Pond,KY,38.9036,-84.8514,1165361.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.428377,0.214188
+ccr_0770,Shawnee,New CCR Landfill,Pond,KY,37.1517,-88.775,1165361.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.428377,0.214188
+ccr_0771,Monroe,CCR Landfill,Pond,MI,41.8906,-83.3464,33259.5,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.015299,0.007649
+ccr_0772,Presque Isle,Ash Landfill #3,Pond,MI,46.5789,-87.395,33259.5,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.015299,0.007649
+ccr_0773,Iatan,Utility Waste Landfill,Pond,MO,39.4472,-94.98,480151.5,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.155953,0.077977
+ccr_0774,Victor J Daniel Jr,Gypsum Landfill,Pond,MS,30.5322,-88.5553,367500.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.25625,0.128125
+ccr_0775,Victor J Daniel Jr,NAMU,Pond,MS,30.5322,-88.5553,367500.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.25625,0.128125
+ccr_0776,Brickhaven,Structural Fill,Pond,NC,35.594746,-79.010761,1791765.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.686825,0.343413
+ccr_0777,Dan River,CCP Landfill,Pond,NC,36.4862,-79.7208,1791765.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.686825,0.343413
+ccr_0778,L V Sutton Steam,CCP Landfill,Pond,NC,34.283056,-77.985278,1791765.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.686825,0.343413
+ccr_0779,Conesville,Landfill,Pond,OH,40.1842,-81.8811,1746600.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,1.012564,0.506282
+ccr_0780,Northeastern,Landfill,Pond,OK,36.4317,-95.7008,529173.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.593208,0.296604
+ccr_0781,New Castle Plant,Plant Ash Landfill,Pond,PA,40.937939,-80.369007,486969.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.134111,0.067056
+ccr_0782,TalenEnergy Montour,Disposal Area 3,Pond,PA,41.0714,-76.6672,486969.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.134111,0.067056
+ccr_0783,W S Lee,CCP Landfill,Pond,SC,34.6022,-82.435,953507.5,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.501042,0.250521
+ccr_0784,Wateree,Landfill,Pond,SC,33.8264,-80.6228,953507.5,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.501042,0.250521
+ccr_0785,Williams,Highway 52 Landfill,Pond,SC,33.0158,-79.9297,953507.5,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.501042,0.250521
+ccr_0786,Winyah,Class III Landfill,Pond,SC,33.33184,-79.357236,953507.5,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.501042,0.250521
+ccr_0787,Bull Run,Dry Fly Ash Stack Lateral Expansion,Pond,TN,36.0211,-84.1567,891500.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.538884,0.269442
+ccr_0788,Gallatin,North Rail Loop Landfill,Pond,TN,36.3156,-86.4006,891500.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.538884,0.269442
+ccr_0789,Gallatin,North Rail Loop Landfill Cell 2,Pond,TN,36.3156,-86.4006,891500.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.538884,0.269442
+ccr_0790,Kingston,Peninsula Disposal Area,Pond,TN,35.8992,-84.5194,891500.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.538884,0.269442
+ccr_0791,Kingston,Peninsula Disposal Area Phase II,Pond,TN,35.8992,-84.5194,891500.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.538884,0.269442
+ccr_0792,Calaveras Power Station,Fly Ash Landfill,Pond,TX,29.3075,-98.323889,193600.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.147793,0.073897
+ccr_0793,Gibbons Creek,Site F,Pond,TX,30.619937,-96.081846,193600.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.147793,0.073897
+ccr_0794,Pirkey,FGD Stackout Area,Pond,TX,32.4607,-94.4852,193600.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.147793,0.073897
+ccr_0795,Pirkey,Landfill,Pond,TX,32.4607,-94.4852,193600.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.147793,0.073897
+ccr_0796,Welsh,Landfill,Pond,TX,33.05522,-94.839993,193600.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.147793,0.073897
+ccr_0797,Clover,Stage 3 Landfill,Pond,VA,36.869,-78.704,806665.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.448974,0.224487
+ccr_0798,Edgewater,EDG I-43 Phase 3 - Module 1,Pond,WI,43.715142,-87.705863,69400.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.084187,0.042093
+ccr_0799,Edgewater,EDG I-43 Phase 3 - Module 2,Pond,WI,43.715142,-87.705863,69400.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.084187,0.042093
+ccr_0800,Edgewater,EDG I-43 Phase 4 - Module 1,Pond,WI,43.715142,-87.705863,69400.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.084187,0.042093
+ccr_0801,Pleasant Prairie,Ash Landfill,Pond,WI,42.5381,-87.9033,69400.0,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,0.084187,0.042093
+ccr_0802,Mitchell (WV),Landfill,Pond,WV,39.8297,-80.8153,5965768.5,Legacy (2024 rule),Undetermined,,EPA 2024 legacy impoundments,2037,0.5,2.844448,1.422224
