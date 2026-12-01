@@ -8,9 +8,9 @@ d  recovered supply of Nd as a share of its demand in 2030, 2040 and 2050 for ca
    Nd is the magnet element with the lowest content relative to 2025 demand (Fig. 1c)
 e  NaOH and nitric acid needed in the peak year of each case, as multiples of U.S. output and U.S. consumption
 f  recovered supply divided by U.S. demand (trajectory A) for each item and year in the four cases that roast ash;
-   black tick and label at right = first year below 1
-U.S. demand under trajectories A-D is drawn in figS2_demand_trajectories.py (Supplementary Fig. 2).
-Reads ./data written by 02_scenarios.py and the v10 inputs.
+   black tick = first year below 1
+U.S. demand under trajectories A-D is drawn in figS3_demand_trajectories.py (Supplementary Fig. 3).
+Reads ./data written by 03_scenarios.py and the v10 inputs.
 """
 from pathlib import Path
 
@@ -57,7 +57,7 @@ fig = plt.figure(figsize=(7.09, 8.97))
 outer = fig.add_gridspec(5, 1, height_ratios=[2.33, 0.58, 1.70, 0.72, 3.17], hspace=0.0, left=0.085, right=0.985, top=0.978, bottom=0.03)
 top = outer[0].subgridspec(1, 3, width_ratios=[1.42, 0.76, 4.20], wspace=0.0)                 # a | gap | b
 mid = outer[2].subgridspec(1, 5, width_ratios=[2.14, 0.68, 1.49, 0.70, 1.37], wspace=0.0)     # c | gap | d | gap | e
-heat = outer[4].subgridspec(2, 4, width_ratios=[2.78, 0.51, 2.78, 0.31], wspace=0.0, hspace=0.28)   # f: two heat maps per row
+heat = outer[4].subgridspec(2, 4, width_ratios=[3.06, 0.22, 3.06, 0.04], wspace=0.0, hspace=0.28)   # f: two heat maps per row
 
 # ------------------------------------------------------------------ a  recovery by tier
 TIERS = ["F_grade", "C_grade", "nonspec", "legacy"]
@@ -118,8 +118,8 @@ for c, r in summ.iterrows():
                 color=INK, ha="center", va="center")
 ax.axhline(0, color="#B8BEC7", lw=0.5, zorder=0)
 ax.axvline(0, color="#B8BEC7", lw=0.5, zorder=0)
-ax.set_xlim(-0.6, 5.0)
-ax.set_ylim(-220, 1800)
+ax.set_xlim(-0.6, 5.4)                                        # room for the whole circle of C6
+ax.set_ylim(-220, 1950)
 ax.set_yticks([0, 500, 1000, 1500])
 ax.tick_params(labelsize=7)
 ax.set_xlabel("Net CO$_2$e, 2025–2050, Gt", fontsize=8)
@@ -234,8 +234,8 @@ ax.axhline(1, color=INK, lw=0.6, ls=(0, (3, 2)), zorder=3)
 ax.set_xticks(range(len(ROAST)))
 ax.set_xticklabels(ROAST)
 ax.set_xlim(-0.5, 3.5)
-ax.set_ylim(0, 14)
-ax.set_yticks([0, 2, 4, 6, 8, 10, 12, 14])
+ax.set_ylim(0, 16)                                            # keeps the bars clear of the legend
+ax.set_yticks([0, 4, 8, 12, 16])
 ax.spines[["top", "right"]].set_visible(True)
 ax.tick_params(labelsize=7)
 ax.tick_params(axis="x", length=0)
@@ -267,7 +267,6 @@ for k, c in enumerate(ROAST):
         else:
             lab = "–"
         first[(c, e)] = lab
-        ax.text(2050.9, r_ + 0.5, lab, va="center", ha="left", fontsize=6, color=INK if lab != "–" else MUTED)
     ax.set_xlim(YEARS[0] - 0.5, YEARS[-1] + 0.5)
     ax.set_ylim(0, len(EL))
     ax.set_yticks(np.arange(len(EL)) + 0.5)
@@ -284,7 +283,6 @@ for k, c in enumerate(ROAST):
         ax.spines[s_].set_color(INK)
     ax.text(0.0, 1.03, c, transform=ax.transAxes, fontsize=7.5, fontweight="bold", color=INK, va="bottom")
     ax.text(0.085, 1.03, NAMES[c], transform=ax.transAxes, fontsize=7, color=INK, va="bottom")
-    ax.text(1.012, 1.03, "First\nshortfall", transform=ax.transAxes, fontsize=5.8, va="bottom", ha="left", color=MUTED, linespacing=0.9)
     if k == 0:
         ax.text(-0.115, 1.2, "f", transform=ax.transAxes, fontsize=12, fontweight="bold")
         ax.text(0.0, 1.24, "Recovered supply ÷ U.S. demand (trajectory A)", transform=ax.transAxes, fontsize=8, ha="left", va="center")

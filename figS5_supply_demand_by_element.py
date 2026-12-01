@@ -1,4 +1,4 @@
-"""Supplementary Fig. 4 - Annual U.S. demand and coal-ash supply of each rare-earth item, 2025-2050.
+"""Supplementary Fig. 5 - Annual U.S. demand and coal-ash supply of each rare-earth item, 2025-2050.
 
 One panel per item. Thin lines: U.S. demand under DOE trajectories A-D. Thick lines: recovered supply in the cases of
 Fig. 2b that roast ash (C3-C6); cases C1 and C2 recover none. Linear scale from zero, in kt per year. Reads ./data written by 02_scenarios.py and the v10 inputs.
@@ -60,6 +60,6 @@ h2 = [Line2D([], [], color=col, lw=0.9, ls=(0, (3, 1.5)), label=f"Demand, trajec
 fig.legend(handles=h1, loc="lower left", bbox_to_anchor=(0.30, 0.085), fontsize=7, title="Supply", title_fontsize=7.5, alignment="left")
 fig.legend(handles=h2, loc="lower left", bbox_to_anchor=(0.30, 0.012), fontsize=7, ncol=2, title="U.S. demand", title_fontsize=7.5, alignment="left",
            columnspacing=1.2)
-fig.savefig(FIG / "FigS4_SupplyDemandByElement.png", dpi=300)
-fig.savefig(FIG / "FigS4_SupplyDemandByElement.pdf")
+fig.savefig(FIG / "FigS5_SupplyDemandByElement.png", dpi=300)
+fig.savefig(FIG / "FigS5_SupplyDemandByElement.pdf")
 print("saved")

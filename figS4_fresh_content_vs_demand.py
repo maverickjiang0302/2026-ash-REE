@@ -1,4 +1,4 @@
-"""Supplementary Fig. 3 - Fresh-ash rare-earth content against U.S. demand by item and year.
+"""Supplementary Fig. 4 - Fresh-ash rare-earth content against U.S. demand by item and year.
 
 Content of the fresh fly ash generated in each year divided by U.S. demand for each item in that year (DOE trajectory A).
 Eight classes as in Fig. 2f. The black tick marks the first year in which content falls below demand.
@@ -69,6 +69,6 @@ cb.outline.set_linewidth(0.4)
 cax.text(0.25, 1.45, "Shortage", transform=cax.transAxes, fontsize=6.5, ha="center", va="bottom", color="#B2182B")
 cax.text(0.75, 1.45, "Surplus", transform=cax.transAxes, fontsize=6.5, ha="center", va="bottom", color="#2166AC")
 
-fig.savefig(FIG / "FigS3_FreshContentVsDemand.png", dpi=300)
-fig.savefig(FIG / "FigS3_FreshContentVsDemand.pdf")
+fig.savefig(FIG / "FigS4_FreshContentVsDemand.png", dpi=300)
+fig.savefig(FIG / "FigS4_FreshContentVsDemand.pdf")
 print("first year below demand:", {e: next((y for y in YEARS if Rt.loc[y, e] < 1), None) for e in EL})

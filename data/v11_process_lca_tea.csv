@@ -1,6 +1,6 @@
 group,item,fresh_F,legacy,route
 cost,NaOH,639.34,639.34,alkali_roast
-cost,Nitric acid,415.8,415.8,alkali_roast
+cost,Nitric acid,438.9,438.9,alkali_roast
 cost,Electricity,127.191,127.191,alkali_roast
 cost,Heat,2.607,2.607,alkali_roast
 cost,Water and wastewater,132.0,132.0,alkali_roast
@@ -9,23 +9,23 @@ cost,Maintenance,17.956,17.956,alkali_roast
 cost,Overhead,5.596,5.596,alkali_roast
 cost,Taxes and insurance,4.988,4.988,alkali_roast
 cost,"Capital, annualized",30.917,30.917,alkali_roast
-cost,Total processing,1382.984,1382.984,alkali_roast
+cost,Total processing,1406.084,1406.084,alkali_roast
 co2e,NaOH,1290.0,1290.0,alkali_roast
-co2e,Nitric acid,1990.8,1990.8,alkali_roast
+co2e,Nitric acid,2101.4,2101.4,alkali_roast
 co2e,Electricity,626.488,626.488,alkali_roast
 co2e,Heat,49.07,49.07,alkali_roast
 co2e,Water,27.294,27.294,alkali_roast
 co2e,Plant steel,16.984,16.984,alkali_roast
 co2e,Excavation,0.0,5.95,alkali_roast
-co2e,Gross,4000.636,4006.586,alkali_roast
+co2e,Gross,4111.236,4117.186,alkali_roast
 co2e,Credits for displaced products,12.695,13.028,alkali_roast
-co2e,Net,3987.941,3993.558,alkali_roast
-per_kg,"Recovered La-Lu, kg per t of ash",0.273,0.284,alkali_roast
-per_kg,"Recovered La-Lu, Y and Sc, kg per t of ash",0.351,0.364,alkali_roast
-per_kg,"Processing cost, US$ per kg of La-Lu, Y and Sc",3944.62,3802.54,alkali_roast
-per_kg,"Processing cost, US$ per kg of La-Lu",5060.314,4866.234,alkali_roast
-per_kg,"Net CO2e, kg per kg of La-Lu, Y and Sc",11374.617,10980.362,alkali_roast
-per_kg,"Net CO2e, kg per kg of La-Lu",14591.806,14051.928,alkali_roast
+co2e,Net,4098.541,4104.158,alkali_roast
+per_kg,"Recovered La-Lu, kg per t of ash",0.217,0.252,alkali_roast
+per_kg,"Recovered La-Lu, Y and Sc, kg per t of ash",0.295,0.346,alkali_roast
+per_kg,"Processing cost, US$ per kg of La-Lu, Y and Sc",4773.654,4068.995,alkali_roast
+per_kg,"Processing cost, US$ per kg of La-Lu",6478.003,5579.513,alkali_roast
+per_kg,"Net CO2e, kg per kg of La-Lu, Y and Sc",13914.543,11876.816,alkali_roast
+per_kg,"Net CO2e, kg per kg of La-Lu",18882.487,16285.8,alkali_roast
 cost,HCl,434.693,434.693,hcl_strong
 cost,NaOH,2023.776,2023.776,hcl_strong
 cost,Electricity,254.383,254.383,hcl_strong
@@ -47,9 +47,9 @@ co2e,Excavation,0.0,5.95,hcl_strong
 co2e,Gross,9883.433,9889.383,hcl_strong
 co2e,Credits for displaced products,2.951,4.194,hcl_strong
 co2e,Net,9880.483,9885.189,hcl_strong
-per_kg,"Recovered La-Lu, kg per t of ash",0.063,0.096,hcl_strong
-per_kg,"Recovered La-Lu, Y and Sc, kg per t of ash",0.082,0.115,hcl_strong
-per_kg,"Processing cost, US$ per kg of La-Lu, Y and Sc",35369.35,25224.415,hcl_strong
-per_kg,"Processing cost, US$ per kg of La-Lu",46058.505,30353.467,hcl_strong
-per_kg,"Net CO2e, kg per kg of La-Lu, Y and Sc",120054.468,85660.216,hcl_strong
-per_kg,"Net CO2e, kg per kg of La-Lu",156336.752,103078.091,hcl_strong
+per_kg,"Recovered La-Lu, kg per t of ash",0.058,0.119,hcl_strong
+per_kg,"Recovered La-Lu, Y and Sc, kg per t of ash",0.077,0.161,hcl_strong
+per_kg,"Processing cost, US$ per kg of La-Lu, Y and Sc",37883.685,18098.931,hcl_strong
+per_kg,"Processing cost, US$ per kg of La-Lu",49850.75,24405.079,hcl_strong
+per_kg,"Net CO2e, kg per kg of La-Lu, Y and Sc",128588.897,61462.609,hcl_strong
+per_kg,"Net CO2e, kg per kg of La-Lu",169208.801,82877.811,hcl_strong

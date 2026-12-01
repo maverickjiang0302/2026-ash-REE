@@ -5,7 +5,7 @@ b  fresh fly ash per year by class and grade, 2025-2050 (announced retirements)
 c  content of each rare-earth item: fresh ash summed over 2025-2050 by tier, and all legacy fly ash (1,288 Mt) split
    into Class F and Class C, cement grade and other (central estimate); the bracket is the p10-p90 range of the
    legacy content; the number left of each item is the total content divided by U.S. demand in 2025 (DOE trajectory A)
-Fresh-ash content against demand by year is drawn in figS3_fresh_content_vs_demand.py (Supplementary Fig. 3).
+Fresh-ash content against demand by year is drawn in figS4_fresh_content_vs_demand.py (Supplementary Fig. 4).
 Reads ./data written by 01_legacy_class_grade.py and the v10 inputs. Needs matplotlib, pandas, pyshp.
 """
 from pathlib import Path
