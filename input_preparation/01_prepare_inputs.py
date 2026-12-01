@@ -41,6 +41,7 @@ ROOT = HERE.parents[1]
 PROC = ROOT / "01_Data" / "02_Processed"
 RAW = ROOT / "01_Data" / "01_Raw"
 V09 = ROOT / "02_Analysis_Code" / "SCM-REE_v09_DynamicOpt" / "data"
+V11 = ROOT / "02_Analysis_Code" / "SCM-REE_v11_LegacyGrade" / "data"      # the data folder of this repository
 LIT = HERE / "data" / "lit"
 OUT = HERE / "data"
 YEARS = list(range(2025, 2051))
@@ -58,11 +59,15 @@ cont.loc["Sc"] = [rr.loc["fresh_fly_F", "conc_Sc_mgkg"], rr.loc["fresh_fly_C", "
                   rr.loc["legacy_all", "conc_Sc_mgkg"]]
 cont = cont.loc[EL]
 
-# share of Class C in the non-spec. tier (v09 tier recoveries: mild HCl 0.20 on F, 0.80 on C)
+# share of Class C in the non-spec. tier, by ash mass, for the fleet of 2030 (v11_fresh_by_class.csv, written by
+# 01_legacy_class_grade.py). The v09 tier recoveries (mild HCl 0.20 on F, 0.80 on C) give the share of the rare earths of the
+# tier that is in Class C ash; it is lower because Class C ash holds less, and is printed as a check.
 coef = pd.read_csv(V09 / "inputs_tier_route_year.csv")
 c30 = coef[coef.year == 2030].set_index(["tier", "route"])
 r_ns = c30.loc[("nonspec", "hcl_mild"), "rec_kg_per_t"] / (c30.loc[("nonspec", "alkali_roast"), "rec_kg_per_t"] / 0.8)
-fC = (r_ns - 0.2) / 0.6
+fC_ree = (r_ns - 0.2) / 0.6
+f30 = pd.read_csv(V11 / "v11_fresh_by_class.csv", index_col=0).loc[2030]
+fC = f30.C_nonspec_Mt / (f30.C_nonspec_Mt + f30.F_nonspec_Mt)
 CLS = {"F_grade": {"F": 1.0}, "C_grade": {"C": 1.0}, "nonspec": {"F": 1 - fC, "C": fC}, "legacy": {"legacy": 1.0}}
 content = pd.DataFrame({t: sum(w * cont[k] for k, w in m.items()) for t, m in CLS.items()})
 content.index.name = "element"
@@ -184,7 +189,9 @@ opts.to_csv(OUT / "v10_options.csv", index=False)
 
 # ---------------------------------------------------------------- checks
 lalu24 = (fresh.loc[2025] * content.loc[LALU, ["F_grade", "C_grade", "nonspec"]].sum()).sum()
-print(f"Class C share of non-spec. {fC:.2f}; fresh La-Lu contained 2025 {lalu24:,.0f} t (M3 2024: 7,015 t)")
+_w = fC * cont.loc[LALU, "C"].sum() / (fC * cont.loc[LALU, "C"].sum() + (1 - fC) * cont.loc[LALU, "F"].sum())
+print(f"Class C share of non-spec.: {fC:.3f} of the ash, {_w:.3f} of its La-Lu (v09 tier recoveries: {fC_ree:.3f}); "
+      f"fresh La-Lu contained 2025 {lalu24:,.0f} t (M3 2024: 7,015 t)")
 print("recovery (La-Lu content-weighted):")
 for r in ["alkali_roast", "hcl_strong"]:
     x = recov[recov.route == r].set_index("element")

@@ -57,7 +57,8 @@ LEG = ["LF_g", "LF_o", "LC_g", "LC_o"]
 R = "alkali_roast"
 CAP = 14.5                                        # Mt of fly ash a year that cement can take
 Y_EXT = 2027                                      # first year of legacy extraction
-FC_NS = 0.23                                      # Class C share of non-specification ash (v10 inputs)
+_f30 = pd.read_csv(D / "v11_fresh_by_class.csv", index_col=0).loc[2030]
+FC_NS = float(_f30.C_nonspec_Mt / (_f30.C_nonspec_Mt + _f30.F_nonspec_Mt))   # Class C share of non-specification ash, by mass, in 2030 (as in the v10 inputs)
 CASES = {"C1": "Cement, fresh ash only", "C2": "Cement, fresh and legacy ash", "C3": "Cement + rest of fresh ash extracted",
          "C4": "C3 + legacy ash extracted", "C5": "Cement first, all other ash extracted", "C6": "All ash extracted"}
 REF = "A"                                         # DOE demand trajectory used as the reference; B-D are sensitivity cases
@@ -416,7 +417,7 @@ if __name__ == "__main__":
     pd.DataFrame({"year": YEARS, "cement_C2_Mt": [max(k1[y], 4.0) for y in YEARS], "extraction_Mt": k2.values}).round(3).to_csv(D / "v11_ramps.csv", index=False)
     print(f"legacy stock {cohorts().values.sum():.1f} Mt; extraction plateau {plateau:.1f} Mt a year from {int(min(y for y in YEARS if k2[y] >= plateau - 1e-6))}")
     main = summ[(summ.route == R) & (summ.grade_case == "central") & (summ.cost_case == "central")].set_index("case")
-    assert abs(main.loc["C6", "REE_kt"] - 362.30) < 0.05 and abs(main.loc["C1", "net_cost_bn"] + 27.54) < 0.05           # supply and cement unchanged
+    assert abs(main.loc["C6", "REE_kt"] - 362.13) < 0.05 and abs(main.loc["C1", "net_cost_bn"] + 27.54) < 0.05           # reference values of this version
     cols = ["net_cost_bn", "co2_Gt", "REE_kt", "magnet_kt", "roast_fresh_Mt", "roast_legacy_Mt", "cement_legacy_Mt", "cov_NdPr", "cov_DyTb"]
     print(main[cols].round(2).to_string())
     rngc = summ[(summ.route == R) & (summ.grade_case == "central")].pivot_table(index="case", columns="cost_case", values=["net_cost_bn", "co2_Gt"])
